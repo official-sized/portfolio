@@ -6,7 +6,7 @@
     <title>SIZED #OWE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
@@ -25,34 +25,38 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
             perspective: 1000px;
-            overflow-x: hidden;
             overflow-y: auto;
         }
 
         #scene {
             width: 100%;
-            max-width: 560px;
-            background: rgba(10, 10, 10, 0.55);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 36px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 12px;
-            transition: transform 0.12s ease-out;
+            max-width: 600px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             transform-style: preserve-3d;
             will-change: transform;
         }
 
+        .audio-player {
+            width: 100%;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.7);
+            border-left: 2px solid #fff;
+            color: #fff;
+        }
+
         .player-header {
+            font-size: 0.75rem;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
             color: #bbb;
-            margin-bottom: 10px;
             text-transform: uppercase;
+            margin-bottom: 0.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -66,85 +70,92 @@
             letter-spacing: 1.5px;
         }
 
+        .track-info {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
         .lyrics {
             font-family: 'Inter', sans-serif;
             font-size: 1.02rem;
             line-height: 1.6;
-            color: #f0f0f0;
-            margin-bottom: 32px;
-            min-height: 4.8em;
             white-space: normal;
             word-wrap: break-word;
             font-style: italic;
+            color: #ccc;
+            margin-bottom: 3.23rem;
+            min-height: 4.8rem;
+            width: 100%;
+            text-align: left;
         }
 
         h1 {
             font-family: 'Space Grotesk', sans-serif;
             font-size: clamp(2.4rem, 8vw, 3.8rem);
             font-weight: 700;
-            margin-bottom: 36px;
-            letter-spacing: -1.5px;
+            margin-bottom: 3.23rem;
+            letter-spacing: -0.05px;
+            color: #fff;
             text-transform: uppercase;
             text-align: center;
-            min-height: 1.2em;
-            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            cursor: pointer;
         }
 
         .cursor {
             display: inline-block;
-            width: 2px;
-            height: 1em;
+            width: 8px;
+            height: 1.25em;
             background-color: #fff;
-            margin-left: 3px;
             vertical-align: middle;
-            animation: blink-caret 0.75s step-end infinite;
+            margin-left: 5px;
+            animation: blink 1s infinite;
         }
 
-        @keyframes blink-caret {
-            from, to { opacity: 0; }
-            50% { opacity: 1; }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
         }
 
-        .links {
+        .button-group {
+            width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 1rem;
         }
 
-        .btn {
+        .action-button {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            text-decoration: none;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 22px;
-            background: rgba(15, 15, 15, 0.72);
-            color: #fff;
-            text-decoration: none;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
             font-weight: 500;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 6px;
-            transition: all 0.2s ease;
-            cursor: pointer;
-            width: 100%;
-            text-align: left;
+            border: 1px solid #222;
+            transition: color 0.2s ease, background-color 0.2s ease;
         }
 
-        .btn:hover {
+        .action-button:hover {
             background-color: #fff;
-            color: #000;
-            border-color: #fff;
-        }
-
-        .btn:hover .action-arrow {
             color: #000;
         }
 
         .action-arrow {
             font-family: 'JetBrains Mono', monospace;
-            color: #999;
+            color: #888;
             font-size: 0.9rem;
             transition: color 0.2s ease;
+        }
+
+        .action-button:hover .action-arrow {
+            color: #000;
         }
 
         #toast {
@@ -156,12 +167,11 @@
             color: #000;
             font-family: 'JetBrains Mono', monospace;
             padding: 10px 20px;
-            border-radius: 6px;
-            font-size: 0.88rem;
+            border-radius: 0px;
+            font-size: 0.9rem;
             opacity: 0;
-            pointer-events: none;
             transition: opacity 0.3s ease;
-            z-index: 100;
+            pointer-events: none;
         }
 
         #toast.show {
@@ -171,114 +181,112 @@
 </head>
 <body>
 
-<main id="scene">
-    <div class="player-header">
-        <span>Noize MC — Детка, послушай</span>
+    <div id="scene">
+        <div class="audio-player">
+            <div class="player-header"></div>
+            <div class="track-info">Noize MC — Детка, послушай</div>
+            <div class="lyrics" id="lyrics-text"></div>
+        </div>
+
+        <h1 id="main-title"><span id="title-text"></span><span class="cursor">|</span></h1>
+
+        <div class="button-group">
+            <a href="https://t.me/official_sized" target="_blank" rel="noopener noreferrer" class="action-button">
+                <span>Telegram-аккаунт</span>
+                <span class="action-arrow">↗</span>
+            </a>
+            <a href="https://t.me/chernovikchernogo" target="_blank" rel="noopener noreferrer" class="action-button">
+                <span>Telegram-канал</span>
+                <span class="action-arrow">↗</span>
+            </a>
+            <a href="https://www.tiktok.com/@ssssized" target="_blank" rel="noopener noreferrer" class="action-button">
+                <span>TikTok</span>
+                <span class="action-arrow">↗</span>
+            </a>
+            <button onclick="copyDiscord('official_sized')" class="action-button" style="border: none; cursor: pointer; text-align: left;">
+                <span>Discord</span>
+                <span class="action-arrow">копировать ↗</span>
+            </button>
+        </div>
     </div>
-    <p class="lyrics" id="lyrics-text"></p>
 
-    <h1 id="main-title"></h1>
+    <div id="toast"></div>
 
-    <div class="links">
-        <a href="https://t.me/official_sized" target="_blank" class="btn">
-            <span>Telegram-аккаунт</span>
-            <span class="action-arrow">↗</span>
-        </a>
-        <a href="https://t.me/chernovikchernogo" target="_blank" class="btn">
-            <span>Telegram-канал</span>
-            <span class="action-arrow">↗</span>
-        </a>
-        <a href="https://www.tiktok.com/@ssssized" target="_blank" class="btn">
-            <span>TikTok</span>
-            <span class="action-arrow">↗</span>
-        </a>
-        <button type="button" onclick="copyDiscord('official_sized')" class="btn">
-            <span>Discord</span>
-            <span class="action-arrow">копировать ↗</span>
-        </button>
-    </div>
-</main>
+    <script>
+        const scene = document.getElementById('scene');
+        let width = window.innerWidth;
+        let height = window.innerHeight;
 
-<div id="toast">Скопировано</div>
+        window.addEventListener('resize', () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+        });
 
-<script>
-    const scene = document.getElementById('scene');
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    let isUsingMouse = false;
+        window.addEventListener('deviceorientation', (e) => {
+            if (e.beta !== null && e.gamma !== null) {
+                let xAxis = e.gamma / 2;
+                let yAxis = -e.beta / 2;
+                xAxis = Math.max(Math.min(xAxis, 20), -20);
+                yAxis = Math.max(Math.min(yAxis, 20), -20);
+                scene.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            }
+        });
 
-    window.addEventListener('resize', () => {
-        width = window.innerWidth;
-        height = window.innerHeight;
-    });
+        window.addEventListener('mousemove', (e) => {
+            let xAxis = (e.clientX - width / 2) / -20;
+            let yAxis = (e.clientY - height / 2) / 20;
+            xAxis = Math.max(Math.min(xAxis, 20), -20);
+            yAxis = Math.max(Math.min(yAxis, 20), -20);
+            scene.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
 
-    window.addEventListener('mousemove', (e) => {
-        isUsingMouse = true;
-        const xAxis = (width / 2 - e.clientX) / 28;
-        const yAxis = (height / 2 - e.clientY) / 28;
-        scene.style.transform = `rotateY(${-xAxis}deg) rotateX(${yAxis}deg)`;
-    });
+        function typeWriter(element, text, speed, callback) {
+            let i = 0;
+            element.innerHTML = '';
+            const cursor = document.createElement('span');
+            cursor.className = 'cursor';
+            const textNode = document.createTextNode('');
+            element.appendChild(textNode);
+            element.appendChild(cursor);
 
-    document.addEventListener('mouseleave', () => {
-        scene.style.transform = `rotateY(0deg) rotateX(0deg)`;
-    });
-
-    window.addEventListener('deviceorientation', (e) => {
-        if (!isUsingMouse && e.gamma !== null && e.beta !== null) {
-            const xAxis = Math.max(-20, Math.min(20, e.gamma / 2.5));
-            const yAxis = Math.max(-20, Math.min(20, (e.beta - 45) / 2.5));
-            scene.style.transform = `rotateY(${xAxis}deg) rotateX(${-yAxis}deg)`;
+            function type() {
+                if (i < text.length) {
+                    textNode.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else if (callback) {
+                    callback();
+                }
+            }
+            type();
         }
-    });
 
-    function typeWriter(element, text, speed, callback) {
-        let i = 0;
-        const cursor = document.createElement('span');
-        cursor.className = 'cursor';
-        const textNode = document.createTextNode('');
-        element.innerHTML = '';
-        element.appendChild(textNode);
-        element.appendChild(cursor);
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
 
-        function type() {
-            if (i < text.length) {
-                textNode.textContent += text.charAt(i);
-                i++;
-                setTimeout(type, speed);
-            } else if (callback) {
-                cursor.remove();
-                callback();
+        async function copyDiscord(username) {
+            try {
+                await navigator.clipboard.writeText(username);
+                showToast('Ник скопирован: ' + username);
+            } catch (err) {
+                showToast('Не удалось скопировать');
             }
         }
-        type();
-    }
 
-    const titleEl = document.getElementById('main-title');
-    const lyricsEl = document.getElementById('lyrics-text');
-    const titleStr = 'SIZED #OWE';
-    const lyricsStr = '«Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять.»';
+        const title = document.getElementById('title-text');
+        const lyrics = document.getElementById('lyrics-text');
+        const titleStr = 'SIZED #OWE';
+        const lyricsStr = '«Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не...';
 
-    typeWriter(titleEl, titleStr, 95, () => {
-        typeWriter(lyricsEl, lyricsStr, 30);
-    });
-
-    function showToast(message) {
-        const toast = document.getElementById('toast');
-        toast.textContent = message;
-        toast.classList.add('show');
-        setTimeout(() => {
-            toast.classList.remove('show');
-        }, 2000);
-    }
-
-    async function copyDiscord(username) {
-        try {
-            await navigator.clipboard.writeText(username);
-            showToast('Ник скопирован: ' + username);
-        } catch (err) {
-            showToast('Не удалось скопировать');
-        }
-    }
-</script>
+        typeWriter(title, titleStr, 100, () => {
+            typeWriter(lyrics, lyricsStr, 30);
+        });
+    </script>
 </body>
 </html>
