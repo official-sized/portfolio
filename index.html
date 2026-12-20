@@ -6,7 +6,7 @@
     <title>SIZED OWE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
@@ -18,55 +18,56 @@
         html, body {
             width: 100%;
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #0f0f0f;
+            background-color: #0a0a0a;
             color: #fff;
             font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-            position: relative;
+            overflow-x: auto;
+            overflow-y: hidden;
         }
 
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
+        body {
             background-image: url('1797784476757.jpg');
             background-size: cover;
             background-position: center;
-            filter: blur(15px) brightness(0.6);
-            transform: scale(1.1);
-            z-index: -1;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
         }
 
         #scene {
             width: 100%;
             max-width: 600px;
+            background: rgba(10, 10, 10, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
             padding: 40px;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            margin: 20px;
-            transition: transform 0.1s ease-out;
+            perspective: 1000px;
+            will-change: transform;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
             transform-style: preserve-3d;
-            height: auto;
-            min-height: auto;
+            z-index: 10;
         }
 
         .player-header {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            color: #aaa;
-            letter-spacing: 0.15em;
+            font-size: 0.75rem;
+            letter-spacing: 0.95px;
             text-transform: uppercase;
-            margin-bottom: 12px;
+            opacity: 0.7;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-header::after {
+            content: 'PLAYING';
+            font-weight: 700;
         }
 
         .track-info {
@@ -85,11 +86,11 @@
             color: rgba(255, 255, 255, 0.8);
             line-height: 1.4;
             margin-bottom: 35px;
-            min-height: auto;
+            min-height: 3em;
         }
 
         #title-container {
-            margin-bottom: 30px;
+            margin-bottom: 50px;
         }
 
         h1 {
@@ -132,16 +133,37 @@
 
         .action-arrow::after {
             content: '↗';
-            display: inline-block;
-            margin-left: 8px;
-            color: #aaa;
+            font-family: monospace;
+            font-size: 1.2rem;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #fff;
+            color: #000;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            pointer-events: none;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
         }
     </style>
 </head>
 <body>
 
     <div id="scene">
-        <div class="player-header">PLAYING</div>
+        <div class="player-header"></div>
         <div class="track-info">Noize MC — Детка, послушай</div>
         <div id="lyrics" class="lyrics"></div>
 
@@ -162,16 +184,43 @@
                 <span>TikTok</span>
                 <span class="action-arrow"></span>
             </a>
+            <button class="action-btn" onclick="copyDiscord('siizeed_owe')">
+                <span>Discord</span>
+                <span class="action-arrow" style="font-size: 0.75rem; text-transform: uppercase;">копировать</span>
+            </button>
         </div>
     </div>
 
-    <script>
-        const titleText = document.getElementById('title-text');
-        const lyricsText = document.getElementById('lyrics');
-        const title = "SIZED OWE";
-        const lyric = "Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять, раз пять.";
+    <div id="toast"></div>
 
-        function typewriter(element, text, speed, callback = () => {}) {
+    <script>
+        const titleEl = document.getElementById('title-text');
+        const lyricEl = document.getElementById('lyrics');
+        const titleText = 'SIZED OWE';
+        const lyricText = 'Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять, раз пять.';
+
+        let toastTimeout;
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        async function copyDiscord(username) {
+            try {
+                await navigator.clipboard.writeText(username);
+                showToast('Ник скопирован: ' + username);
+            } catch (err) {
+                showToast('Не удалось скопировать');
+            }
+        }
+
+        function typewriter(element, text, speed, callback) {
             let i = 0;
             element.textContent = '';
             function type() {
@@ -179,7 +228,7 @@
                     element.textContent += text.charAt(i);
                     i++;
                     setTimeout(type, speed);
-                } else {
+                } else if (callback) {
                     callback();
                 }
             }
@@ -190,7 +239,7 @@
 
         document.addEventListener('mousemove', (e) => {
             const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
-            const yAxis = (e.pageY - window.outerHeight / 2) / 25;
+            const yAxis = (e.pageY - window.innerHeight / 2) / 25;
             scene.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
         });
 
@@ -206,9 +255,10 @@
             }
         });
 
-        typewriter(titleText, title, 100, () => {
-            typewriter(lyricsText, lyric, 35);
+        typewriter(titleEl, titleText, 100, () => {
+            typewriter(lyricEl, lyricText, 35);
         });
     </script>
 </body>
 </html>
+
