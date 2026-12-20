@@ -23,94 +23,76 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
             color: #fff;
             perspective: 1000px;
+            overflow-y: auto;
         }
 
         #scene {
             width: 100%;
-            max-width: 450px;
-            text-align: center;
+            max-width: 600px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.1s ease-out;
             transform-style: preserve-3d;
-            will-change: transform;
         }
 
-        .player {
-            background: rgba(0, 0, 0, 0.65);
-            border: 1px solid #333;
-            padding: 16px 20px;
-            margin-bottom: 40px;
-            text-align: left;
-            position: relative;
-        }
-
-        .player-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            font-size: 0.8rem;
+        .class-player-header {
+            font-family: monospace;
+            font-size: 0.9rem;
             color: #aaa;
+            margin-bottom: 10px;
             text-transform: uppercase;
-        }
-
-        .player-header::after {
-            content: 'PLAYING';
-            color: #fff;
-            font-weight: 700;
-            letter-spacing: 1px;
         }
 
         .lyrics {
             font-size: 1.1rem;
-            line-height: 1.6;
-            color: #fff;
-            margin-bottom: 0;
-            font-weight: 400;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            min-height: 3.3em;
+            overflow: hidden;
+            border-right: 2px solid #fff;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
         }
 
         h1 {
-            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-size: 3.5rem;
             font-weight: 800;
-            line-height: 1;
-            letter-spacing: -2px;
             margin-bottom: 40px;
-            color: #ffffff;
-            text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            letter-spacing: -2px;
+            text-transform: uppercase;
         }
 
         .links {
             display: flex;
             flex-direction: column;
             gap: 15px;
-            width: 100%;
         }
 
-        .btn {
+        a {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 18px 24px;
-            border: 1px solid #333;
-            background: rgba(0, 0, 0, 0.6);
+            padding: 15px 20px;
+            background: #111;
             color: #fff;
             text-decoration: none;
             font-size: 1rem;
             font-weight: 500;
+            border: 1px solid #222;
             transition: all 0.2s ease;
             cursor: pointer;
-            font-family: inherit;
+            width: 100%;
+            text-align: left;
         }
 
-        .btn:hover {
-            border-color: #fff;
-            background: #000;
-        }
-
-        .btn span {
-            font-size: 0.9rem;
-            color: #888;
+        a:hover {
+            background-color: #fff;
+            color: #000;
         }
 
         .action-arrow {
@@ -123,8 +105,7 @@
             bottom: 30px;
             left: 50%;
             transform: translateX(-50%);
-            background: #fff;
-            color: #000;
+            background: #000;
             padding: 10px 20px;
             font-size: 0.9rem;
             opacity: 0;
@@ -135,75 +116,85 @@
         #toast.show {
             opacity: 1;
         }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #fff }
+        }
     </style>
 </head>
 <body>
 
-    <main id="scene">
-        <section class="player">
-            <div class="player-header">Noise MC — Детка, послушай</div>
-            <p class="lyrics">«Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять.»</p>
-        </section>
+<main id="scene">
+    <section class="player-header">Noize MC — Детка, послушай</section>
+    <p class="lyrics">«Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять.»</p>
 
-        <h1>SIZED #OWE</h1>
+    <h1>SIZED #OWE</h1>
 
-        <div class="links">
-            <a href="https://t.me/official_sized" target="_blank" class="btn">
-                <span>Telegram-аккаунт</span>
-                <span class="action-arrow">↗</span>
-            </a>
-            <a href="https://t.me/chernovikchernogo" target="_blank" class="btn">
-                <span>Telegram-канал</span>
-                <span class="action-arrow">↗</span>
-            </a>
-            <a href="https://www.tiktok.com/@ssssized" target="_blank" class="btn">
-                <span>TikTok</span>
-                <span class="action-arrow">↗</span>
-            </a>
-            <button onclick="copyDiscord('official_sized')" class="btn" id="discord-btn">
+    <div class="links">
+        <a href="https://t.me/official_sized" target="_blank">
+            <span>Telegram-аккаунт</span>
+            <span class="action-arrow">↗</span>
+        </a>
+        <a href="https://t.me/chernovikchernogo" target="_blank">
+            <span>Telegram-канал</span>
+            <span class="action-arrow">↗</span>
+        </a>
+        <a href="https://www.tiktok.com/@ssssized" target="_blank">
+            <span>TikTok</span>
+            <span class="action-arrow">↗</span>
+        </a>
+        <button onclick="copyDiscord('official_sized')" style="all: unset; width: 100%;">
+            <a href="#">
                 <span>Discord</span>
-                <span class="action-arrow">копировать</span>
-            </button>
-        </div>
-    </main>
+                <span class="action-arrow">копировать ↗</span>
+            </a>
+        </button>
+    </div>
+</main>
 
-    <div id="toast"></div>
+<div id="toast">«Скопировано»</div>
 
-    <script>
-        const scene = document.getElementById('scene');
-        let width = window.innerWidth;
-        let height = window.innerHeight;
+<script>
+    const scene = document.getElementById('scene');
+    let width = window.innerWidth;
+    let height = window.innerHeight;
 
-        window.addEventListener('resize', () => {
-            width = window.innerWidth;
-            height = window.innerHeight;
-        });
+    window.addEventListener('resize', () => {
+        width = window.innerWidth;
+        height = window.innerHeight;
+    });
 
-        window.addEventListener('deviceorientation', (e) => {
-            if (e.gamma !== null && e.beta !== null) {
-                let xAxis = e.gamma / 2;
-                let yAxis = e.beta / 2;
-                scene.style.transform = `rotateY(${xAxis}deg) rotateX(${-yAxis}deg)`;
-            }
-        });
-
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 2000);
+    window.addEventListener('deviceorientation', (e) => {
+        if (e.gamma !== null && e.beta !== null) {
+            let xAxis = e.gamma / 2;
+            let yAxis = e.beta / 2;
+            scene.style.transform = `rotateY(${xAxis}deg) rotateX(${-yAxis}deg)`;
         }
+    });
 
-        async function copyDiscord(username) {
-            try {
-                await navigator.clipboard.writeText(username);
-                showToast('Ник скопирован: ' + username);
-            } catch (err) {
-                showToast('Не удалось скопировать');
-            }
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2000);
+    }
+
+    async function copyDiscord(username) {
+        try {
+            await navigator.clipboard.writeText(username);
+            showToast('Ник скопирован: ' + username);
+        } catch (err) {
+            showToast('Не удалось скопировать');
         }
-    </script>
+    }
+</script>
 </body>
 </html>
