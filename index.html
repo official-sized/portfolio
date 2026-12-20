@@ -34,7 +34,7 @@
 
         #scene {
             width: 90%;
-            max-width: 560px;
+            max-width: 580px;
             background: rgba(10, 10, 10, 0.65);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -79,20 +79,21 @@
             font-size: 1.1rem;
             font-weight: 500;
             margin-bottom: 12px;
-            font-family: 'Inter', sans-serif;
             color: #fff;
         }
 
         .lyrics {
             font-family: 'Inter', sans-serif;
-            font-size: 1.05rem;
+            font-size: 0.95rem;
             line-height: 1.6;
             color: #d1d1d1;
             font-style: italic;
             width: 100%;
-            min-height: 4.8rem;
-            overflow-wrap: break-word;
+            min-height: 6rem;
             word-wrap: break-word;
+            overflow-wrap: break-word;
+            display: flex;
+            align-items: flex-start;
         }
 
         #title-container {
@@ -232,7 +233,7 @@
         let height = window.innerHeight;
 
         const titleStr = 'SIZED OWE';
-        const lyricsStr = '«Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять, распять.»';
+        const lyricsStr = 'Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять, распять.';
 
         window.addEventListener('resize', () => {
             width = window.innerWidth;
@@ -272,19 +273,16 @@
             }
         }
 
-        // Параллакс для мыши
         window.addEventListener('mousemove', (e) => {
             const xAxis = (width / 2 - e.clientX) / 28;
             const yAxis = (height / 2 - e.clientY) / 28;
             scene.style.transform = `rotateY(${-xAxis}deg) rotateX(${yAxis}deg)`;
         });
 
-        // Сброс параллакса
         document.addEventListener('mouseleave', () => {
             scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
         });
 
-        // Гироскоп для мобилок
         window.addEventListener('deviceorientation', (e) => {
             if (e.gamma !== null && e.beta !== null) {
                 const xAxis = Math.max(-20, Math.min(20, e.gamma / 2.5));
@@ -293,7 +291,6 @@
             }
         });
 
-        // Запуск анимаций
         typeWriter(titleEl, titleStr, 100, () => {
             typeWriter(lyricsEl, lyricsStr, 35);
         });
