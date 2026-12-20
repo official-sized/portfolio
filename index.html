@@ -1,286 +1,263 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SIZED OWE</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    user-select: none;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIZED OWE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
 
-  body, html {
-    width: 100%;
-    min-height: 100%;
-    background-color: #0a0a0a;
-    color: #fff;
-    font-family: 'Inter', sans-serif;
-    overflow-y: auto;
-    overflow-x: hidden;
-  }
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: #0a0a0a;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
 
-  body {
-    background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 20px;
-  }
+    body {
+      background-image: url('1797784476757.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
 
-  #scene {
-    width: 100%;
-    max-width: 600px;
-    background: rgba(10, 10, 10, 0.65);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 12px;
-    padding: 40px;
-    will-change: transform;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    transform-style: preserve-3d;
-    perspective: 1000px;
-    z-index: 10;
-  }
-
-  .player-header {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    opacity: 0.7;
-    margin-bottom: 25px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .player-header::after {
-    content: 'PLAYING';
-    font-weight: 700;
-  }
-
-  .track-info {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 1.1rem;
-    font-weight: 500;
-    margin-bottom: 20px;
-    line-height: 1.4;
-    color: #fff;
-  }
-
-  .lyrics {
-    font-family: 'Inter', sans-serif;
-    font-size: 1rem;
-    font-weight: 400;
-    color: #aaa;
-    margin-bottom: 40px;
-    line-height: 1.5;
-    min-height: 3em;
-  }
-
-  .cursor {
-    display: inline-block;
-    width: 8px;
-    height: 1.25em;
-    background-color: #fff;
-    margin-left: 4px;
-    vertical-align: -2px;
-    animation: blink 1s infinite;
-  }
-
-  .cursor.stopped {
-    animation: none;
-    opacity: 0;
-  }
-
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-  }
-
-  #title-container {
-    margin-bottom: 40px;
-  }
-
-  h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(2.5rem, 6vw, 3.8rem);
-    font-weight: 700;
-    text-align: center;
-    letter-spacing: -1.5px;
-    color: #fff;
-    text-transform: uppercase;
-  }
-
-  .button-group {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .action-btn {
-    width: 100%;
-    padding: 16px 20px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #fff;
-    font-size: 1rem;
-    font-weight: 500;
-    border-radius: 8px;
-    text-decoration: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: all 0.2s ease;
-    cursor: pointer;
-  }
-
-  .action-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.25);
-    transform: translateY(-2px);
-  }
-
-  #toast {
-    position: fixed;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: #fff;
-    color: #000;
-    font-family: 'JetBrains Mono', monospace;
-    padding: 12px 24px;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    pointer-events: none;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 100;
-  }
-
-  #toast.show {
-    transform: translateX(-50%) translateY(0);
-  }
-
-  @media (max-width: 600px) {
     #scene {
-      padding: 24px;
-      width: 95%;
+      width: 100%;
+      max-width: 600px;
+      background: rgba(10, 10, 10, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 40px;
+      perspective: 1000px;
+      will-change: transform;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-style: preserve-3d;
+      z-index: 10;
+    }
+
+    .player-header {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.95px;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .player-header::after {
+      content: 'PLAYING';
+      font-weight: 700;
+    }
+
+    .track-info {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+      line-height: 1.4;
+      color: #fff;
+    }
+
+    .lyrics {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.4;
+      margin-bottom: 35px;
+      min-height: 3em;
+    }
+
+    #title-container {
+      margin-bottom: 50px;
     }
 
     h1 {
-      font-size: 2.2rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 3.8rem);
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: -1.5px;
+      color: #fff;
+      text-transform: uppercase;
     }
-  }
-</style>
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .action-btn {
+      width: 100%;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .action-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .action-arrow::after {
+      content: '↗';
+      font-family: monospace;
+      font-size: 1.2rem;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #fff;
+      color: #000;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 100;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
 
-<div id="scene">
-  <div class="player-header"></div>
-  <div class="track-info">Noize MC — Детка, послушай</div>
-  <div class="lyrics" id="lyrics-text"></div>
+  <div id="scene">
+    <div class="player-header"></div>
+    <div class="track-info">Noize MC — Детка, послушай</div>
+    <div id="lyrics" class="lyrics"></div>
 
-  <div id="title-container">
-    <h1 id="title-text"></h1>
+    <div id="title-container">
+      <h1 id="title-text"></h1>
+    </div>
+
+    <div class="button-group">
+      <a href="https://t.me/official_sized" target="_blank" class="action-btn">
+        <span>Telegram-аккаунт</span>
+        <span class="action-arrow"></span>
+      </a>
+      <a href="https://t.me/chernovhkenego" target="_blank" class="action-btn">
+        <span>Telegram-канал</span>
+        <span class="action-arrow"></span>
+      </a>
+      <a href="https://www.tiktok.com/@ssssized" target="_blank" class="action-btn">
+        <span>TikTok</span>
+        <span class="action-arrow"></span>
+      </a>
+      <button class="action-btn" onclick="copyDiscord('sizeed_owe')">
+        <span>Discord</span>
+        <span class="action-arrow" style="font-size: 0.75rem; text-transform: uppercase;">копировать</span>
+      </button>
+    </div>
   </div>
 
-  <div class="button-group">
-    <a href="https://t.me/official_sized" target="_blank" rel="noopener" class="action-btn">
-      <span>Telegram-аккаунт</span>
-    </a>
-    <a href="https://t.me/chernovichkenego" target="_blank" rel="noopener" class="action-btn">
-      <span>Telegram-канал</span>
-    </a>
-    <a href="https://www.tiktok.com/@ssssized" target="_blank" rel="noopener" class="action-btn">
-      <span>TikTok</span>
-    </a>
-    <button class="action-btn" onclick="copyDiscord('official sized')">
-      <span>Discord</span>
-      <span>СКОПИРОВАТЬ</span>
-    </button>
-  </div>
-</div>
+  <div id="toast"></div>
 
-<div id="toast"></div>
+  <script>
+    const titleEl = document.getElementById('title-text');
+    const lyricEl = document.getElementById('lyrics');
+    const titleText = 'SIZED OWE';
+    const lyricText = 'Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять, раз пять.';
 
-<script>
-  const titleEl = document.getElementById('title-text');
-  const lyricEl = document.getElementById('lyrics-text');
-  const cursorEl = document.createElement('span');
-  cursorEl.className = 'cursor';
+    let toastTimeout;
 
-  const titleStr = 'SIZED OWE';
-  const lyricStr = 'Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять, раз пять.';
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
 
-  function typewriter(element, text, speed, callback) {
-    let i = 0;
-    function type() {
-      if (i < text.length) {
-        element.innerHTML = text.substring(0, i + 1) + '<span class="cursor"></span>';
-        i++;
-        setTimeout(type, speed);
-      } else {
-        const cursor = element.querySelector('.cursor');
-        if (cursor) cursor.classList.add('stopped');
-        if (callback) callback();
+    async function copyDiscord(username) {
+      try {
+        await navigator.clipboard.writeText(username);
+        showToast('Ник скопирован: ' + username);
+      } catch (err) {
+        showToast('Не удалось скопировать');
       }
     }
-    type();
-  }
 
-  function showToast(message) {
-    const toast = document.getElementById('toast');
-    toast.textContent = message;
-    toast.classList.add('show');
-    setTimeout(() => {
-      toast.classList.remove('show');
-    }, 2000);
-  }
-
-  async function copyDiscord(username) {
-    try {
-      await navigator.clipboard.writeText(username);
-      showToast('Ник скопирован: ' + username);
-    } catch (err) {
-      showToast('Не удалось скопировать');
+    function typewriter(element, text, speed, callback) {
+      let i = 0;
+      element.textContent = '';
+      function type() {
+        if (i < text.length) {
+          element.textContent += text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        } else if (callback) {
+          callback();
+        }
+      }
+      type();
     }
-  }
 
-  const scene = document.getElementById('scene');
-  
-  document.addEventListener('mousemove', (e) => {
-    const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
-    const yAxis = (e.pageY - window.innerHeight / 2) / 25;
-    scene.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
-  });
+    const scene = document.getElementById('scene');
 
-  document.addEventListener('mouseleave', () => {
-    scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
-  });
+    document.addEventListener('mousemove', (e) => {
+      const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+      const yAxis = (e.pageY - window.innerHeight / 2) / 25;
+      scene.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+    });
 
-  window.addEventListener('deviceorientation', (e) => {
-    if (e.gamma !== null && e.beta !== null) {
-      const xAxis = Math.max(-20, Math.min(20, e.gamma / 2.5));
-      const yAxis = Math.max(-20, Math.min(20, (e.beta - 45) / 2.5));
-      scene.style.transform = `rotateY(${xAxis}deg) rotate(${-yAxis}deg)`;
-    }
-  });
+    document.addEventListener('mouseleave', () => {
+      scene.style.transform = `rotateY(0deg) rotateX(0deg)`;
+    });
 
-  typewriter(titleEl, titleStr, 100, () => {
-    typewriter(lyricEl, lyricStr, 35);
-  });
-</script>
+    window.addEventListener('deviceorientation', (e) => {
+      if (e.gamma !== null && e.beta !== null) {
+        const xAxis = Math.max(-20, Math.min(20, e.gamma / 2.5));
+        const yAxis = Math.max(-20, Math.min(20, (e.beta - 45) / 2.5));
+        scene.style.transform = `rotateY(${xAxis}deg) rotateX(${-yAxis}deg)`;
+      }
+    });
+
+    typewriter(titleEl, titleText, 100, () => {
+      typewriter(lyricEl, lyricText, 35);
+    });
+  </script>
 </body>
 </html>
