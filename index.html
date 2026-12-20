@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIZED #OWE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
@@ -23,81 +26,125 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
-            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             color: #fff;
             perspective: 1000px;
+            overflow-x: hidden;
             overflow-y: auto;
         }
 
         #scene {
             width: 100%;
-            max-width: 600px;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(10px);
-            padding: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.1s ease-out;
+            max-width: 560px;
+            background: rgba(10, 10, 10, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 36px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            transition: transform 0.12s ease-out;
             transform-style: preserve-3d;
+            will-change: transform;
         }
 
-        .class-player-header {
-            font-family: monospace;
-            font-size: 0.9rem;
-            color: #aaa;
+        .player-header {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: #bbb;
             margin-bottom: 10px;
             text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            letter-spacing: 0.5px;
+        }
+
+        .player-header::after {
+            content: 'PLAYING';
+            color: #fff;
+            font-weight: 500;
+            letter-spacing: 1.5px;
         }
 
         .lyrics {
-            font-size: 1.1rem;
-            line-height: 1.5;
-            margin-bottom: 30px;
-            min-height: 3.3em;
-            overflow: hidden;
-            border-right: 2px solid #fff;
-            white-space: nowrap;
-            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.02rem;
+            line-height: 1.6;
+            color: #f0f0f0;
+            margin-bottom: 32px;
+            min-height: 4.8em;
+            white-space: normal;
+            word-wrap: break-word;
+            font-style: italic;
         }
 
         h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            margin-bottom: 40px;
-            letter-spacing: -2px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.4rem, 8vw, 3.8rem);
+            font-weight: 700;
+            margin-bottom: 36px;
+            letter-spacing: -1.5px;
             text-transform: uppercase;
+            text-align: center;
+            min-height: 1.2em;
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background-color: #fff;
+            margin-left: 3px;
+            vertical-align: middle;
+            animation: blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes blink-caret {
+            from, to { opacity: 0; }
+            50% { opacity: 1; }
         }
 
         .links {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 12px;
         }
 
-        a {
+        .btn {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 20px;
-            background: #111;
+            padding: 16px 22px;
+            background: rgba(15, 15, 15, 0.72);
             color: #fff;
             text-decoration: none;
-            font-size: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
             font-weight: 500;
-            border: 1px solid #222;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 6px;
             transition: all 0.2s ease;
             cursor: pointer;
             width: 100%;
             text-align: left;
         }
 
-        a:hover {
+        .btn:hover {
             background-color: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        .btn:hover .action-arrow {
             color: #000;
         }
 
         .action-arrow {
-            font-family: monospace;
-            color: #888;
+            font-family: 'JetBrains Mono', monospace;
+            color: #999;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
         }
 
         #toast {
@@ -105,77 +152,114 @@
             bottom: 30px;
             left: 50%;
             transform: translateX(-50%);
-            background: #000;
+            background: #fff;
+            color: #000;
+            font-family: 'JetBrains Mono', monospace;
             padding: 10px 20px;
-            font-size: 0.9rem;
+            border-radius: 6px;
+            font-size: 0.88rem;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.3s ease;
+            z-index: 100;
         }
 
         #toast.show {
             opacity: 1;
-        }
-
-        @keyframes typing {
-            from { width: 0 }
-            to { width: 100% }
-        }
-
-        @keyframes blink-caret {
-            from, to { border-color: transparent }
-            50% { border-color: #fff }
         }
     </style>
 </head>
 <body>
 
 <main id="scene">
-    <section class="player-header">Noize MC — Детка, послушай</section>
-    <p class="lyrics">«Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять.»</p>
+    <div class="player-header">
+        <span>Noize MC — Детка, послушай</span>
+    </div>
+    <p class="lyrics" id="lyrics-text"></p>
 
-    <h1>SIZED #OWE</h1>
+    <h1 id="main-title"></h1>
 
     <div class="links">
-        <a href="https://t.me/official_sized" target="_blank">
+        <a href="https://t.me/official_sized" target="_blank" class="btn">
             <span>Telegram-аккаунт</span>
             <span class="action-arrow">↗</span>
         </a>
-        <a href="https://t.me/chernovikchernogo" target="_blank">
+        <a href="https://t.me/chernovikchernogo" target="_blank" class="btn">
             <span>Telegram-канал</span>
             <span class="action-arrow">↗</span>
         </a>
-        <a href="https://www.tiktok.com/@ssssized" target="_blank">
+        <a href="https://www.tiktok.com/@ssssized" target="_blank" class="btn">
             <span>TikTok</span>
             <span class="action-arrow">↗</span>
         </a>
-        <button onclick="copyDiscord('official_sized')" style="all: unset; width: 100%;">
-            <a href="#">
-                <span>Discord</span>
-                <span class="action-arrow">копировать ↗</span>
-            </a>
+        <button type="button" onclick="copyDiscord('official_sized')" class="btn">
+            <span>Discord</span>
+            <span class="action-arrow">копировать ↗</span>
         </button>
     </div>
 </main>
 
-<div id="toast">«Скопировано»</div>
+<div id="toast">Скопировано</div>
 
 <script>
     const scene = document.getElementById('scene');
     let width = window.innerWidth;
     let height = window.innerHeight;
+    let isUsingMouse = false;
 
     window.addEventListener('resize', () => {
         width = window.innerWidth;
         height = window.innerHeight;
     });
 
+    window.addEventListener('mousemove', (e) => {
+        isUsingMouse = true;
+        const xAxis = (width / 2 - e.clientX) / 28;
+        const yAxis = (height / 2 - e.clientY) / 28;
+        scene.style.transform = `rotateY(${-xAxis}deg) rotateX(${yAxis}deg)`;
+    });
+
+    document.addEventListener('mouseleave', () => {
+        scene.style.transform = `rotateY(0deg) rotateX(0deg)`;
+    });
+
     window.addEventListener('deviceorientation', (e) => {
-        if (e.gamma !== null && e.beta !== null) {
-            let xAxis = e.gamma / 2;
-            let yAxis = e.beta / 2;
+        if (!isUsingMouse && e.gamma !== null && e.beta !== null) {
+            const xAxis = Math.max(-20, Math.min(20, e.gamma / 2.5));
+            const yAxis = Math.max(-20, Math.min(20, (e.beta - 45) / 2.5));
             scene.style.transform = `rotateY(${xAxis}deg) rotateX(${-yAxis}deg)`;
         }
+    });
+
+    function typeWriter(element, text, speed, callback) {
+        let i = 0;
+        const cursor = document.createElement('span');
+        cursor.className = 'cursor';
+        const textNode = document.createTextNode('');
+        element.innerHTML = '';
+        element.appendChild(textNode);
+        element.appendChild(cursor);
+
+        function type() {
+            if (i < text.length) {
+                textNode.textContent += text.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            } else if (callback) {
+                cursor.remove();
+                callback();
+            }
+        }
+        type();
+    }
+
+    const titleEl = document.getElementById('main-title');
+    const lyricsEl = document.getElementById('lyrics-text');
+    const titleStr = 'SIZED #OWE';
+    const lyricsStr = '«Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять.»';
+
+    typeWriter(titleEl, titleStr, 95, () => {
+        typeWriter(lyricsEl, lyricsStr, 30);
     });
 
     function showToast(message) {
