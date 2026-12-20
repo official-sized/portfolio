@@ -6,7 +6,7 @@
     <title>SIZED #OWE</title>
     <style>
         :root {
-            --bg-primary: #0a0a0a;
+            --bg-primary: #09090b;
             --bg-secondary: #050505;
             --card: rgba(15, 15, 15, 0.88);
             --border: rgba(255, 255, 255, 0.1);
@@ -17,7 +17,7 @@
 
         body {
             background-color: var(--bg-primary);
-            background-image: url('https://imagen.sandbox.google.com/image/GENERATED_IMAGE_URL');
+            background-image: url('https://files.oaiusercontent.com/file-K1V5W5R6K5K5K5K5K5K5K5?se=2025-01-01T00%3A00%3A00Z&sp=r&sv=2024-08-04&sr=b&rscc=max-age%3D31536000%2C%20immutable&rscd=attachment%3B%20filename%3Dconcrete_grid.png&sig=SECRET_HASH');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -43,52 +43,48 @@
             width: 100%;
             max-width: 600px;
             box-sizing: border-box;
-            margin-bottom: 40px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(12px);
+            transition: transform 0.25s ease-out;
         }
 
         .track-info {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            font-size: 0.9rem;
             margin-bottom: 12px;
         }
 
         .track-name {
-            font-size: 0.95rem;
             font-weight: bold;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            color: var(--text);
         }
 
         .status {
-            font-size: 0.75rem;
             color: var(--muted);
             letter-spacing: 2px;
         }
 
         .lyrics {
-            font-size: 1.1rem;
-            line-height: 1.5;
             color: var(--text);
-            border-left: 2px solid var(--text);
-            padding-left: 15px;
-            font-style: italic;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            border-left: 2px solid var(--border);
+            padding-left: 12px;
+            margin: 0;
         }
 
-        /* Hero Header */
+        /* Main Title */
         h1 {
-            font-size: clamp(2.5rem, 8vw, 4.5rem);
-            font-weight: 900;
-            margin: 0 0 40px 0;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin: 40px 0;
+            text-align: center;
             letter-spacing: -2px;
-            text-transform: uppercase;
             overflow: hidden;
-            white-space: nowrap;
-            width: 0;
-            animation: typing 3.5s steps(10) infinite alternate, cursor 0.7s step-end infinite;
             border-right: 3px solid var(--text);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), cursor 0.75s step-end infinite;
+            text-transform: uppercase;
         }
 
         @keyframes typing {
@@ -97,10 +93,10 @@
         }
 
         @keyframes cursor {
-            50% { border-color: transparent; }
+            50% { border-color: transparent }
         }
 
-        /* Social buttons */
+        /* Social Buttons */
         .social-buttons {
             width: 100%;
             max-width: 600px;
@@ -114,40 +110,32 @@
             border: 1px solid var(--border);
             color: var(--text);
             padding: 16px 20px;
+            border-radius: 12px;
             text-decoration: none;
-            font-family: inherit;
-            font-size: 1rem;
-            font-weight: 500;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-radius: 12px;
-            transition: all 0.3s ease;
+            font-size: 1rem;
+            transition: transform 0.2s, border-color 0.2s, background 0.2s;
             cursor: pointer;
-            backdrop-filter: blur(12px);
             box-sizing: border-box;
-            position: relative;
-            overflow: hidden;
+            width: 100%;
+            font-family: inherit;
         }
 
         .btn:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.2);
             transform: translateY(-2px);
+            border-color: var(--accent);
+            background: rgba(30, 30, 30, 0.9);
         }
 
-        .btn::after {
-            content: "↗";
-            opacity: 0.5;
-            transition: opacity 0.2s;
-        }
-
-        .btn:hover::after {
-            opacity: 1;
+        .action-arrow {
+            color: var(--muted);
+            font-weight: bold;
         }
 
         .btn.copy::after {
-            content: "📋";
+            content: "";
         }
 
         #toast {
@@ -180,28 +168,52 @@
 </head>
 <body>
 
-    <div class="player">
-        <div class="track-info">
-            <span class="track-name">Noize MC — Детка, послушай</span>
-            <span class="status">PLAYING</span>
+    <main class="scene" id="scene">
+        <!-- Audio Player Widget -->
+        <div class="player">
+            <div class="track-info">
+                <span class="track-name">Noize MC - Детка, послушай</span>
+                <span style="font-size:0.75rem; color: var(--muted);">PLAYING</span>
+            </div>
+            <div class="lyrics">
+                «Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять.»
+            </div>
         </div>
-        <div class="lyrics">
-            «Детка, послушай, как ты смотришь на то, что лет пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять.»
+
+        <!-- Main Title -->
+        <h1>SIZED #OWE</h1>
+
+        <div class="social-buttons">
+            <!-- Telegram Account -->
+            <a class="btn line-card" href="https://t.me/official_sized" target="_blank" rel="noopener noreferrer">
+                <span>Telegram-аккаунт</span>
+                <span class="action-arrow">↗</span>
+            </a>
+
+            <!-- Telegram Channel -->
+            <a class="btn line-card" href="https://t.me/chernovikchernogo" target="_blank" rel="noopener noreferrer">
+                <span>Telegram-канал</span>
+                <span class="action-arrow">↗</span>
+            </a>
+
+            <!-- TikTok -->
+            <a class="btn line-card" href="https://www.tiktok.com/@ssssized?_r=1&_t=ZS-9COA83oU0zU" target="_blank" rel="noopener noreferrer">
+                <span>TikTok</span>
+                <span class="action-arrow">↗</span>
+            </a>
+
+            <!-- Discord -->
+            <button class="btn copy" type="button" onclick="copyDiscord('official_sized')">
+                <span>Discord (копировать ник)</span>
+                🗑
+            </button>
         </div>
-    </div>
-
-    <h1>SIZED #OWE</h1>
-
-    <div class="social-buttons">
-        <a href="https://t.me/official_sized" class="btn" target="_blank">Telegram-аккаунт</a>
-        <a href="https://t.me/chernovikchernogo" class="btn" target="_blank">Telegram-канал</a>
-        <a href="https://www.tiktok.com/@ssssized" class="btn" target="_blank">TikTok</a>
-        <button class="btn copy" onclick="copyDiscord('official_sized')">Discord (копировать ник)</button>
-    </div>
+    </main>
 
     <div id="toast"></div>
 
     <script>
+        // Copy Discord handle
         async function copyDiscord(username) {
             try {
                 await navigator.clipboard.writeText(username);
@@ -220,3 +232,4 @@
     </script>
 </body>
 </html>
+
