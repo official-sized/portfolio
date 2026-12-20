@@ -17,9 +17,10 @@
 
         body {
             background-color: var(--bg-primary);
-            background-image: 
-                radial-gradient(circle at 50% 30%, #151515 0%, #09090b 70%),
-                repeating-linear-gradient(0deg, transparent, transparent 2px, var(--border) 2px, var(--border) 3px);
+            background-image: url('1000005433.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             margin: 0;
             padding: 20px;
@@ -51,15 +52,16 @@
         }
 
         .track-name {
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: var(--text);
-            font-weight: 500;
+            font-weight: 700;
         }
 
         .status {
             font-size: 0.75rem;
             color: var(--muted);
             letter-spacing: 0.1em;
+            font-weight: 700;
         }
 
         .lyrics {
@@ -69,12 +71,13 @@
             margin: 0;
             padding-left: 12px;
             border-left: 1px solid var(--accent);
+            font-weight: 600;
         }
 
         h1 {
             color: var(--text);
             font-size: clamp(2.5rem, 8vw, 4rem);
-            font-weight: 800;
+            font-weight: 900;
             letter-spacing: -0.04em;
             margin: 0 0 40px 0;
             overflow: hidden;
@@ -111,6 +114,7 @@
             width: 100%;
             box-sizing: border-box;
             border-radius: 0;
+            font-weight: 700;
         }
 
         .btn:hover {
@@ -140,7 +144,7 @@
             opacity: 0;
             transition: opacity 0.3s ease;
             font-size: 0.9rem;
-            font-weight: 500;
+            font-weight: 700;
         }
 
         #toast.show {
