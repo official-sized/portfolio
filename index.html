@@ -6,7 +6,7 @@
     <title>SIZED #OWE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
@@ -15,52 +15,66 @@
             user-select: none;
         }
 
-        body {
-            background-color: #0d0d0d;
-            background-image: url('1797784476757.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            min-height: 100vh;
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            font-family: 'Inter', sans-serif;
+            color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
             perspective: 1000px;
-            overflow-y: auto;
+        }
+
+        .ambient-glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: url('1797784476757.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.3) blur(1px);
+            z-index: 0;
+            pointer-events: none;
         }
 
         #scene {
-            width: 100%;
+            position: relative;
+            z-index: 1;
+            width: 90%;
             max-width: 600px;
-            padding: 2rem;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             transform-style: preserve-3d;
             will-change: transform;
+            padding: 2rem;
+            background: rgba(10, 10, 10, 0.7);
+            border: 1px solid #333;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
         }
 
-        .audio-player {
+        .player-container {
             width: 100%;
             margin-bottom: 2rem;
-            padding: 1.5rem;
-            background: rgba(0, 0, 0, 0.7);
+            text-align: left;
             border-left: 2px solid #fff;
-            color: #fff;
+            padding-left: 1rem;
         }
 
         .player-header {
-            font-size: 0.75rem;
             font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
             color: #bbb;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
             margin-bottom: 0.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            letter-spacing: 0.5px;
         }
 
         .player-header::after {
@@ -73,35 +87,98 @@
         .track-info {
             font-size: 1.1rem;
             font-weight: 500;
-            margin-bottom: 1rem;
-            font-family: 'Inter', sans-serif;
+            margin-bottom: 0.8rem;
         }
 
         .lyrics {
-            font-family: 'Inter', sans-serif;
-            font-size: 1.02rem;
-            line-height: 1.6;
-            white-space: normal;
-            word-wrap: break-word;
-            font-style: italic;
+            font-size: 1rem;
+            line-height: 1.5;
             color: #ccc;
-            margin-bottom: 3.23rem;
-            min-height: 4.8rem;
+            font-style: italic;
+            height: 1.5rem;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        #title-container {
             width: 100%;
-            text-align: left;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            min-height: 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         h1 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(2.4rem, 8vw, 3.8rem);
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
             font-weight: 700;
-            margin-bottom: 3.23rem;
-            letter-spacing: -0.05px;
             color: #fff;
             text-transform: uppercase;
-            text-align: center;
-            width: 100%;
+            letter-spacing: -1px;
             cursor: pointer;
+        }
+
+        .button-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #333;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 400;
+            text-align: left;
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #777;
+            padding-left: 1.25rem;
+        }
+
+        .action-arrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: #666;
+            transition: color 0.25s ease;
+        }
+
+        .action-btn:hover .action-arrow {
+            color: #fff;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #fff;
+            color: #000;
+            padding: 0.8rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            pointer-events: none;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 10;
+        }
+
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
         }
 
         .cursor {
@@ -109,101 +186,56 @@
             width: 8px;
             height: 1.25em;
             background-color: #fff;
+            margin-left: 2px;
             vertical-align: middle;
-            margin-left: 5px;
-            animation: blink 1s infinite;
+            animation: blink 0.8s infinite;
         }
 
         @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
+            0%, 50% { opacity: 1; }
+            50.1%, 100% { opacity: 0; }
         }
 
-        .button-group {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .action-button {
-            width: 100%;
-            padding: 1rem 1.5rem;
-            background: rgba(0, 0, 0, 0.7);
-            color: #fff;
-            text-decoration: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-family: 'Inter', sans-serif;
-            font-size: 1rem;
-            font-weight: 500;
-            border: 1px solid #222;
-            transition: color 0.2s ease, background-color 0.2s ease;
-        }
-
-        .action-button:hover {
-            background-color: #fff;
-            color: #000;
-        }
-
-        .action-arrow {
-            font-family: 'JetBrains Mono', monospace;
-            color: #888;
-            font-size: 0.9rem;
-            transition: color 0.2s ease;
-        }
-
-        .action-button:hover .action-arrow {
-            color: #000;
-        }
-
-        #toast {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #fff;
-            color: #000;
-            font-family: 'JetBrains Mono', monospace;
-            padding: 10px 20px;
-            border-radius: 0px;
-            font-size: 0.9rem;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-        }
-
-        #toast.show {
-            opacity: 1;
+        @media (max-width: 600px) {
+            #scene {
+                padding: 1.5rem;
+                width: 95%;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
         }
     </style>
 </head>
 <body>
 
+    <div class="ambient-glow"></div>
+
     <div id="scene">
-        <div class="audio-player">
+        <div class="player-container">
             <div class="player-header"></div>
             <div class="track-info">Noize MC — Детка, послушай</div>
             <div class="lyrics" id="lyrics-text"></div>
         </div>
 
-        <h1 id="main-title"><span id="title-text"></span><span class="cursor">|</span></h1>
+        <div id="title-container">
+            <h1 id="title-text"></h1>
+        </div>
 
         <div class="button-group">
-            <a href="https://t.me/official_sized" target="_blank" rel="noopener noreferrer" class="action-button">
+            <a href="https://t.me/official_sized" target="_blank" rel="noopener" class="action-btn">
                 <span>Telegram-аккаунт</span>
                 <span class="action-arrow">↗</span>
             </a>
-            <a href="https://t.me/chernovikchernogo" target="_blank" rel="noopener noreferrer" class="action-button">
+            <a href="https://t.me/chernovikchernogo" target="_blank" rel="noopener" class="action-btn">
                 <span>Telegram-канал</span>
                 <span class="action-arrow">↗</span>
             </a>
-            <a href="https://www.tiktok.com/@ssssized" target="_blank" rel="noopener noreferrer" class="action-button">
+            <a href="https://www.tiktok.com/@ssssized" target="_blank" rel="noopener" class="action-btn">
                 <span>TikTok</span>
                 <span class="action-arrow">↗</span>
             </a>
-            <button onclick="copyDiscord('official_sized')" class="action-button" style="border: none; cursor: pointer; text-align: left;">
+            <button class="action-btn" onclick="copyDiscord('official_sized')">
                 <span>Discord</span>
                 <span class="action-arrow">копировать ↗</span>
             </button>
@@ -213,45 +245,24 @@
     <div id="toast"></div>
 
     <script>
+        const titleEl = document.getElementById('title-text');
+        const lyricsEl = document.getElementById('lyrics-text');
+        const toast = document.getElementById('toast');
         const scene = document.getElementById('scene');
-        let width = window.innerWidth;
-        let height = window.innerHeight;
 
-        window.addEventListener('resize', () => {
-            width = window.innerWidth;
-            height = window.innerHeight;
-        });
-
-        window.addEventListener('deviceorientation', (e) => {
-            if (e.beta !== null && e.gamma !== null) {
-                let xAxis = e.gamma / 2;
-                let yAxis = -e.beta / 2;
-                xAxis = Math.max(Math.min(xAxis, 20), -20);
-                yAxis = Math.max(Math.min(yAxis, 20), -20);
-                scene.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
-            }
-        });
-
-        window.addEventListener('mousemove', (e) => {
-            let xAxis = (e.clientX - width / 2) / -20;
-            let yAxis = (e.clientY - height / 2) / 20;
-            xAxis = Math.max(Math.min(xAxis, 20), -20);
-            yAxis = Math.max(Math.min(yAxis, 20), -20);
-            scene.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
-        });
+        const titleStr = '#SIZED #OWE';
+        const lyricsStr = 'Детка, послушай, как ты смотришь на то, что лет через пять я...';
 
         function typeWriter(element, text, speed, callback) {
             let i = 0;
             element.innerHTML = '';
             const cursor = document.createElement('span');
             cursor.className = 'cursor';
-            const textNode = document.createTextNode('');
-            element.appendChild(textNode);
-            element.appendChild(cursor);
-
+            
             function type() {
                 if (i < text.length) {
-                    textNode.textContent += text.charAt(i);
+                    element.innerHTML = text.substring(0, i + 1);
+                    element.appendChild(cursor);
                     i++;
                     setTimeout(type, speed);
                 } else if (callback) {
@@ -262,7 +273,6 @@
         }
 
         function showToast(message) {
-            const toast = document.getElementById('toast');
             toast.textContent = message;
             toast.classList.add('show');
             setTimeout(() => {
@@ -279,13 +289,22 @@
             }
         }
 
-        const title = document.getElementById('title-text');
-        const lyrics = document.getElementById('lyrics-text');
-        const titleStr = 'SIZED #OWE';
-        const lyricsStr = '«Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не...';
+        // Параллакс для мыши
+        window.addEventListener('mousemove', (e) => {
+            const { innerWidth, innerHeight } = window;
+            const xAxis = (innerWidth / 2 - e.clientX) / -25;
+            const yAxis = (innerHeight / 2 - e.clientY) / 25;
+            scene.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
 
-        typeWriter(title, titleStr, 100, () => {
-            typeWriter(lyrics, lyricsStr, 30);
+        // Сброс параллакса
+        window.addEventListener('mouseleave', () => {
+            scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+
+        // Запуск анимаций
+        typeWriter(titleEl, titleStr, 100, () => {
+            typeWriter(lyricsEl, lyricsStr, 30);
         });
     </script>
 </body>
