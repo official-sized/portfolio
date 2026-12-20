@@ -14,41 +14,52 @@
 
         body {
             background-color: #0d0d0d;
-            background-image: url('1000005433.jpg');
+            background-image: url('1797784476757.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
-            color: #ffffff;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             min-height: 100vh;
             display: flex;
-            justify-content: center;
             align-items: center;
-            overflow: hidden;
+            justify-content: center;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #fff;
+            perspective: 1000px;
         }
 
         #scene {
             width: 100%;
-            max-width: 600px;
-            padding: 20px;
+            max-width: 450px;
             text-align: center;
+            transform-style: preserve-3d;
             will-change: transform;
         }
 
         .player {
-            border: 1px solid #333333;
-            background: rgba(15, 15, 15, 0.85);
-            padding: 24px;
-            margin-bottom: 30px;
-            text-align: center;
+            background: rgba(0, 0, 0, 0.65);
+            border: 1px solid #333;
+            padding: 16px 20px;
+            margin-bottom: 40px;
+            text-align: left;
+            position: relative;
         }
 
         .player-header {
-            font-size: 0.8rem;
-            color: #888;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 12px;
-            font-family: monospace;
+            font-size: 0.8rem;
+            color: #aaa;
             text-transform: uppercase;
+        }
+
+        .player-header::after {
+            content: 'PLAYING';
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 1px;
         }
 
         .lyrics {
@@ -89,13 +100,17 @@
             font-weight: 500;
             transition: all 0.2s ease;
             cursor: pointer;
-            width: 100%;
-            text-align: left;
+            font-family: inherit;
         }
 
         .btn:hover {
             border-color: #fff;
             background: #000;
+        }
+
+        .btn span {
+            font-size: 0.9rem;
+            color: #888;
         }
 
         .action-arrow {
@@ -133,26 +148,26 @@
         <h1>SIZED #OWE</h1>
 
         <div class="links">
-            <a href="https://t.me/official_sized" target="_blank" rel="noopener noreferrer" class="btn">
+            <a href="https://t.me/official_sized" target="_blank" class="btn">
                 <span>Telegram-аккаунт</span>
                 <span class="action-arrow">↗</span>
             </a>
-            <a href="https://t.me/chernovikchernogo" target="_blank" rel="noopener noreferrer" class="btn">
+            <a href="https://t.me/chernovikchernogo" target="_blank" class="btn">
                 <span>Telegram-канал</span>
                 <span class="action-arrow">↗</span>
             </a>
-            <a href="https://www.tiktok.com/@ssssized" target="_blank" rel="noopener noreferrer" class="btn">
+            <a href="https://www.tiktok.com/@ssssized" target="_blank" class="btn">
                 <span>TikTok</span>
                 <span class="action-arrow">↗</span>
             </a>
-            <button onclick="copyDiscord('official_sized')" class="btn">
+            <button onclick="copyDiscord('official_sized')" class="btn" id="discord-btn">
                 <span>Discord</span>
-                <span class="action-arrow">copy</span>
+                <span class="action-arrow">копировать</span>
             </button>
         </div>
     </main>
 
-    <div id="toast">Скопировано</div>
+    <div id="toast"></div>
 
     <script>
         const scene = document.getElementById('scene');
@@ -166,8 +181,8 @@
 
         window.addEventListener('deviceorientation', (e) => {
             if (e.gamma !== null && e.beta !== null) {
-                let xAxis = e.gamma / 3; 
-                let yAxis = e.beta / 3;
+                let xAxis = e.gamma / 2;
+                let yAxis = e.beta / 2;
                 scene.style.transform = `rotateY(${xAxis}deg) rotateX(${-yAxis}deg)`;
             }
         });
