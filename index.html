@@ -19,96 +19,78 @@
             background-position: center;
             background-attachment: fixed;
             color: #ffffff;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             overflow: hidden;
-            perspective: 1000px;
         }
 
-        .scene {
+        #scene {
             width: 100%;
             max-width: 600px;
             padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transform-style: preserve-3d;
+            text-align: center;
+            will-change: transform;
         }
 
         .player {
-            width: 100%;
-            background: rgba(18, 18, 18, 0.85);
-            border: 1px solid #333;
-            padding: 20px;
-            margin-bottom: 40px;
-            text-align: left;
-            position: relative;
-        }
-
-        .player-header {
-            font-size: 0.85rem;
-            color: #ccc;
-            margin-bottom: 15px;
-            display: flex;
-            justify-content: space-between;
-            font-family: monospace;
-        }
-
-        .lyrics {
-            font-size: 0.95rem;
-            line-height: 1.5;
-            color: #fff;
-            margin-bottom: 20px;
-            font-weight: 500;
-        }
-
-        h1 {
-            font-size: clamp(3rem, 10vw, 5.5rem);
-            font-weight: 800;
-            line-height: 1;
-            letter-spacing: -2px;
-            white-space: nowrap;
-            overflow: hidden;
-            border-right: 2px solid #ffffff;
-            width: 0;
-            animation: typing 3.5s steps(10, end) forwards;
-            display: inline-block;
-            margin-bottom: 60px;
+            border: 1px solid #333333;
+            background: rgba(15, 15, 15, 0.85);
+            padding: 24px;
+            margin-bottom: 30px;
             text-align: center;
         }
 
-        @keyframes typing {
-            from { width: 0; }
-            to { width: 100%; }
+        .player-header {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 12px;
+            font-family: monospace;
+            text-transform: uppercase;
+        }
+
+        .lyrics {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #fff;
+            margin-bottom: 0;
+            font-weight: 400;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -2px;
+            margin-bottom: 40px;
+            color: #ffffff;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.5);
         }
 
         .links {
-            width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 20px;
-            max-width: 400px;
+            gap: 15px;
+            width: 100%;
         }
 
         .btn {
-            background: rgba(0, 0, 0, 0.8);
-            border: 1px solid #3a3a3a;
-            color: #fff;
-            padding: 20px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            text-decoration: none;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding: 18px 24px;
+            border: 1px solid #333;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
             transition: all 0.2s ease;
             cursor: pointer;
             width: 100%;
-            font-family: inherit;
+            text-align: left;
         }
 
         .btn:hover {
@@ -116,39 +98,61 @@
             background: #000;
         }
 
-        .btn span {
-            font-size: 0.9rem;
+        .action-arrow {
+            font-family: monospace;
             color: #888;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            color: #000;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        #toast.show {
+            opacity: 1;
         }
     </style>
 </head>
 <body>
 
-    <div class="scene" id="scene">
-        <div class="player">
-            <div class="player-header">
-                <span>Noise MC - Детка, послушай</span>
-                <span>PLAYING</span>
-            </div>
-            <div class="lyrics">
-                "Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять."
-            </div>
-        </div>
+    <main id="scene">
+        <section class="player">
+            <div class="player-header">Noise MC — Детка, послушай</div>
+            <p class="lyrics">«Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять.»</p>
+        </section>
 
         <h1>SIZED #OWE</h1>
 
         <div class="links">
-            <a href="https://t.me/official_sized" class="btn" target="_blank" rel="noopener">
-                Telegram-аккаунт <span>↗</span>
+            <a href="https://t.me/official_sized" target="_blank" rel="noopener noreferrer" class="btn">
+                <span>Telegram-аккаунт</span>
+                <span class="action-arrow">↗</span>
             </a>
-            <a href="https://t.me/chernovikchernogo" class="btn" target="_blank" rel="noopener">
-                Telegram-канал <span>↗</span>
+            <a href="https://t.me/chernovikchernogo" target="_blank" rel="noopener noreferrer" class="btn">
+                <span>Telegram-канал</span>
+                <span class="action-arrow">↗</span>
             </a>
-            <button class="btn" id="discord-btn">
-                Discord <span>Copy</span>
+            <a href="https://www.tiktok.com/@ssssized" target="_blank" rel="noopener noreferrer" class="btn">
+                <span>TikTok</span>
+                <span class="action-arrow">↗</span>
+            </a>
+            <button onclick="copyDiscord('official_sized')" class="btn">
+                <span>Discord</span>
+                <span class="action-arrow">copy</span>
             </button>
         </div>
-    </div>
+    </main>
+
+    <div id="toast">Скопировано</div>
 
     <script>
         const scene = document.getElementById('scene');
@@ -160,29 +164,31 @@
             height = window.innerHeight;
         });
 
-        window.addEventListener('mousemove', (e) => {
-            let xAxis = (width / 2 - e.pageX) / 25;
-            let yAxis = (height / 2 - e.pageY) / 25;
-            scene.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
-        });
-
         window.addEventListener('deviceorientation', (e) => {
-            let xAxis = e.gamma / 2;
-            let yAxis = e.beta / 2;
-            scene.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            if (e.gamma !== null && e.beta !== null) {
+                let xAxis = e.gamma / 3; 
+                let yAxis = e.beta / 3;
+                scene.style.transform = `rotateY(${xAxis}deg) rotateX(${-yAxis}deg)`;
+            }
         });
 
-        const discordBtn = document.getElementById('discord-btn');
-        discordBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            navigator.clipboard.writeText('official_sized').then(() => {
-                const originalText = discordBtn.innerHTML;
-                discordBtn.innerHTML = 'Copied!';
-                setTimeout(() => {
-                    discordBtn.innerHTML = originalText;
-                }, 2000);
-            });
-        });
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        async function copyDiscord(username) {
+            try {
+                await navigator.clipboard.writeText(username);
+                showToast('Ник скопирован: ' + username);
+            } catch (err) {
+                showToast('Не удалось скопировать');
+            }
+        }
     </script>
 </body>
 </html>
