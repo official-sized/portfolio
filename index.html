@@ -5,216 +5,184 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIZED #OWE</title>
     <style>
-        :root {
-            --bg-primary: #09090b;
-            --bg-secondary: #050505;
-            --card: rgba(15, 15, 15, 0.88);
-            --border: rgba(255, 255, 255, 0.12);
-            --text: #EDEDED;
-            --muted: #888888;
-            --accent: #FF5500;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
         }
 
         body {
-            background-color: var(--bg-primary);
+            background-color: #0d0d0d;
             background-image: url('1000005433.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
+            color: #ffffff;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow-x: hidden;
+            overflow: hidden;
+            perspective: 1000px;
         }
 
-        main {
+        .scene {
             width: 100%;
-            max-width: 480px;
+            max-width: 600px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
         }
 
         .player {
-            background: var(--card);
-            border: 1px solid var(--border);
+            width: 100%;
+            background: rgba(18, 18, 18, 0.85);
+            border: 1px solid #333;
             padding: 20px;
             margin-bottom: 40px;
+            text-align: left;
             position: relative;
         }
 
-        .track-info {
+        .player-header {
+            font-size: 0.85rem;
+            color: #ccc;
+            margin-bottom: 15px;
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .track-name {
-            font-size: 0.95rem;
-            color: var(--text);
-            font-weight: 700;
-        }
-
-        .status {
-            font-size: 0.75rem;
-            color: var(--muted);
-            letter-spacing: 0.1em;
-            font-weight: 700;
+            font-family: monospace;
         }
 
         .lyrics {
-            color: var(--text);
-            font-size: 1rem;
+            font-size: 0.95rem;
             line-height: 1.5;
-            margin: 0;
-            padding-left: 12px;
-            border-left: 1px solid var(--accent);
-            font-weight: 600;
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: 500;
         }
 
         h1 {
-            color: var(--text);
-            font-size: clamp(2.5rem, 8vw, 4rem);
-            font-weight: 900;
-            letter-spacing: -0.04em;
-            margin: 0 0 40px 0;
-            overflow: hidden;
-            border-right: 0.08em solid var(--text);
+            font-size: clamp(3rem, 10vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -2px;
             white-space: nowrap;
-            width: fit-content;
-            animation: typing 3.5s steps(30, end) infinite alternate;
+            overflow: hidden;
+            border-right: 2px solid #ffffff;
+            width: 0;
+            animation: typing 3.5s steps(10, end) forwards;
+            display: inline-block;
+            margin-bottom: 60px;
+            text-align: center;
         }
 
         @keyframes typing {
-            from { width: 0 }
-            to { width: 100% }
+            from { width: 0; }
+            to { width: 100%; }
         }
 
         .links {
+            width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 20px;
+            max-width: 400px;
         }
 
         .btn {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #3a3a3a;
+            color: #fff;
+            padding: 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: var(--card);
-            color: var(--text);
-            padding: 20px;
-            border: 1px solid var(--border);
-            text-decoration: none;
-            font-size: 1.1rem;
-            transition: transform 0.2s ease-out, border-color 0.2s ease;
-            position: relative;
+            transition: all 0.2s ease;
             cursor: pointer;
             width: 100%;
-            box-sizing: border-box;
-            border-radius: 0;
-            font-weight: 700;
+            font-family: inherit;
         }
 
         .btn:hover {
-            border-color: var(--accent);
-            transform: translateY(-2px);
+            border-color: #fff;
+            background: #000;
         }
 
-        .action-arrow::after {
-            content: "↗";
-            font-size: 1.2rem;
-            color: var(--muted);
-            transition: color 0.2s ease;
-        }
-
-        .btn:hover .action-arrow::after {
-            color: var(--accent);
-        }
-
-        #toast {
-            position: fixed;
-            bottom: 30px;
-            background: var(--text);
-            color: var(--bg-primary);
-            padding: 12px 24px;
-            border-radius: 0;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.3s ease;
+        .btn span {
             font-size: 0.9rem;
-            font-weight: 700;
-        }
-
-        #toast.show {
-            opacity: 1;
-        }
-
-        @media (max-width: 768px) {
-            body {
-                padding: 15px;
-            }
-            .player {
-                padding: 16px;
-            }
+            color: #888;
         }
     </style>
 </head>
 <body>
 
-    <main id="scene">
+    <div class="scene" id="scene">
         <div class="player">
-            <div class="track-info">
-                <span class="track-name">Noise MC - Детка, послушай</span>
-                <span class="status">PLAYING</span>
+            <div class="player-header">
+                <span>Noise MC - Детка, послушай</span>
+                <span>PLAYING</span>
             </div>
-            <p class="lyrics">«Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять.»</p>
+            <div class="lyrics">
+                "Детка, послушай, как ты смотришь на то, что лет через пять я стал твой бывшим мужем? Я совсем не Христос, меня легче распять."
+            </div>
         </div>
 
         <h1>SIZED #OWE</h1>
 
         <div class="links">
-            <a href="https://t.me/official_sized" target="_blank" rel="noopener noreferrer" class="btn">
-                <span>Telegram-аккаунт</span>
-                <span class="action-arrow"></span>
+            <a href="https://t.me/official_sized" class="btn" target="_blank" rel="noopener">
+                Telegram-аккаунт <span>↗</span>
             </a>
-
-            <a href="https://t.me/chernovikchernogo" target="_blank" rel="noopener noreferrer" class="btn">
-                <span>Telegram-канал</span>
-                <span class="action-arrow"></span>
+            <a href="https://t.me/chernovikchernogo" class="btn" target="_blank" rel="noopener">
+                Telegram-канал <span>↗</span>
             </a>
-
-            <a href="https://www.tiktok.com/@ssssized?_r=1&_d=ZC90A83U0zU" target="_blank" rel="noopener noreferrer" class="btn">
-                <span>TikTok</span>
-                <span class="action-arrow"></span>
-            </a>
-
-            <button onclick="copyDiscord('official_sized')" class="btn">
-                <span>Discord</span>
-                <span class="action-arrow"></span>
+            <button class="btn" id="discord-btn">
+                Discord <span>Copy</span>
             </button>
         </div>
-    </main>
-
-    <div id="toast"></div>
+    </div>
 
     <script>
-        async function copyDiscord(username) {
-            try {
-                await navigator.clipboard.writeText(username);
-                showToast(`Ник ${username} скопирован.`);
-            } catch (err) {
-                showToast("Не удалось скопировать");
-            }
-        }
+        const scene = document.getElementById('scene');
+        let width = window.innerWidth;
+        let height = window.innerHeight;
 
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3000);
-        }
+        window.addEventListener('resize', () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            let xAxis = (width / 2 - e.pageX) / 25;
+            let yAxis = (height / 2 - e.pageY) / 25;
+            scene.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        window.addEventListener('deviceorientation', (e) => {
+            let xAxis = e.gamma / 2;
+            let yAxis = e.beta / 2;
+            scene.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        const discordBtn = document.getElementById('discord-btn');
+        discordBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            navigator.clipboard.writeText('official_sized').then(() => {
+                const originalText = discordBtn.innerHTML;
+                discordBtn.innerHTML = 'Copied!';
+                setTimeout(() => {
+                    discordBtn.innerHTML = originalText;
+                }, 2000);
+            });
+        });
     </script>
 </body>
 </html>
