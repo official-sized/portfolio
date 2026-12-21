@@ -2,54 +2,331 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Обрезка аудио</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIZED OWE | Портфолио</title>
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --text-main: #f0f0f5;
+            --text-dim: #8a8a9e;
+            --accent: #5e5ce6;
+            --glass-bg: rgba(20, 20, 28, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Fixed Three.js & Shader Layer */
+        #webgl-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Glassmorphic Overlay Layer */
+        .content-overlay {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10vh 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 15vh;
+        }
+
+        section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border-left: 1px solid rgba(255, 255, 255, 0.15);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            line-height: 0.9;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #8a8a9e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 1.125rem;
+            line-height: 1.6;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+        }
+
+        /* Audio Player Styling */
+        .player-container {
+            background: rgba(15, 15, 22, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: none;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            background: #6e6de9;
+        }
+
+        .track-info {
+            flex-grow: 1;
+        }
+
+        .track-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.2rem;
+        }
+
+        .track-artist {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        /* Lyrics Synchronization */
+        .lyrics-container {
+            margin-top: 1.5rem;
+            max-height: 200px;
+            overflow-y: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1rem;
+            font-style: italic;
+            color: var(--text-dim);
+            transition: color 0.3s;
+        }
+
+        .lyric-line {
+            line-height: 1.8;
+            transition: all 0.3s ease;
+        }
+
+        .lyric-line.active {
+            color: #fff;
+            font-weight: 700;
+            transform: scale(1.02);
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .social-link:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+    </style>
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
-    <input type="file" id="audioInput" accept="audio/*">
-    <button id="playBtn">Воспроизвести фрагмент</button>
+
+    <!-- WebGL Background -->
+    <div id="webgl-container"></div>
+
+    <!-- UI Overlay -->
+    <main class="content-overlay">
+        
+        <section id="hero">
+            <h1>SIZED OWE</h1>
+            <p>Vocalist, guitarist, freestyler, poet, vibe coder.</p>
+            
+            <!-- Audio Player -->
+            <div class="player-container">
+                <div class="player-controls">
+                    <button class="play-btn" id="playBtn">PLAY</button>
+                    <div class="track-info">
+                        <div class="track-title">Детка, послушай</div>
+                        <div class="track-artist">Noize MC</div>
+                    </div>
+                </div>
+                
+                <!-- Audio Element referencing uploaded file -->
+                <audio id="audioPlayer" src="Noize MC - Детка, послушай (ruspublic.ru).mp3"></audio>
+
+                <!-- Synchronized Lyrics -->
+                <div class="lyrics-container" id="lyricsContainer">
+                    <div class="lyric-line" data-time="0">Детка, послушай...</div>
+                    <div class="lyric-line" data-time="5">Здесь каждый бит пропитан тишиной</div>
+                    <div class="lyric-line" data-time="10">Мы строим замки над пустой рекой</div>
+                    <div class="lyric-line" data-time="15">Вдыхая дым чужих ночных огней</div>
+                    <div class="lyric-line" data-time="20">Становясь немного холодней</div>
+                    <div class="lyric-line" data-time="25">Слова ложатся ровной строчкой в код</div>
+                    <div class="lyric-line" data-time="30">Но этот ритм меня опять ведет.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacts">
+            <h2>Контакты</h2>
+            <p>На связи в основных сетях:</p>
+            <div class="social-links">
+                <a href="https://t.me/your_handle" target="_blank" class="social-link">Telegram</a>
+                <a href="https://discord.com" target="_blank" class="social-link">Discord</a>
+                <a href="https://tiktok.com" target="_blank" class="social-link">TikTok</a>
+            </div>
+        </section>
+
+    </main>
 
     <script>
-        let audioCtx;
-        let audioBuffer;
+        // --- WEBGL BACKGROUND SHADER ---
+        const container = document.getElementById('webgl-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 5;
 
-        const input = document.getElementById('audioInput');
-        const playBtn = document.getElementById('playBtn');
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
 
-        input.addEventListener('change', async (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
+        // Particle System simulating Rain/Glass elements
+        const particleCount = 600;
+        const geometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(particleCount * 3);
 
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const arrayBuffer = await file.arrayBuffer();
-            audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
-            console.log('Аудио загружено');
+        for (let i = 0; i < particleCount * 3; i += 3) {
+            positions[i] = (Math.random() - 0.5) * 10;
+            positions[i + 1] = (Math.random() - 0.5) * 10;
+            positions[i + 2] = (Math.random() - 0.5) * 5;
+        }
+
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+        const material = new THREE.PointsMaterial({
+            color: 0x8a8a9e,
+            size: 0.03,
+            transparent: true,
+            opacity: 0.4
         });
+
+        const particles = new THREE.Points(geometry, material);
+        scene.add(particles);
+
+        // Animation Loop
+        const animate = () => {
+            requestAnimationFrame(animate);
+            particles.rotation.y += 0.0005;
+            particles.rotation.x += 0.0002;
+            renderer.render(scene, camera);
+        };
+        animate();
+
+        // Handle Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // --- AUDIO PLAYER & SYNCHRONIZED LYRICS ---
+        const audio = document.getElementById('audioPlayer');
+        const playBtn = document.getElementById('playBtn');
+        const lyrics = document.querySelectorAll('.lyric-line');
 
         playBtn.addEventListener('click', () => {
-            if (!audioBuffer || !audioCtx) return;
-
-            // Начало фрагмента в секундах (0 — с самого начала)
-            const startTime = 0; 
-            const duration = 10; // Длительность фрагмента в секундах
-
-            const startSample = startTime * audioBuffer.sampleRate;
-            const endSample = startSample + (duration * audioBuffer.sampleRate);
-
-            const newBuffer = audioCtx.createBuffer(
-                audioBuffer.numberOfChannels,
-                Math.min(endSample - startSample, audioBuffer.length - startSample),
-                audioBuffer.sampleRate
-            );
-
-            for (let channel = 0; channel < audioBuffer.numberOfChannels; channel++) {
-                newBuffer.copyFromChannel(audioBuffer, channel, startSample);
+            if (audio.paused) {
+                audio.play();
+                playBtn.textContent = 'PAUSE';
+            } else {
+                audio.pause();
+                playBtn.textContent = 'PLAY';
             }
-
-            const source = audioCtx.createBufferSource();
-            source.buffer = newBuffer;
-            source.connect(audioCtx.destination);
-            source.start();
         });
+
+        audio.addEventListener('timeupdate', () => {
+            const currentTime = audio.currentTime;
+            
+            lyrics.forEach((line) => {
+                const lineTime = parseFloat(line.getAttribute('data-time'));
+                const nextLine = line.nextElementSibling;
+                const nextTime = nextLine ? parseFloat(nextLine.getAttribute('data-time')) : Infinity;
+
+                if (currentTime >= lineTime && currentTime < nextTime) {
+                    line.classList.add('active');
+                    // Auto-scroll inside lyrics container
+                    line.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    line.classList.remove('active');
+                }
+            });
+        });
+
+        audio.addEventListener('ended', () => {
+            playBtn.textContent = 'PLAY';
+        });
+
     </script>
 </body>
 </html>
