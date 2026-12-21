@@ -1,8 +1,3 @@
-Собрал всё в один готовый index.html:
- * Ник в стиле SIZED #OWE, ink.html: канвас с потёками туши и подписью o f f i c i a l / SIZED #OWE встроен прямо в шапку — и это кликабельная ссылка на [https://t.me/official_sized](https://t.me/official_sized) (а также ссылки на канал черновик черного, Discord @official_sized и TikTok @ssssized в карточке контактов).
- * Фон Glass rain: шейдер дождя из стеклянных капсул на весь экран.
- * 3D-банка ONE LOVE can_2.html: мятая банка с заклёпкой, язычком и прокруткой в боковой колонке.
- * Плеер и скрытая надпись: Noize MC - Детка, послушай (ruspublic.ru).mp3 с таймингами и огромная надпись «ПРИНАДЛЕЖУ БЫВШЕЙ» при скролле в самый низ.
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -15,10 +10,11 @@
             color-scheme: dark;
             --bg: #070708;
             --ink: #f5f5f7;
-            --dim: #9a9aa6;
-            --glass: rgba(14, 14, 18, 0.66);
-            --border: rgba(255, 255, 255, 0.14);
-            --hi: rgba(255, 255, 255, 0.28);
+            --dim: rgba(235, 235, 242, 0.74);
+            --glass: rgba(255, 255, 255, 0.06);
+            --glass-deep: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.22);
+            --hi: rgba(255, 255, 255, 0.44);
         }
 
         * {
@@ -42,7 +38,7 @@
             left: 0;
             height: 2px;
             width: 0%;
-            background: linear-gradient(90deg, rgba(255,255,255,0.2), #fff);
+            background: linear-gradient(90deg, rgba(255,255,255,0.25), #fff);
             z-index: 10;
             pointer-events: none;
         }
@@ -61,9 +57,9 @@
             inset: 0;
             z-index: 1;
             pointer-events: none;
-            background: radial-gradient(circle at 75% 50%, rgba(7, 7, 8, 0.12) 0%, rgba(0, 0, 0, 0.86) 100%);
-            opacity: 0;
-            transition: opacity 0.12s linear;
+            background: radial-gradient(circle at 75% 50%, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.74) 100%);
+            opacity: 0.15;
+            transition: opacity 0.15s linear;
         }
 
         #can-canvas {
@@ -81,9 +77,10 @@
             right: 16px;
             top: calc(14px + env(safe-area-inset-top, 0px));
             display: none;
-            background: var(--ink);
-            color: var(--bg);
-            border: 0;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(16px);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.38);
             border-radius: 30px;
             padding: 10px 18px;
             font: 700 13px/1 Archivo, Arial, sans-serif;
@@ -105,15 +102,15 @@
         section.glass-card {
             width: 100%;
             max-width: 600px;
-            background: var(--glass);
-            backdrop-filter: blur(22px) saturate(0%);
-            -webkit-backdrop-filter: blur(22px) saturate(0%);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
+            backdrop-filter: blur(28px) saturate(120%);
+            -webkit-backdrop-filter: blur(28px) saturate(120%);
             border: 1px solid var(--border);
             border-top: 1px solid var(--hi);
             border-left: 1px solid var(--hi);
-            border-radius: 24px;
+            border-radius: 28px;
             padding: 2.2rem;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.62);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
             opacity: 0;
             transform: translateY(24px);
             transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
@@ -147,10 +144,11 @@
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: #fff;
-            padding: 0.28rem 0.65rem;
+            padding: 0.28rem 0.7rem;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(12px);
         }
 
         .status-dot {
@@ -158,7 +156,7 @@
             height: 6px;
             border-radius: 50%;
             background: #fff;
-            box-shadow: 0 0 8px #fff;
+            box-shadow: 0 0 10px #fff;
             animation: pulse 1.8s infinite;
         }
 
@@ -170,24 +168,24 @@
         .ink-nick-link {
             display: block;
             width: 100%;
-            max-width: 440px;
-            margin-bottom: 0.85rem;
-            border-radius: 18px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-            transition: transform 0.25s ease, border-color 0.25s ease;
+            max-width: 480px;
+            margin: 0.2rem 0 0.85rem;
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            transition: transform 0.25s ease, filter 0.25s ease;
         }
 
         .ink-nick-link:hover {
             transform: translateY(-2px);
-            border-color: rgba(255, 255, 255, 0.55);
+            filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.35));
         }
 
         #ink-nick-canvas {
             width: 100%;
             height: auto;
             display: block;
+            background: transparent;
         }
 
         h2 {
@@ -195,6 +193,7 @@
             font-size: clamp(1.65rem, 3.8vw, 2.2rem);
             line-height: 1.05;
             margin-bottom: 0.85rem;
+            color: #fff;
         }
 
         p {
@@ -211,19 +210,21 @@
         }
 
         .tag {
-            padding: 0.42rem 0.9rem;
+            padding: 0.44rem 0.95rem;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: #e6e6ec;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(12px);
+            color: #fff;
             font-size: 0.83rem;
         }
 
         .player {
             margin-top: 1.6rem;
-            background: rgba(8, 8, 10, 0.78);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 18px;
+            background: var(--glass-deep);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
             padding: 1.35rem;
             display: flex;
             flex-direction: column;
@@ -240,25 +241,30 @@
             width: 54px;
             height: 54px;
             border-radius: 50%;
-            border: 0;
-            background: #fff;
-            color: #070708;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(12px);
+            color: #fff;
             font-weight: 900;
             font-size: 0.74rem;
             letter-spacing: 0.08em;
             cursor: pointer;
             flex-shrink: 0;
-            transition: transform 0.2s ease;
+            transition: transform 0.2s ease, background 0.2s ease;
         }
 
-        .play-btn:hover { transform: scale(1.06); }
-        .track-title { font-weight: 700; font-size: 1.05rem; }
+        .play-btn:hover {
+            transform: scale(1.06);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .track-title { font-weight: 700; font-size: 1.05rem; color: #fff; }
         .track-artist { color: var(--dim); font-size: 0.86rem; }
 
         .progress-wrap {
             width: 100%;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.14);
+            height: 5px;
+            background: rgba(255, 255, 255, 0.16);
             border-radius: 999px;
             overflow: hidden;
             cursor: pointer;
@@ -275,7 +281,7 @@
         }
 
         .lyrics {
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
             padding-top: 0.85rem;
             display: flex;
             flex-direction: column;
@@ -285,7 +291,7 @@
         .lyric-line {
             font-size: 0.94rem;
             line-height: 1.65;
-            color: rgba(255, 255, 255, 0.48);
+            color: rgba(255, 255, 255, 0.52);
             transition: color 0.3s ease, transform 0.3s ease;
         }
 
@@ -313,17 +319,18 @@
             flex-direction: column;
             gap: 0.25rem;
             padding: 1rem 1.2rem;
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             color: #fff;
             text-decoration: none;
             transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
         }
 
         .link-card:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.48);
             transform: translateY(-2px);
         }
 
@@ -355,8 +362,9 @@
             letter-spacing: -0.04em;
             text-transform: uppercase;
             text-align: center;
-            color: #ffffff;
-            text-shadow: 0 0 48px rgba(255, 255, 255, 0.45);
+            color: rgba(255, 255, 255, 0.94);
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45);
+            text-shadow: 0 0 56px rgba(255, 255, 255, 0.45);
             opacity: 0;
             transform: translateY(48px) scale(0.95);
             filter: blur(10px);
@@ -378,7 +386,6 @@
             }
             section.glass-card {
                 padding: 1.8rem;
-                background: rgba(14, 14, 18, 0.48);
             }
         }
     </style>
@@ -387,16 +394,17 @@
     <div id="scroll-progress"></div>
     <canvas id="rain-canvas" aria-label="Frosted glass capsules falling slowly"></canvas>
     <div id="scroll-dimmer"></div>
+    <canvas id="can-canvas" aria-label="ONE LOVE 3D can"></canvas>
     <button id="lock" type="button">Разблокировать</button>
 
     <main class="content" id="track">
         <section class="glass-card visible" id="hero">
             <div class="status-row">
-                <div class="eyebrow">Portfolio / Glass Rain + ONE LOVE + Ink</div>
+                <div class="eyebrow">Portfolio / Glass Edition</div>
                 <div class="status-badge"><span class="status-dot"></span>ONLINE</div>
             </div>
             <a class="ink-nick-link" href="https://t.me/official_sized" target="_blank" rel="noopener" title="Открыть @official_sized в Telegram">
-                <canvas id="ink-nick-canvas" width="1080" height="1080" role="img" aria-label="official SIZED #OWE"></canvas>
+                <canvas id="ink-nick-canvas" width="1200" height="440" role="img" aria-label="official SIZED #OWE"></canvas>
             </a>
             <p>Vibe coder, vocalist, guitarist, freestyler, poet.</p>
 
@@ -426,7 +434,7 @@
             <h2>О себе</h2>
             <p>
                 Делаю музыку, пишу стихи и меланхоличные фристайлы, играю на гитаре
-                и собираю атмосферные веб-проекты с упором на монохром, стекло и 3D-анимации.
+                и собираю атмосферные веб-проекты с упором на стекло, свет и 3D-анимации.
             </p>
             <div class="tags">
                 <span class="tag">Vocal</span>
@@ -468,7 +476,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
-    // === 0. SIZED #OWE INK NICKNAME ===
+    // === 0. GLASS NICKNAME WITHOUT BACKGROUND ===
     (async () => {
         try {
             await Promise.all([
@@ -481,68 +489,70 @@
         const g = c.getContext('2d');
         const t = document.createElement('canvas');
         const x = t.getContext('2d');
-        t.width = t.height = 1080;
+        t.width = c.width;
+        t.height = c.height;
+
         let seed = 7;
         const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-        const bg = g.createRadialGradient(540, 460, 80, 540, 540, 780);
-        bg.addColorStop(0, '#f4f2ed');
-        bg.addColorStop(1, '#c9c6c0');
-        g.fillStyle = bg;
-        g.fillRect(0, 0, 1080, 1080);
+
+        const grad = x.createLinearGradient(0, 70, 0, 360);
+        grad.addColorStop(0, 'rgba(255,255,255,0.96)');
+        grad.addColorStop(0.55, 'rgba(220,224,232,0.72)');
+        grad.addColorStop(1, 'rgba(255,255,255,0.28)');
+
+        x.clearRect(0, 0, t.width, t.height);
         x.font = '300px Anton,Impact,sans-serif';
-        x.font = 300 * 930 / x.measureText('SIZED #OWE').width + 'px Anton,Impact,sans-serif';
+        x.font = 300 * 1080 / x.measureText('SIZED #OWE').width + 'px Anton,Impact,sans-serif';
         x.textAlign = 'center';
-        x.fillStyle = '#14151a';
-        x.fillText('SIZED #OWE', 540, 590);
-        const a = x.getImageData(0, 0, 1080, 1080).data;
-        for (let i = 34; i > 0; i--) {
-            g.globalAlpha = 0.022;
-            g.drawImage(t, Math.sin(i * 0.3) * 3, i * 6);
+        x.fillStyle = grad;
+        x.fillText('SIZED #OWE', t.width / 2, 310);
+
+        const a = x.getImageData(0, 0, t.width, t.height).data;
+        g.clearRect(0, 0, c.width, c.height);
+
+        for (let i = 18; i > 0; i--) {
+            g.globalAlpha = 0.025;
+            g.drawImage(t, Math.sin(i * 0.35) * 3, i * 4.5);
         }
-        g.globalAlpha = 0.4;
-        g.shadowColor = '#1b1d26';
-        g.shadowBlur = 36;
+
+        g.globalAlpha = 0.85;
+        g.shadowColor = 'rgba(255,255,255,0.45)';
+        g.shadowBlur = 22;
         g.drawImage(t, 0, 0);
         g.shadowBlur = 0;
-        g.globalAlpha = 1;
-        let off = 0;
-        for (let y = 0; y < 1080; y += 2) {
-            off = off * 0.7 + (rnd() - 0.5) * 3;
-            g.drawImage(t, 0, y, 1080, 2, off, y, 1080, 2);
-        }
+
+        g.globalCompositeOperation = 'source-atop';
+        const sheen = g.createLinearGradient(0, 0, c.width, c.height);
+        sheen.addColorStop(0, 'rgba(255,255,255,0.55)');
+        sheen.addColorStop(0.5, 'rgba(255,255,255,0.08)');
+        sheen.addColorStop(1, 'rgba(255,255,255,0.42)');
+        g.fillStyle = sheen;
+        g.fillRect(0, 0, c.width, c.height);
+        g.globalCompositeOperation = 'source-over';
+
         g.lineCap = 'round';
-        for (let px = 80; px < 1000; px += 24 + rnd() * 50) {
+        for (let px = 90; px < c.width - 90; px += 34 + rnd() * 64) {
             const col = Math.round(px);
-            let y = 700;
-            while (y > 400 && a[(y * 1080 + col) * 4 + 3] < 200) y--;
-            if (y <= 400) continue;
-            const len = 30 + rnd() * rnd() * 300;
-            const w = 2 + rnd() * 5;
+            let y = 355;
+            while (y > 160 && a[(y * t.width + col) * 4 + 3] < 90) y--;
+            if (y <= 160) continue;
+            const len = 24 + rnd() * rnd() * 95;
+            const w = 1.6 + rnd() * 3.2;
             const gr = g.createLinearGradient(0, y, 0, y + len);
-            gr.addColorStop(0, 'rgba(20,21,26,.95)');
-            gr.addColorStop(1, 'rgba(20,21,26,.35)');
+            gr.addColorStop(0, 'rgba(255,255,255,0.52)');
+            gr.addColorStop(1, 'rgba(255,255,255,0)');
             g.strokeStyle = gr;
             g.lineWidth = w;
             g.beginPath();
-            g.moveTo(col, y - 4);
-            g.quadraticCurveTo(col + (rnd() - 0.5) * 8, y + len / 2, col, y + len);
+            g.moveTo(col, y - 2);
+            g.quadraticCurveTo(col + (rnd() - 0.5) * 6, y + len * 0.5, col, y + len);
             g.stroke();
-            g.fillStyle = 'rgba(20,21,26,.6)';
-            g.beginPath();
-            g.ellipse(col, y + len, w * 0.8, w * 1.2, 0, 0, 7);
-            g.fill();
         }
-        g.fillStyle = '#3b3d45';
+
+        g.fillStyle = 'rgba(255,255,255,0.78)';
         g.textAlign = 'center';
-        g.font = '62px "Special Elite",monospace';
-        g.fillText('o f f i c i a l', 540, 350);
-        const im = g.getImageData(0, 0, 1080, 1080);
-        const d = im.data;
-        for (let i = 0; i < d.length; i += 4) {
-            const n = (rnd() - 0.5) * 26;
-            d[i] += n; d[i + 1] += n; d[i + 2] += n;
-        }
-        g.putImageData(im, 0, 0);
+        g.font = '48px "Special Elite",monospace';
+        g.fillText('o f f i c i a l', c.width / 2, 108);
     })();
 
     // === 1. GLASS RAIN SHADER ===
@@ -656,7 +666,7 @@
         });
     })();
 
-    // === 2. ONE LOVE 3D CAN ===
+    // === 2. ONE LOVE 3D CAN (scroll-driven + lock from can_3.html) ===
     (async () => {
         try { await document.fonts.load('900 200px Archivo'); } catch (e) {}
         const T = THREE, PI = Math.PI;
@@ -666,27 +676,22 @@
         R.setPixelRatio(Math.min(devicePixelRatio, 2));
         R.outputEncoding = T.sRGBEncoding;
         R.toneMapping = T.ACESFilmicToneMapping;
-        R.toneMappingExposure = 1.25;
+        R.toneMappingExposure = 1.45;
 
-        const S = new T.Scene(), C = new T.PerspectiveCamera(30, 1, 0.1, 100);
-        const E = new T.Scene();
-        E.background = new T.Color(0x6b6b70);
-        [[-6, 2, 3, 2, 10, 6], [6, 1, 2, 0.8, 10, 5], [0, 8, 1, 7, 5, 3.5], [4, 0, -6, 1.5, 10, 4], [-2, 0, 8, 0.5, 9, 2.5], [2.5, 0, 7, 2.5, 10, 0.2], [-7, 0, -2, 4, 10, 0.2]].forEach(a => {
-            const m = new T.Mesh(new T.PlaneGeometry(a[3], a[4]), new T.MeshBasicMaterial({ side: T.DoubleSide }));
-            m.material.color.setScalar(a[5]);
-            m.position.set(a[0], a[1], a[2]);
-            m.lookAt(0, 0, 0);
-            E.add(m);
-        });
-        S.environment = new T.PMREMGenerator(R).fromScene(E, 0.015).texture;
-        const key = new T.DirectionalLight(0xffffff, 1.15);
-        key.position.set(-4, 5, 6);
+        const S = new T.Scene(), C = new T.PerspectiveCamera(32, 1, 0.1, 100);
+
+        S.add(new T.AmbientLight(0xffffff, 1.35));
+        const key = new T.DirectionalLight(0xffffff, 2.0);
+        key.position.set(4, 7, 9);
         S.add(key);
+        const rim = new T.DirectionalLight(0xdbe8ff, 1.4);
+        rim.position.set(-7, 2, -5);
+        S.add(rim);
 
         function art(mask) {
             const c = document.createElement('canvas'); c.width = 2048; c.height = 1108;
             const g = c.getContext('2d');
-            const black = mask ? 'rgb(0,72,120)' : '#0c0c0d', silver = mask ? 'rgb(0,62,255)' : '#d4d6da';
+            const black = mask ? 'rgb(0,80,140)' : '#141418', silver = mask ? 'rgb(0,70,255)' : '#eef0f4';
             g.fillStyle = black; g.fillRect(0, 0, 2048, 1108);
             g.fillStyle = silver;
             const poly = a => { g.beginPath(); a.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.fill(); };
@@ -700,9 +705,16 @@
             return t;
         }
         const mm = art(true);
-        const print = new T.MeshPhysicalMaterial({ map: art(false), metalnessMap: mm, roughnessMap: mm, metalness: 1, roughness: 1, clearcoat: 0.7, clearcoatRoughness: 0.12, side: T.DoubleSide });
-        const alu = new T.MeshStandardMaterial({ color: 0xaeb1b5, metalness: 1, roughness: 0.28, side: T.DoubleSide });
-        const dark = new T.MeshStandardMaterial({ color: 0x08080a, metalness: 0.85, roughness: 0.3 });
+        const print = new T.MeshStandardMaterial({
+            map: art(false),
+            metalnessMap: mm,
+            roughnessMap: mm,
+            metalness: 0.85,
+            roughness: 0.35,
+            side: T.DoubleSide
+        });
+        const alu = new T.MeshStandardMaterial({ color: 0xd4d8de, metalness: 0.92, roughness: 0.24, side: T.DoubleSide });
+        const dark = new T.MeshStandardMaterial({ color: 0x16161b, metalness: 0.8, roughness: 0.3 });
 
         const can = new T.Group(), spin = new T.Group();
         S.add(can); can.add(spin);
@@ -742,19 +754,12 @@
         const rivet = new T.Mesh(new T.CylinderGeometry(0.09, 0.1, 0.07, 32), alu);
         rivet.position.set(0, 1.88, 0.08); spin.add(rivet);
 
-        const sc = document.createElement('canvas'); sc.width = sc.height = 256;
-        const s = sc.getContext('2d'), gr = s.createRadialGradient(128, 128, 40, 128, 128, 128);
-        gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-        s.fillStyle = gr; s.fillRect(0, 0, 256, 256);
-        const shadow = new T.Mesh(new T.PlaneGeometry(3.2, 3.2), new T.MeshBasicMaterial({ map: new T.CanvasTexture(sc), transparent: true, depthWrite: false }));
-        shadow.rotation.x = -PI / 2; shadow.position.y = -1.94; can.add(shadow);
-
         function size() {
             R.setSize(innerWidth, innerHeight);
             C.aspect = innerWidth / innerHeight;
             C.updateProjectionMatrix();
-            const d = Math.max(12, 1.7 / (0.268 * C.aspect));
-            C.position.set(0, d * 0.27, d);
+            const d = Math.max(11.5, 1.65 / (0.268 * C.aspect));
+            C.position.set(0, d * 0.22, d);
             C.lookAt(0, -0.1, 0);
         }
         addEventListener('resize', size); size();
@@ -764,23 +769,17 @@
         const progress = document.getElementById('scroll-progress');
         const secretText = document.getElementById('secretText');
         let target = 0, now = 0, locked = false, armed = true;
-        let mx = 0, my = 0;
-
-        addEventListener('mousemove', e => {
-            mx = (e.clientX / innerWidth - 0.5) * 2;
-            my = (e.clientY / innerHeight - 0.5) * 2;
-        }, { passive: true });
 
         function checkSecret() {
             const remaining = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
-            secretText.classList.toggle('revealed', remaining <= 160);
+            secretText.classList.toggle('revealed', remaining <= 180);
         }
 
         function read() {
             const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
             const ratio = Math.min(1, Math.max(0, scrollY / max));
             progress.style.width = `${(ratio * 100).toFixed(1)}%`;
-            dimmer.style.opacity = (ratio * 0.85).toFixed(2);
+            dimmer.style.opacity = (0.15 + ratio * 0.65).toFixed(2);
             checkSecret();
 
             if (locked) return;
@@ -800,16 +799,15 @@
 
         const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
         R.setAnimationLoop(() => {
-            now += (target - now) * (still ? 1 : 0.09);
+            now += (target - now) * (still ? 1 : 0.12);
             if (!locked && armed && target >= 0.999 && now > 0.998) {
                 locked = true; now = target = 1;
                 lockBtn.style.display = 'block';
             }
             const arc = Math.sin(now * PI);
-            const sideOffset = innerWidth > 900 ? 2.4 : 0;
-            spin.rotation.y = -(1 - now) * PI * 4 + mx * 0.28;
-            can.rotation.z = arc * -0.22 + mx * 0.06;
-            can.rotation.x = my * 0.08;
+            const sideOffset = innerWidth > 900 ? 2.65 : 0;
+            spin.rotation.y = -(1 - now) * PI * 4;
+            can.rotation.z = arc * -0.22;
             can.position.x = sideOffset + (C.aspect > 1 ? arc * 1.4 : 0);
             R.render(S, C);
         });
@@ -879,4 +877,3 @@
     </script>
 </body>
 </html>
-
