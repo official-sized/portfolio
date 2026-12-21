@@ -11,7 +11,7 @@
             --bg: #070708;
             --ink: #f5f5f7;
             --dim: #9a9aa6;
-            --glass: rgba(14, 14, 18, 0.62);
+            --glass: rgba(14, 14, 18, 0.64);
             --border: rgba(255, 255, 255, 0.14);
             --hi: rgba(255, 255, 255, 0.28);
         }
@@ -31,6 +31,18 @@
             scroll-behavior: smooth;
         }
 
+        /* Полоса прогресса скролла сверху */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, rgba(255,255,255,0.2), #fff);
+            z-index: 10;
+            pointer-events: none;
+        }
+
         /* 1. Glass rain background */
         #rain-canvas {
             position: fixed;
@@ -47,7 +59,7 @@
             inset: 0;
             z-index: 1;
             pointer-events: none;
-            background: radial-gradient(circle at center, rgba(7, 7, 8, 0.2) 0%, rgba(0, 0, 0, 0.85) 100%);
+            background: radial-gradient(circle at center, rgba(7, 7, 8, 0.22) 0%, rgba(0, 0, 0, 0.88) 100%);
             opacity: 0;
             transition: opacity 0.12s linear;
         }
@@ -64,7 +76,7 @@
 
         #lock {
             position: fixed;
-            z-index: 5;
+            z-index: 9;
             right: 16px;
             top: calc(14px + env(safe-area-inset-top, 0px));
             display: none;
@@ -77,19 +89,22 @@
             cursor: pointer;
         }
 
-        /* Content overlay */
+        /* Контент смещён в левую боковую зону, справа — место под 3D-банку */
         .content {
             position: relative;
             z-index: 3;
-            max-width: 880px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 10vh 20px 18vh;
+            padding: 10vh 24px 6vh;
             display: flex;
             flex-direction: column;
-            gap: 14vh;
+            align-items: flex-start;
+            gap: 12vh;
         }
 
         section.glass-card {
+            width: 100%;
+            max-width: 620px;
             background: var(--glass);
             backdrop-filter: blur(22px) saturate(0%);
             -webkit-backdrop-filter: blur(22px) saturate(0%);
@@ -97,7 +112,7 @@
             border-top: 1px solid var(--hi);
             border-left: 1px solid var(--hi);
             border-radius: 24px;
-            padding: 2.5rem;
+            padding: 2.3rem;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
             opacity: 0;
             transform: translateY(24px);
@@ -109,21 +124,56 @@
             transform: translateY(0);
         }
 
+        .status-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.9rem;
+        }
+
         .eyebrow {
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             letter-spacing: 0.2em;
             text-transform: uppercase;
             color: var(--dim);
-            margin-bottom: 0.8rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #fff;
+            padding: 0.28rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 0 8px #fff;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.8); }
         }
 
         h1 {
             font-weight: 900;
-            font-size: clamp(2.8rem, 8vw, 5rem);
+            font-size: clamp(2.8rem, 7vw, 4.6rem);
             line-height: 0.94;
             letter-spacing: -0.04em;
             text-transform: uppercase;
-            margin-bottom: 0.9rem;
+            margin-bottom: 0.85rem;
             background: linear-gradient(180deg, #fff 0%, #8c8c96 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -131,13 +181,13 @@
 
         h2 {
             font-weight: 900;
-            font-size: clamp(1.7rem, 4vw, 2.3rem);
+            font-size: clamp(1.65rem, 3.8vw, 2.2rem);
             line-height: 1.05;
-            margin-bottom: 0.9rem;
+            margin-bottom: 0.85rem;
         }
 
         p {
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             line-height: 1.65;
             color: var(--dim);
         }
@@ -146,7 +196,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 0.55rem;
-            margin-top: 1.3rem;
+            margin-top: 1.25rem;
         }
 
         .tag {
@@ -155,18 +205,18 @@
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.14);
             color: #e6e6ec;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
         }
 
         .player {
-            margin-top: 1.8rem;
-            background: rgba(8, 8, 10, 0.76);
+            margin-top: 1.6rem;
+            background: rgba(8, 8, 10, 0.78);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 18px;
-            padding: 1.4rem;
+            padding: 1.35rem;
             display: flex;
             flex-direction: column;
-            gap: 0.95rem;
+            gap: 0.9rem;
         }
 
         .player-top {
@@ -176,27 +226,32 @@
         }
 
         .play-btn {
-            width: 56px;
-            height: 56px;
+            width: 54px;
+            height: 54px;
             border-radius: 50%;
             border: 0;
             background: #fff;
             color: #070708;
             font-weight: 900;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             letter-spacing: 0.08em;
             cursor: pointer;
             flex-shrink: 0;
+            transition: transform 0.2s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.06);
         }
 
         .track-title {
             font-weight: 700;
-            font-size: 1.06rem;
+            font-size: 1.05rem;
         }
 
         .track-artist {
             color: var(--dim);
-            font-size: 0.88rem;
+            font-size: 0.86rem;
         }
 
         .progress-wrap {
@@ -224,14 +279,14 @@
 
         .lyrics {
             border-top: 1px solid rgba(255, 255, 255, 0.08);
-            padding-top: 0.9rem;
+            padding-top: 0.85rem;
             display: flex;
             flex-direction: column;
             gap: 0.35rem;
         }
 
         .lyric-line {
-            font-size: 0.96rem;
+            font-size: 0.94rem;
             line-height: 1.65;
             color: rgba(255, 255, 255, 0.48);
             transition: color 0.3s ease, transform 0.3s ease;
@@ -244,15 +299,15 @@
         }
 
         .lyric-note {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--dim);
-            margin-top: 0.35rem;
+            margin-top: 0.25rem;
         }
 
         .links {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 0.9rem;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.85rem;
             margin-top: 1.2rem;
         }
 
@@ -266,16 +321,17 @@
             border: 1px solid rgba(255, 255, 255, 0.14);
             color: #fff;
             text-decoration: none;
-            transition: background 0.2s ease, transform 0.2s ease;
+            transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
         }
 
         .link-card:hover {
             background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.35);
             transform: translateY(-2px);
         }
 
         .link-label {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             letter-spacing: 0.12em;
             text-transform: uppercase;
             color: var(--dim);
@@ -286,19 +342,65 @@
             font-size: 0.98rem;
         }
 
-        .scroll-spacer {
-            height: 75vh;
+        /* Скрытая огромная надпись в самом низу */
+        .secret-footer {
+            width: 100%;
+            min-height: 75vh;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0 16px 8vh;
+            position: relative;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .secret-text {
+            font-weight: 900;
+            font-size: clamp(2.4rem, 11vw, 8.5rem);
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.96);
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.35);
+            opacity: 0;
+            transform: translateY(60px) scale(0.94);
+            filter: blur(12px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.9s ease;
+        }
+
+        .secret-text.revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        @media (max-width: 900px) {
+            .content {
+                align-items: center;
+                padding: 8vh 16px 4vh;
+            }
+            section.glass-card {
+                padding: 1.8rem;
+            }
         }
     </style>
 </head>
 <body>
+    <div id="scroll-progress"></div>
     <canvas id="rain-canvas" aria-label="Frosted glass capsules falling slowly"></canvas>
     <div id="scroll-dimmer"></div>
     <button id="lock" type="button">Разблокировать</button>
 
     <main class="content" id="track">
         <section class="glass-card visible" id="hero">
-            <div class="eyebrow">Portfolio / Glass Rain + ONE LOVE</div>
+            <div class="status-row">
+                <div class="eyebrow">Portfolio / Glass Rain + ONE LOVE</div>
+                <div class="status-badge"><span class="status-dot"></span>ONLINE</div>
+            </div>
             <h1>SIZED OWE</h1>
             <p>Vibe coder, vocalist, guitarist, freestyler, poet.</p>
 
@@ -352,9 +454,9 @@
                     <span class="link-label">Telegram</span>
                     <span class="link-val">@official_sized</span>
                 </a>
-                <a href="https://discord.com/users/sssized" target="_blank" rel="noopener" class="link-card">
+                <a href="https://discord.com/users/official_sized" target="_blank" rel="noopener" class="link-card">
                     <span class="link-label">Discord</span>
-                    <span class="link-val">@sssized</span>
+                    <span class="link-val">@official_sized</span>
                 </a>
                 <a href="https://www.tiktok.com/@ssssized" target="_blank" rel="noopener" class="link-card">
                     <span class="link-label">TikTok</span>
@@ -362,9 +464,12 @@
                 </a>
             </div>
         </section>
-
-        <div class="scroll-spacer" aria-hidden="true"></div>
     </main>
+
+    <!-- Скрытая надпись в самом низу -->
+    <footer class="secret-footer" id="secretFooter">
+        <div class="secret-text" id="secretText">ПРИНАДЛЕЖУ<br>БЫВШЕЙ</div>
+    </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
@@ -479,7 +584,7 @@
         });
     })();
 
-    // === 2. ONE LOVE 3D CAN ON SCROLL ===
+    // === 2. ONE LOVE 3D CAN (В БОКОВОЙ СПРАВА + ПАРАЛЛАКС) ===
     (async () => {
         try { await document.fonts.load('900 200px Archivo'); } catch (e) {}
         const T = THREE, PI = Math.PI;
@@ -501,7 +606,7 @@
             E.add(m);
         });
         S.environment = new T.PMREMGenerator(R).fromScene(E, 0.015).texture;
-        const key = new T.DirectionalLight(0xffffff, 0.8);
+        const key = new T.DirectionalLight(0xffffff, 0.9);
         key.position.set(-4, 5, 6);
         S.add(key);
 
@@ -581,17 +686,34 @@
         }
         addEventListener('resize', size); size();
 
-        const track = document.getElementById('track');
         const lockBtn = document.getElementById('lock');
         const dimmer = document.getElementById('scroll-dimmer');
+        const progress = document.getElementById('scroll-progress');
+        const secretText = document.getElementById('secretText');
         let target = 0, now = 0, locked = false, armed = true;
+        let mx = 0, my = 0;
+
+        addEventListener('mousemove', e => {
+            mx = (e.clientX / innerWidth - 0.5) * 2;
+            my = (e.clientY / innerHeight - 0.5) * 2;
+        }, { passive: true });
 
         function read() {
+            const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+            const ratio = Math.min(1, Math.max(0, scrollY / max));
+            progress.style.width = `${(ratio * 100).toFixed(1)}%`;
+            dimmer.style.opacity = (ratio * 0.85).toFixed(2);
+
+            // Появление скрытой надписи только в самом низу (последние 12% скролла)
+            if (ratio >= 0.88) {
+                secretText.classList.add('revealed');
+            } else {
+                secretText.classList.remove('revealed');
+            }
+
             if (locked) return;
-            const max = Math.max(1, track.offsetHeight - innerHeight);
-            target = Math.min(1, Math.max(0, scrollY / max));
+            target = ratio;
             if (target < 0.95) armed = true;
-            dimmer.style.opacity = (target * 0.85).toFixed(2);
         }
         addEventListener('scroll', read, { passive: true }); read(); now = target;
 
@@ -612,9 +734,11 @@
                 lockBtn.style.display = 'block';
             }
             const arc = Math.sin(now * PI);
-            spin.rotation.y = -(1 - now) * PI * 4;
-            can.rotation.z = arc * -0.22;
-            can.position.x = C.aspect > 1 ? arc * 1.4 : 0;
+            const sideOffset = innerWidth > 900 ? 2.55 : 0;
+            spin.rotation.y = -(1 - now) * PI * 4 + mx * 0.28;
+            can.rotation.z = arc * -0.18 + mx * 0.06;
+            can.rotation.x = my * 0.08;
+            can.position.x = sideOffset + (innerWidth > 900 ? arc * 0.35 : 0);
             R.render(S, C);
         });
     })();
