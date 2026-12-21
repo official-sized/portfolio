@@ -1,10 +1,15 @@
+Собрал всё в один готовый index.html:
+ * Ник в стиле SIZED #OWE, ink.html: канвас с потёками туши и подписью o f f i c i a l / SIZED #OWE встроен прямо в шапку — и это кликабельная ссылка на [https://t.me/official_sized](https://t.me/official_sized) (а также ссылки на канал черновик черного, Discord @official_sized и TikTok @ssssized в карточке контактов).
+ * Фон Glass rain: шейдер дождя из стеклянных капсул на весь экран.
+ * 3D-банка ONE LOVE can_2.html: мятая банка с заклёпкой, язычком и прокруткой в боковой колонке.
+ * Плеер и скрытая надпись: Noize MC - Детка, послушай (ruspublic.ru).mp3 с таймингами и огромная надпись «ПРИНАДЛЕЖУ БЫВШЕЙ» при скролле в самый низ.
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>SIZED OWE | Портфолио</title>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+    <title>SIZED #OWE | Портфолио</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Anton&family=Special+Elite&display=swap" rel="stylesheet">
     <style>
         :root {
             color-scheme: dark;
@@ -162,16 +167,27 @@
             50% { opacity: 0.35; transform: scale(0.8); }
         }
 
-        h1 {
-            font-weight: 900;
-            font-size: clamp(2.8rem, 7vw, 4.6rem);
-            line-height: 0.94;
-            letter-spacing: -0.04em;
-            text-transform: uppercase;
+        .ink-nick-link {
+            display: block;
+            width: 100%;
+            max-width: 440px;
             margin-bottom: 0.85rem;
-            background: linear-gradient(180deg, #fff 0%, #8c8c96 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .ink-nick-link:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.55);
+        }
+
+        #ink-nick-canvas {
+            width: 100%;
+            height: auto;
+            display: block;
         }
 
         h2 {
@@ -320,7 +336,6 @@
 
         .link-val { font-weight: 700; font-size: 0.98rem; }
 
-        /* Скрытая огромная надпись в самом низу */
         .secret-footer {
             width: 100%;
             min-height: 55vh;
@@ -377,10 +392,12 @@
     <main class="content" id="track">
         <section class="glass-card visible" id="hero">
             <div class="status-row">
-                <div class="eyebrow">Portfolio / Glass Rain + ONE LOVE</div>
+                <div class="eyebrow">Portfolio / Glass Rain + ONE LOVE + Ink</div>
                 <div class="status-badge"><span class="status-dot"></span>ONLINE</div>
             </div>
-            <h1>SIZED OWE</h1>
+            <a class="ink-nick-link" href="https://t.me/official_sized" target="_blank" rel="noopener" title="Открыть @official_sized в Telegram">
+                <canvas id="ink-nick-canvas" width="1080" height="1080" role="img" aria-label="official SIZED #OWE"></canvas>
+            </a>
             <p>Vibe coder, vocalist, guitarist, freestyler, poet.</p>
 
             <div class="player">
@@ -451,6 +468,83 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
+    // === 0. SIZED #OWE INK NICKNAME ===
+    (async () => {
+        try {
+            await Promise.all([
+                document.fonts.load('200px Anton'),
+                document.fonts.load('60px "Special Elite"')
+            ]);
+        } catch (e) {}
+        const c = document.getElementById('ink-nick-canvas');
+        if (!c) return;
+        const g = c.getContext('2d');
+        const t = document.createElement('canvas');
+        const x = t.getContext('2d');
+        t.width = t.height = 1080;
+        let seed = 7;
+        const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+        const bg = g.createRadialGradient(540, 460, 80, 540, 540, 780);
+        bg.addColorStop(0, '#f4f2ed');
+        bg.addColorStop(1, '#c9c6c0');
+        g.fillStyle = bg;
+        g.fillRect(0, 0, 1080, 1080);
+        x.font = '300px Anton,Impact,sans-serif';
+        x.font = 300 * 930 / x.measureText('SIZED #OWE').width + 'px Anton,Impact,sans-serif';
+        x.textAlign = 'center';
+        x.fillStyle = '#14151a';
+        x.fillText('SIZED #OWE', 540, 590);
+        const a = x.getImageData(0, 0, 1080, 1080).data;
+        for (let i = 34; i > 0; i--) {
+            g.globalAlpha = 0.022;
+            g.drawImage(t, Math.sin(i * 0.3) * 3, i * 6);
+        }
+        g.globalAlpha = 0.4;
+        g.shadowColor = '#1b1d26';
+        g.shadowBlur = 36;
+        g.drawImage(t, 0, 0);
+        g.shadowBlur = 0;
+        g.globalAlpha = 1;
+        let off = 0;
+        for (let y = 0; y < 1080; y += 2) {
+            off = off * 0.7 + (rnd() - 0.5) * 3;
+            g.drawImage(t, 0, y, 1080, 2, off, y, 1080, 2);
+        }
+        g.lineCap = 'round';
+        for (let px = 80; px < 1000; px += 24 + rnd() * 50) {
+            const col = Math.round(px);
+            let y = 700;
+            while (y > 400 && a[(y * 1080 + col) * 4 + 3] < 200) y--;
+            if (y <= 400) continue;
+            const len = 30 + rnd() * rnd() * 300;
+            const w = 2 + rnd() * 5;
+            const gr = g.createLinearGradient(0, y, 0, y + len);
+            gr.addColorStop(0, 'rgba(20,21,26,.95)');
+            gr.addColorStop(1, 'rgba(20,21,26,.35)');
+            g.strokeStyle = gr;
+            g.lineWidth = w;
+            g.beginPath();
+            g.moveTo(col, y - 4);
+            g.quadraticCurveTo(col + (rnd() - 0.5) * 8, y + len / 2, col, y + len);
+            g.stroke();
+            g.fillStyle = 'rgba(20,21,26,.6)';
+            g.beginPath();
+            g.ellipse(col, y + len, w * 0.8, w * 1.2, 0, 0, 7);
+            g.fill();
+        }
+        g.fillStyle = '#3b3d45';
+        g.textAlign = 'center';
+        g.font = '62px "Special Elite",monospace';
+        g.fillText('o f f i c i a l', 540, 350);
+        const im = g.getImageData(0, 0, 1080, 1080);
+        const d = im.data;
+        for (let i = 0; i < d.length; i += 4) {
+            const n = (rnd() - 0.5) * 26;
+            d[i] += n; d[i + 1] += n; d[i + 2] += n;
+        }
+        g.putImageData(im, 0, 0);
+    })();
+
     // === 1. GLASS RAIN SHADER ===
     (() => {
         const N = 34;
@@ -592,7 +686,7 @@
         function art(mask) {
             const c = document.createElement('canvas'); c.width = 2048; c.height = 1108;
             const g = c.getContext('2d');
-            const black = mask ? 'rgb(0,72,120)' : '#101012', silver = mask ? 'rgb(0,62,255)' : '#e2e4e8';
+            const black = mask ? 'rgb(0,72,120)' : '#0c0c0d', silver = mask ? 'rgb(0,62,255)' : '#d4d6da';
             g.fillStyle = black; g.fillRect(0, 0, 2048, 1108);
             g.fillStyle = silver;
             const poly = a => { g.beginPath(); a.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.fill(); };
@@ -606,9 +700,9 @@
             return t;
         }
         const mm = art(true);
-        const print = new T.MeshPhysicalMaterial({ map: art(false), metalnessMap: mm, roughnessMap: mm, metalness: 1, roughness: 1, clearcoat: 0.75, clearcoatRoughness: 0.12, side: T.DoubleSide });
-        const alu = new T.MeshStandardMaterial({ color: 0xc5c8cc, metalness: 1, roughness: 0.25, side: T.DoubleSide });
-        const dark = new T.MeshStandardMaterial({ color: 0x0c0c0e, metalness: 0.85, roughness: 0.3 });
+        const print = new T.MeshPhysicalMaterial({ map: art(false), metalnessMap: mm, roughnessMap: mm, metalness: 1, roughness: 1, clearcoat: 0.7, clearcoatRoughness: 0.12, side: T.DoubleSide });
+        const alu = new T.MeshStandardMaterial({ color: 0xaeb1b5, metalness: 1, roughness: 0.28, side: T.DoubleSide });
+        const dark = new T.MeshStandardMaterial({ color: 0x08080a, metalness: 0.85, roughness: 0.3 });
 
         const can = new T.Group(), spin = new T.Group();
         S.add(can); can.add(spin);
@@ -714,9 +808,9 @@
             const arc = Math.sin(now * PI);
             const sideOffset = innerWidth > 900 ? 2.4 : 0;
             spin.rotation.y = -(1 - now) * PI * 4 + mx * 0.28;
-            can.rotation.z = arc * -0.18 + mx * 0.06;
+            can.rotation.z = arc * -0.22 + mx * 0.06;
             can.rotation.x = my * 0.08;
-            can.position.x = sideOffset + (innerWidth > 900 ? arc * 0.35 : 0);
+            can.position.x = sideOffset + (C.aspect > 1 ? arc * 1.4 : 0);
             R.render(S, C);
         });
     })();
@@ -785,3 +879,4 @@
     </script>
 </body>
 </html>
+
