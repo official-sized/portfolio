@@ -43,7 +43,6 @@
             transition: opacity 0.5s ease;
         }
 
-        /* Затенение при скролле */
         body.scrolled #webgl-container {
             opacity: 0.3;
         }
@@ -91,7 +90,6 @@
             margin-bottom: 2rem;
         }
 
-        /* Элементы стайла: банка и сигареты */
         .visual-decor {
             display: flex;
             gap: 2rem;
@@ -105,7 +103,6 @@
             background: linear-gradient(90deg, #333 0%, #666 50%, #222 100%);
             border-radius: 10px 10px 5px 5px;
             box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-            position: relative;
         }
 
         .pack-placeholder {
@@ -117,7 +114,6 @@
             align-self: flex-end;
         }
 
-        /* Плеер */
         .player-container {
             background: rgba(15, 15, 22, 0.6);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -264,7 +260,6 @@
     </main>
 
     <script>
-        // WebGL Background
         const container = document.getElementById('webgl-container');
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -311,7 +306,6 @@
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
 
-        // Затенение при скролле
         window.addEventListener('scroll', () => {
             if (window.scrollY > 50) {
                 document.body.classList.add('scrolled');
@@ -320,7 +314,6 @@
             }
         });
 
-        // Плеер
         const audio = document.getElementById('audioPlayer');
         const playBtn = document.getElementById('playBtn');
         const lyrics = document.querySelectorAll('.lyric-line');
