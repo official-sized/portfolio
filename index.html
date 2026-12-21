@@ -32,7 +32,6 @@
             scroll-behavior: smooth;
         }
 
-        /* Fixed Three.js & Shader Layer */
         #webgl-container {
             position: fixed;
             top: 0;
@@ -41,9 +40,14 @@
             height: 100vh;
             z-index: 1;
             pointer-events: none;
+            transition: opacity 0.5s ease;
         }
 
-        /* Glassmorphic Overlay Layer */
+        /* Затенение при скролле */
+        body.scrolled #webgl-container {
+            opacity: 0.3;
+        }
+
         .content-overlay {
             position: relative;
             z-index: 2;
@@ -87,7 +91,33 @@
             margin-bottom: 2rem;
         }
 
-        /* Audio Player Styling */
+        /* Элементы стайла: банка и сигареты */
+        .visual-decor {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .can-placeholder {
+            width: 80px;
+            height: 150px;
+            background: linear-gradient(90deg, #333 0%, #666 50%, #222 100%);
+            border-radius: 10px 10px 5px 5px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .pack-placeholder {
+            width: 70px;
+            height: 100px;
+            background: #fff;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            align-self: flex-end;
+        }
+
+        /* Плеер */
         .player-container {
             background: rgba(15, 15, 22, 0.6);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -142,7 +172,6 @@
             color: var(--text-dim);
         }
 
-        /* Lyrics Synchronization */
         .lyrics-container {
             margin-top: 1.5rem;
             max-height: 200px;
@@ -151,7 +180,6 @@
             padding-top: 1rem;
             font-style: italic;
             color: var(--text-dim);
-            transition: color 0.3s;
         }
 
         .lyric-line {
@@ -166,7 +194,6 @@
             text-shadow: 0 0 10px rgba(255,255,255,0.5);
         }
 
-        /* Social Links */
         .social-links {
             display: flex;
             gap: 1.5rem;
@@ -186,22 +213,23 @@
             border-color: #fff;
         }
     </style>
-    <!-- Three.js Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
 
-    <!-- WebGL Background -->
     <div id="webgl-container"></div>
 
-    <!-- UI Overlay -->
     <main class="content-overlay">
         
         <section id="hero">
             <h1>SIZED OWE</h1>
             <p>Vocalist, guitarist, freestyler, poet, vibe coder.</p>
             
-            <!-- Audio Player -->
+            <div class="visual-decor">
+                <div class="can-placeholder"></div>
+                <div class="pack-placeholder"></div>
+            </div>
+
             <div class="player-container">
                 <div class="player-controls">
                     <button class="play-btn" id="playBtn">PLAY</button>
@@ -211,18 +239,14 @@
                     </div>
                 </div>
                 
-                <!-- Audio Element referencing uploaded file -->
                 <audio id="audioPlayer" src="Noize MC - Детка, послушай (ruspublic.ru).mp3"></audio>
 
-                <!-- Synchronized Lyrics -->
                 <div class="lyrics-container" id="lyricsContainer">
                     <div class="lyric-line" data-time="0">Детка, послушай...</div>
                     <div class="lyric-line" data-time="5">Здесь каждый бит пропитан тишиной</div>
                     <div class="lyric-line" data-time="10">Мы строим замки над пустой рекой</div>
                     <div class="lyric-line" data-time="15">Вдыхая дым чужих ночных огней</div>
                     <div class="lyric-line" data-time="20">Становясь немного холодней</div>
-                    <div class="lyric-line" data-time="25">Слова ложатся ровной строчкой в код</div>
-                    <div class="lyric-line" data-time="30">Но этот ритм меня опять ведет.</div>
                 </div>
             </div>
         </section>
@@ -231,7 +255,7 @@
             <h2>Контакты</h2>
             <p>На связи в основных сетях:</p>
             <div class="social-links">
-                <a href="https://t.me/your_handle" target="_blank" class="social-link">Telegram</a>
+                <a href="https://t.me/chernovikchernogo" target="_blank" class="social-link">Telegram</a>
                 <a href="https://discord.com" target="_blank" class="social-link">Discord</a>
                 <a href="https://tiktok.com" target="_blank" class="social-link">TikTok</a>
             </div>
@@ -240,7 +264,7 @@
     </main>
 
     <script>
-        // --- WEBGL BACKGROUND SHADER ---
+        // WebGL Background
         const container = document.getElementById('webgl-container');
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -251,7 +275,6 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         container.appendChild(renderer.domElement);
 
-        // Particle System simulating Rain/Glass elements
         const particleCount = 600;
         const geometry = new THREE.BufferGeometry();
         const positions = new Float32Array(particleCount * 3);
@@ -274,7 +297,6 @@
         const particles = new THREE.Points(geometry, material);
         scene.add(particles);
 
-        // Animation Loop
         const animate = () => {
             requestAnimationFrame(animate);
             particles.rotation.y += 0.0005;
@@ -283,14 +305,22 @@
         };
         animate();
 
-        // Handle Resize
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
 
-        // --- AUDIO PLAYER & SYNCHRONIZED LYRICS ---
+        // Затенение при скролле
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                document.body.classList.add('scrolled');
+            } else {
+                document.body.classList.remove('scrolled');
+            }
+        });
+
+        // Плеер
         const audio = document.getElementById('audioPlayer');
         const playBtn = document.getElementById('playBtn');
         const lyrics = document.querySelectorAll('.lyric-line');
@@ -315,7 +345,6 @@
 
                 if (currentTime >= lineTime && currentTime < nextTime) {
                     line.classList.add('active');
-                    // Auto-scroll inside lyrics container
                     line.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 } else {
                     line.classList.remove('active');
@@ -326,7 +355,6 @@
         audio.addEventListener('ended', () => {
             playBtn.textContent = 'PLAY';
         });
-
     </script>
 </body>
 </html>
