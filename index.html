@@ -10,10 +10,9 @@
             color-scheme: dark;
             --bg: #070708;
             --ink: #f5f5f7;
-            --dim: rgba(235, 235, 242, 0.74);
-            --glass-deep: rgba(16, 17, 22, 0.56);
-            --border: rgba(255, 255, 255, 0.22);
-            --hi: rgba(255, 255, 255, 0.44);
+            --dim: rgba(235, 235, 242, 0.76);
+            --border: rgba(255, 255, 255, 0.2);
+            --hi: rgba(255, 255, 255, 0.38);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,20 +23,21 @@
             color: var(--ink);
             font-family: 'Archivo', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
             overflow-x: hidden;
-            scroll-behavior: smooth;
         }
 
         #scroll-progress {
             position: fixed;
             top: 0; left: 0;
-            height: 2px; width: 0%;
+            height: 2px; width: 100%;
+            transform: scaleX(0);
+            transform-origin: left center;
             background: linear-gradient(90deg, rgba(255,255,255,0.25), #fff);
             z-index: 11;
             pointer-events: none;
-            will-change: width;
+            will-change: transform;
         }
 
-        #rain-canvas, #scroll-dimmer, #can-canvas, #film-grain {
+        #rain-canvas, #scroll-dimmer, #can-canvas {
             position: fixed;
             inset: 0;
             width: 100%; height: 100%;
@@ -48,23 +48,11 @@
         #rain-canvas { z-index: 0; }
         #scroll-dimmer {
             z-index: 1;
-            background: radial-gradient(circle at 75% 50%, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.74) 100%);
+            background: radial-gradient(circle at 75% 50%, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.76) 100%);
             opacity: 0.15;
             will-change: opacity;
         }
         #can-canvas { z-index: 2; }
-
-        #film-grain {
-            z-index: 4;
-            opacity: 0.055;
-            background-image: repeating-linear-gradient(
-                0deg,
-                rgba(255, 255, 255, 0.12) 0px,
-                rgba(255, 255, 255, 0.12) 1px,
-                transparent 1px,
-                transparent 3px
-            );
-        }
 
         .rail-nav {
             position: fixed;
@@ -77,7 +65,7 @@
             gap: 10px;
             padding: 12px 7px;
             border-radius: 999px;
-            background: rgba(12, 13, 18, 0.65);
+            background: rgba(12, 13, 18, 0.72);
             border: 1px solid rgba(255, 255, 255, 0.18);
         }
 
@@ -86,13 +74,10 @@
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.28);
             text-decoration: none;
-            transition: height 0.2s ease, background 0.2s ease;
+            transition: height 0.18s ease, background 0.18s ease;
         }
 
-        .rail-dot.active {
-            height: 22px;
-            background: #fff;
-        }
+        .rail-dot.active { height: 22px; background: #fff; }
 
         #lock {
             position: fixed;
@@ -100,9 +85,9 @@
             right: 16px;
             top: calc(14px + env(safe-area-inset-top, 0px));
             display: none;
-            background: rgba(20, 22, 30, 0.78);
+            background: rgba(18, 20, 28, 0.86);
             color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.36);
             border-radius: 30px;
             padding: 10px 18px;
             font: 700 13px/1 Archivo, Arial, sans-serif;
@@ -112,22 +97,22 @@
         .toast {
             position: fixed;
             left: 50%; bottom: 24px;
-            transform: translate(-50%, 16px);
+            transform: translate3d(-50%, 16px, 0);
             z-index: 12;
             padding: 0.6rem 1.2rem;
             border-radius: 999px;
-            background: rgba(18, 20, 28, 0.88);
-            border: 1px solid rgba(255, 255, 255, 0.36);
+            background: rgba(18, 20, 28, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.34);
             color: #fff;
             font-size: 0.78rem;
             letter-spacing: 0.16em;
             text-transform: uppercase;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.2s ease, transform 0.2s ease;
+            transition: opacity 0.18s ease, transform 0.18s ease;
         }
 
-        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+        .toast.show { opacity: 1; transform: translate3d(-50%, 0, 0); }
 
         .content {
             position: relative;
@@ -144,22 +129,26 @@
         section.glass-card {
             width: 100%;
             max-width: 600px;
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(12, 13, 18, 0.58) 100%);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(10, 11, 16, 0.78) 100%);
             border: 1px solid var(--border);
             border-top-color: var(--hi);
             border-left-color: var(--hi);
             border-radius: 28px;
             padding: 2.2rem;
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
             opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translate3d(0, 18px, 0);
+            transition: opacity 0.4s ease, transform 0.4s ease;
             contain: layout style;
         }
 
-        section.glass-card.visible { opacity: 1; transform: translateY(0); }
+        section.glass-card.visible { opacity: 1; transform: translate3d(0, 0, 0); }
+
+        @media (min-width: 901px) {
+            section.glass-card {
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+            }
+        }
 
         .status-row {
             display: flex;
@@ -186,20 +175,14 @@
             color: #fff;
             padding: 0.28rem 0.7rem;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.22);
         }
 
         .status-dot {
             width: 6px; height: 6px;
             border-radius: 50%;
             background: #fff;
-            animation: pulse 1.8s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.35; }
         }
 
         .ink-nick-link {
@@ -207,10 +190,10 @@
             width: 100%;
             max-width: 480px;
             margin: 0.2rem 0 0.85rem;
-            transition: transform 0.2s ease;
+            transition: transform 0.18s ease;
         }
 
-        .ink-nick-link:hover { transform: translateY(-2px); }
+        .ink-nick-link:hover { transform: translate3d(0, -2px, 0); }
         #ink-nick-canvas { width: 100%; height: auto; display: block; }
 
         h2 {
@@ -228,14 +211,14 @@
             padding: 0.44rem 0.95rem;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             font-size: 0.83rem;
         }
 
         .player {
             margin-top: 1.6rem;
-            background: var(--glass-deep);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(12, 13, 18, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 20px;
             padding: 1.35rem;
             display: flex;
@@ -248,8 +231,8 @@
         .play-btn {
             width: 54px; height: 54px;
             border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            background: rgba(255, 255, 255, 0.16);
             color: #fff;
             font-weight: 900;
             font-size: 0.74rem;
@@ -269,7 +252,13 @@
             cursor: pointer;
         }
 
-        .progress-bar { width: 0%; height: 100%; background: #fff; will-change: width; }
+        .progress-bar {
+            width: 100%; height: 100%;
+            background: #fff;
+            transform: scaleX(0);
+            transform-origin: left center;
+            will-change: transform;
+        }
 
         .time-row {
             display: flex;
@@ -287,13 +276,7 @@
             gap: 0.35rem;
         }
 
-        .lyric-line {
-            font-size: 0.94rem;
-            line-height: 1.65;
-            color: rgba(255, 255, 255, 0.52);
-            transition: color 0.25s ease;
-        }
-
+        .lyric-line { font-size: 0.94rem; line-height: 1.65; color: rgba(255, 255, 255, 0.52); }
         .lyric-line.active { color: #fff; font-weight: 700; }
         .lyric-note { font-size: 0.78rem; color: var(--dim); margin-top: 0.25rem; }
 
@@ -311,13 +294,13 @@
             padding: 1rem 1.2rem;
             border-radius: 18px;
             background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             color: #fff;
             text-decoration: none;
-            transition: background 0.2s ease, transform 0.2s ease;
+            transition: background 0.18s ease, transform 0.18s ease;
         }
 
-        .link-card:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-2px); }
+        .link-card:hover { background: rgba(255, 255, 255, 0.14); transform: translate3d(0, -2px, 0); }
 
         .link-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
         .link-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
@@ -325,7 +308,7 @@
         .copy-btn {
             padding: 0.18rem 0.55rem;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.26);
+            border: 1px solid rgba(255, 255, 255, 0.25);
             background: rgba(255, 255, 255, 0.09);
             color: #fff;
             font-size: 0.66rem;
@@ -356,7 +339,7 @@
             text-transform: uppercase;
             color: rgba(255, 255, 255, 0.62);
             opacity: 0;
-            transition: opacity 0.4s ease;
+            transition: opacity 0.35s ease;
         }
 
         .archive-note { font-size: 0.85rem; }
@@ -374,25 +357,24 @@
             color: rgba(255, 255, 255, 0.94);
             -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45);
             opacity: 0;
-            transform: translateY(36px) scale(0.96);
-            transition: opacity 0.6s ease, transform 0.6s ease;
+            transform: translate3d(0, 28px, 0) scale(0.97);
+            transition: opacity 0.5s ease, transform 0.5s ease;
         }
 
-        .secret-text.revealed { opacity: 1; transform: translateY(0) scale(1); }
+        .secret-text.revealed { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 
         @media (max-width: 900px) {
             .rail-nav { display: none; }
             .content { align-items: center; padding: 8vh 16px 4vh; }
-            section.glass-card { padding: 1.7rem; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+            section.glass-card { padding: 1.7rem; }
         }
     </style>
 </head>
 <body>
     <div id="scroll-progress"></div>
-    <canvas id="rain-canvas" aria-label="Frosted glass capsules falling slowly"></canvas>
+    <canvas id="rain-canvas" aria-hidden="true"></canvas>
     <div id="scroll-dimmer"></div>
     <canvas id="can-canvas" aria-label="ONE LOVE 3D can"></canvas>
-    <div id="film-grain" aria-hidden="true"></div>
 
     <nav class="rail-nav" aria-label="Навигация по разделам">
         <a class="rail-dot active" href="#hero" data-target="hero" title="00 / Hero"></a>
@@ -407,11 +389,11 @@
     <main class="content" id="track">
         <section class="glass-card visible" id="hero">
             <div class="status-row">
-                <div class="eyebrow">Portfolio / Glass v2 Lite</div>
+                <div class="eyebrow">Portfolio / Glass Turbo</div>
                 <div class="status-badge"><span class="status-dot"></span>ONLINE</div>
             </div>
             <a class="ink-nick-link" href="https://t.me/official_sized" target="_blank" rel="noopener" title="Открыть @official_sized в Telegram">
-                <canvas id="ink-nick-canvas" width="900" height="330" role="img" aria-label="official SIZED #OWE"></canvas>
+                <canvas id="ink-nick-canvas" width="820" height="300" role="img" aria-label="official SIZED #OWE"></canvas>
             </a>
             <p>Vibe coder, vocalist, guitarist, freestyler, poet.</p>
 
@@ -502,135 +484,75 @@
     document.addEventListener('visibilitychange', () => { pageVisible = !document.hidden; });
 
     // === 0. GLASS NICKNAME ===
-    (async () => {
-        try { await Promise.all([document.fonts.load('150px Anton'), document.fonts.load('36px "Special Elite"')]); } catch (e) {}
+    (() => {
         const c = document.getElementById('ink-nick-canvas');
         if (!c) return;
         const g = c.getContext('2d');
-        const t = document.createElement('canvas');
-        const x = t.getContext('2d');
-        t.width = c.width; t.height = c.height;
-
-        const grad = x.createLinearGradient(0, 50, 0, 270);
+        const grad = g.createLinearGradient(0, 45, 0, 255);
         grad.addColorStop(0, 'rgba(255,255,255,0.96)');
         grad.addColorStop(0.6, 'rgba(220,224,232,0.72)');
         grad.addColorStop(1, 'rgba(255,255,255,0.28)');
-
-        x.font = '900 185px Anton,Impact,sans-serif';
-        x.textAlign = 'center';
-        x.fillStyle = grad;
-        x.fillText('SIZED #OWE', t.width / 2, 232);
-
         g.clearRect(0, 0, c.width, c.height);
-        for (let i = 8; i > 0; i--) {
-            g.globalAlpha = 0.03;
-            g.drawImage(t, Math.sin(i * 0.4) * 2, i * 5);
-        }
-        g.globalAlpha = 0.9;
-        g.drawImage(t, 0, 0);
-        g.fillStyle = 'rgba(255,255,255,0.78)';
         g.textAlign = 'center';
-        g.font = '34px "Special Elite",monospace';
-        g.fillText('o f f i c i a l', c.width / 2, 82);
+        g.fillStyle = 'rgba(255,255,255,0.78)';
+        g.font = '32px "Special Elite",monospace';
+        g.fillText('o f f i c i a l', c.width / 2, 74);
+        g.fillStyle = grad;
+        g.font = '900 172px Anton,Impact,sans-serif';
+        g.fillText('SIZED #OWE', c.width / 2, 224);
     })();
 
-    // === 1. GLASS RAIN SHADER (LIGHTWEIGHT) ===
+    // === 1. LIGHTWEIGHT 2D GLASS RAIN (NO SECOND WEBGL CONTEXT) ===
     (() => {
-        const isMobile = innerWidth <= 900;
-        const N = isMobile ? 20 : 28;
         const cv = document.getElementById('rain-canvas');
-        const gl = cv.getContext('webgl', { antialias: false, alpha: true, powerPreference: 'low-power' });
-        if (!gl) return;
+        const g = cv.getContext('2d', { alpha: true });
+        if (!g) return;
+        let W = 0, H = 0, dpr = 1, drops = [], last = 0, pulse = 0;
+        const isMobile = innerWidth <= 900;
+        const count = isMobile ? 16 : 24;
 
-        const fs = `precision mediump float;
-        uniform vec2 res;uniform float s;uniform float pulse;uniform vec4 A[${N}];uniform float B[${N}];
-        void main(){
-         vec2 f=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/s;
-         vec3 col=vec3(0.);float T=1.,frost=0.;
-         for(int i=0;i<${N};i++){
-          vec4 c=A[i];vec2 p=f-c.xy;float r=c.z,soft=.7+frost;
-          if(abs(p.x)>r+soft*3.+6.||abs(p.y)>c.w+soft*3.+6.)continue;
-          float d=length(vec2(p.x,max(abs(p.y)-c.w+r,0.)))-r;
-          float a=1.-smoothstep(-soft,soft,d);
-          float t=clamp(.5+.5*p.y/c.w,0.,1.);
-          float glow=t*t*t*B[i]*(1.0+pulse*0.4);
-          float alpha=a*(.12+.55*glow);
-          col+=T*alpha*vec3(.12+.75*glow);
-          T*=1.-alpha*.8;
-          frost=min(frost+a*4.,16.);
-         }
-         vec2 u=f*s/res;
-         col+=T*(vec3(.016)+.06*exp(-3.*length(u-vec2(.1,.85))));
-         gl_FragColor=vec4(col,1.);
-        }`;
-
-        const pr = gl.createProgram();
-        for (const [type, src] of [
-            [gl.VERTEX_SHADER, 'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}'],
-            [gl.FRAGMENT_SHADER, fs]
-        ]) {
-            const sh = gl.createShader(type);
-            gl.shaderSource(sh, src);
-            gl.compileShader(sh);
-            gl.attachShader(pr, sh);
-        }
-        gl.linkProgram(pr); gl.useProgram(pr);
-        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-        gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-
-        const loc = n => gl.getUniformLocation(pr, n);
-        const A = new Float32Array(N * 4), B = new Float32Array(N);
-        const lr = loc('res'), ls = loc('s'), lp = loc('pulse'), la = loc('A[0]'), lb = loc('B[0]');
-        let W, H, s, cols, pills = [], last = 0, smoothPulse = 0;
-        const rand = (a, b) => a + Math.random() * (b - a);
-
-        function shape(p) {
-            const cw = W / cols;
-            p.x = (p.col + 0.5 + rand(-0.18, 0.18)) * cw;
-            p.r = cw * (0.27 + 0.22 * p.z);
-            p.h = p.r + H * rand(0.07, 0.24);
-        }
         function reset() {
             W = innerWidth; H = innerHeight;
-            s = Math.min(devicePixelRatio || 1, 1.25);
-            cv.width = W * s; cv.height = H * s;
-            gl.viewport(0, 0, cv.width, cv.height);
-            cols = Math.max(6, Math.min(14, Math.round(W / 78)));
-            pills = Array.from({ length: N }, (_, i) => {
-                const p = { z: 1 - i / (N - 1), col: (i * 5) % cols };
-                shape(p);
-                p.y = rand(-0.2, 1.2) * H;
-                p.v = (20 + 105 * p.z * p.z) * rand(0.85, 1.15);
-                p.b = (0.4 + 0.6 * p.z) * rand(0.75, 1.1);
-                return p;
-            });
+            dpr = Math.min(devicePixelRatio || 1, 1.25);
+            cv.width = W * dpr; cv.height = H * dpr;
+            g.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drops = Array.from({ length: count }, (_, i) => ({
+                x: ((i + 0.5) / count) * W + (Math.random() - 0.5) * 28,
+                y: Math.random() * H,
+                r: 2 + Math.random() * 2.5,
+                len: 26 + Math.random() * 75,
+                v: 36 + Math.random() * 110,
+                a: 0.08 + Math.random() * 0.22
+            }));
         }
-        function draw() {
-            pills.forEach((p, i) => { A.set([p.x, p.y, p.r, p.h], i * 4); B[i] = p.b; });
-            gl.uniform2f(lr, cv.width, cv.height); gl.uniform1f(ls, s); gl.uniform1f(lp, smoothPulse);
-            gl.uniform4fv(la, A); gl.uniform1fv(lb, B);
-            gl.drawArrays(gl.TRIANGLES, 0, 3);
-        }
-        function frame(ms) {
+
+        function tick(ms) {
             const dt = Math.min(0.05, (ms - last) / 1000); last = ms;
-            if (pageVisible) {
-                smoothPulse += ((window.__audioPulse || 0) - smoothPulse) * 0.08;
-                const speedMult = 1 + smoothPulse * 0.6;
-                for (const p of pills) {
-                    p.y += p.v * speedMult * dt;
-                    if (p.y - p.h > H + 10) { shape(p); p.y = -p.h - rand(0, 0.35) * H; }
+            const targetFPS = isMobile ? 30 : 60;
+            if (pageVisible && dt >= 1 / targetFPS * 0.75) {
+                pulse += ((window.__audioPulse || 0) - pulse) * 0.08;
+                g.clearRect(0, 0, W, H);
+                g.lineCap = 'round';
+                const mult = 1 + pulse * 0.65;
+                for (const d of drops) {
+                    d.y += d.v * mult * dt;
+                    if (d.y - d.len > H) { d.y = -d.len; d.x = Math.random() * W; }
+                    const gr = g.createLinearGradient(0, d.y - d.len, 0, d.y);
+                    gr.addColorStop(0, 'rgba(255,255,255,0)');
+                    gr.addColorStop(1, `rgba(255,255,255,${Math.min(0.55, d.a * (1 + pulse * 0.5))})`);
+                    g.strokeStyle = gr;
+                    g.lineWidth = d.r;
+                    g.beginPath(); g.moveTo(d.x, d.y - d.len); g.lineTo(d.x, d.y); g.stroke();
                 }
-                draw();
             }
-            requestAnimationFrame(frame);
+            requestAnimationFrame(tick);
         }
-        reset(); requestAnimationFrame(frame);
+        reset(); requestAnimationFrame(tick);
         addEventListener('resize', reset, { passive: true });
     })();
 
-    // === 2. ONE LOVE 3D CAN ===
-    (async () => {
+    // === 2. ONE LOVE 3D CAN (LAZY-SETTLED RENDER LOOP) ===
+    (() => {
         const T = THREE, PI = Math.PI;
         const cv = document.getElementById('can-canvas');
         let R;
@@ -638,36 +560,28 @@
         R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
         R.outputEncoding = T.sRGBEncoding;
         R.toneMapping = T.ACESFilmicToneMapping;
-        R.toneMappingExposure = 1.4;
+        R.toneMappingExposure = 1.38;
 
         const S = new T.Scene(), C = new T.PerspectiveCamera(32, 1, 0.1, 100);
         S.add(new T.AmbientLight(0xffffff, 1.35));
         const key = new T.DirectionalLight(0xffffff, 1.9); key.position.set(4, 7, 9); S.add(key);
         const rim = new T.DirectionalLight(0xdbe8ff, 1.35); rim.position.set(-7, 2, -5); S.add(rim);
 
-        function art(mask) {
-            const c = document.createElement('canvas'); c.width = 1024; c.height = 554;
-            const g = c.getContext('2d');
-            g.fillStyle = mask ? 'rgb(0,80,140)' : '#141418'; g.fillRect(0, 0, 1024, 554);
-            g.fillStyle = mask ? 'rgb(0,70,255)' : '#eef0f4';
-            g.fillRect(0, 14, 1024, 4); g.fillRect(0, 533, 1024, 4);
-            g.save(); g.translate(535, 515); g.rotate(-PI / 2);
-            g.font = '900 90px Archivo,Arial'; g.fillText('ONE LOVE', 0, 0, 470);
-            g.font = '500 33px Archivo,Arial'; g.fillText('energy drink', 4, 48); g.restore();
-            const t = new T.CanvasTexture(c); t.anisotropy = 4;
-            if (!mask) t.encoding = T.sRGBEncoding;
-            return t;
-        }
-        const mm = art(true);
-        const print = new T.MeshStandardMaterial({ map: art(false), metalnessMap: mm, roughnessMap: mm, metalness: 0.85, roughness: 0.35, side: T.DoubleSide });
-        const alu = new T.MeshStandardMaterial({ color: 0xd4d8de, metalness: 0.9, roughness: 0.25, side: T.DoubleSide });
-        const dark = new T.MeshStandardMaterial({ color: 0x16161b, metalness: 0.8, roughness: 0.3 });
+        const texCanvas = document.createElement('canvas'); texCanvas.width = 512; texCanvas.height = 277;
+        const tg = texCanvas.getContext('2d');
+        tg.fillStyle = '#141418'; tg.fillRect(0, 0, 512, 277);
+        tg.fillStyle = '#eef0f4';
+        tg.fillRect(0, 7, 512, 2); tg.fillRect(0, 266, 512, 2);
+        tg.save(); tg.translate(268, 258); tg.rotate(-PI / 2);
+        tg.font = '900 46px Archivo,Arial'; tg.fillText('ONE LOVE', 0, 0, 235);
+        tg.font = '500 17px Archivo,Arial'; tg.fillText('energy drink', 2, 24); tg.restore();
+        const labelTex = new T.CanvasTexture(texCanvas); labelTex.encoding = T.sRGBEncoding;
 
         const can = new T.Group(), spin = new T.Group();
         S.add(can); can.add(spin);
 
-        const N = 128, H = 3.4, body = new T.CylinderGeometry(1, 1, H, N, 120, true, PI), pos = body.attributes.position;
-        const folds = [[-1.2, 0.8, 1.1, 0.45, 0.5, 0.34], [-0.5, 0.4, 1.2, 0.28, -0.6, 0.2], [0.9, 0, 0.8, 0.55, 0.35, 0.22], [-1.7, 0.05, 0.9, 0.7, -0.25, 0.25]];
+        const N = 96, H = 3.4, body = new T.CylinderGeometry(1, 1, H, N, 72, true, PI), pos = body.attributes.position;
+        const folds = [[-1.2, 0.8, 1.1, 0.45, 0.5, 0.34], [-0.5, 0.4, 1.2, 0.28, -0.6, 0.2], [0.9, 0, 0.8, 0.55, 0.35, 0.22]];
         const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
         for (let i = 0; i < pos.count; i++) {
             const y = pos.getY(i), a = Math.atan2(pos.getX(i), pos.getZ(i)), ramp = Math.min(1, (H / 2 - Math.abs(y)) / 0.3);
@@ -680,23 +594,12 @@
             pos.setXYZ(i, r * Math.sin(a), y, r * Math.cos(a));
         }
         body.computeVertexNormals();
-        spin.add(new T.Mesh(body, print));
+        spin.add(new T.Mesh(body, new T.MeshStandardMaterial({ map: labelTex, metalness: 0.78, roughness: 0.36, side: T.DoubleSide })));
 
-        const lathe = a => spin.add(new T.Mesh(new T.LatheGeometry(a.map(p => new T.Vector2(...p)), 72), alu));
+        const alu = new T.MeshStandardMaterial({ color: 0xd4d8de, metalness: 0.88, roughness: 0.26, side: T.DoubleSide });
+        const lathe = a => spin.add(new T.Mesh(new T.LatheGeometry(a.map(p => new T.Vector2(...p)), 48), alu));
         lathe([[1, 1.7], [0.975, 1.76], [0.87, 1.89], [0.83, 1.95], [0.78, 1.84], [0, 1.85]]);
         lathe([[0, -1.72], [0.76, -1.91], [0.9, -1.88], [1, -1.7]]);
-
-        const rivet = new T.Mesh(new T.CylinderGeometry(0.09, 0.1, 0.07, 20), dark);
-        rivet.position.set(0, 1.88, 0.08); spin.add(rivet);
-
-        function size() {
-            R.setSize(innerWidth, innerHeight);
-            C.aspect = innerWidth / innerHeight;
-            C.updateProjectionMatrix();
-            const d = Math.max(11.5, 1.65 / (0.268 * C.aspect));
-            C.position.set(0, d * 0.22, d); C.lookAt(0, -0.1, 0);
-        }
-        addEventListener('resize', size, { passive: true }); size();
 
         const lockBtn = document.getElementById('lock');
         const dimmer = document.getElementById('scroll-dimmer');
@@ -705,20 +608,39 @@
         const endLog = document.getElementById('endLog');
         const archiveNote = document.getElementById('archiveNote');
         const railDots = document.querySelectorAll('.rail-dot');
-        const railTargets = ['hero', 'about', 'contacts', 'secretFooter'].map(id => document.getElementById(id));
+        const railIds = ['hero', 'about', 'contacts', 'secretFooter'];
+        let railTops = [];
 
-        let target = 0, now = 0, locked = false, armed = true, mx = 0, my = 0;
-        addEventListener('mousemove', e => { mx = (e.clientX / innerWidth - 0.5) * 2; my = (e.clientY / innerHeight - 0.5) * 2; }, { passive: true });
+        function measureRails() {
+            railTops = railIds.map(id => {
+                const el = document.getElementById(id);
+                return el ? el.getBoundingClientRect().top + scrollY : 0;
+            });
+        }
 
-        function read() {
+        function size() {
+            R.setSize(innerWidth, innerHeight);
+            C.aspect = innerWidth / innerHeight;
+            C.updateProjectionMatrix();
+            const d = Math.max(11.5, 1.65 / (0.268 * C.aspect));
+            C.position.set(0, d * 0.22, d); C.lookAt(0, -0.1, 0);
+            measureRails();
+        }
+        addEventListener('resize', size, { passive: true }); size();
+
+        let target = 0, now = 0, locked = false, armed = true, mx = 0, my = 0, dirty = true, rafPending = false;
+        addEventListener('mousemove', e => { mx = (e.clientX / innerWidth - 0.5) * 2; my = (e.clientY / innerHeight - 0.5) * 2; dirty = true; }, { passive: true });
+
+        function applyScroll() {
+            rafPending = false;
             const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
             const ratio = Math.min(1, Math.max(0, scrollY / max));
-            progress.style.width = `${(ratio * 100).toFixed(1)}%`;
+            progress.style.transform = `scaleX(${ratio.toFixed(4)})`;
             dimmer.style.opacity = (0.15 + ratio * 0.65).toFixed(2);
 
             const pivot = scrollY + innerHeight * 0.45;
             let activeIdx = 0;
-            railTargets.forEach((el, idx) => { if (el && el.offsetTop <= pivot) activeIdx = idx; });
+            for (let i = 0; i < railTops.length; i++) if (railTops[i] <= pivot) activeIdx = i;
             railDots.forEach((dot, idx) => dot.classList.toggle('active', idx === activeIdx));
 
             const remaining = document.documentElement.scrollHeight - (scrollY + innerHeight);
@@ -728,8 +650,10 @@
             secretText.classList.toggle('revealed', remaining <= 180);
 
             if (!locked) { target = ratio; if (target < 0.95) armed = true; }
+            dirty = true;
         }
-        addEventListener('scroll', read, { passive: true }); read(); now = target;
+        addEventListener('scroll', () => { if (!rafPending) { rafPending = true; requestAnimationFrame(applyScroll); } }, { passive: true });
+        applyScroll(); now = target;
 
         function unlock() {
             if (!locked) return;
@@ -739,26 +663,33 @@
         lockBtn.addEventListener('click', unlock);
         addEventListener('pointerup', e => { if (locked && e.target !== lockBtn) unlock(); });
 
-        R.setAnimationLoop(() => {
-            if (!pageVisible) return;
-            now += (target - now) * 0.12;
-            if (!locked && armed && target >= 0.999 && now > 0.998) { locked = true; now = target = 1; lockBtn.style.display = 'block'; }
-            const arc = Math.sin(now * PI);
-            const sideOffset = innerWidth > 900 ? 2.65 : 0;
-            spin.rotation.y = -(1 - now) * PI * 4 + mx * 0.22;
-            can.rotation.z = arc * -0.22 + mx * 0.04;
-            can.rotation.x = my * 0.05;
-            can.position.x = sideOffset + (C.aspect > 1 ? arc * 1.4 : 0);
-            key.position.set(4 + mx * 4 + arc * 2, 7 - now * 3 + my * 2, 9);
-            rim.position.set(-7 - mx * 3, 2 + arc * 2.5 - my * 1.5, -5);
-            R.render(S, C);
-        });
+        function renderLoop() {
+            if (pageVisible) {
+                const diff = target - now;
+                if (Math.abs(diff) > 0.0005 || dirty) {
+                    now += diff * 0.14;
+                    if (!locked && armed && target >= 0.999 && now > 0.998) { locked = true; now = target = 1; lockBtn.style.display = 'block'; }
+                    const arc = Math.sin(now * PI);
+                    const sideOffset = innerWidth > 900 ? 2.65 : 0;
+                    spin.rotation.y = -(1 - now) * PI * 4 + mx * 0.22;
+                    can.rotation.z = arc * -0.22 + mx * 0.04;
+                    can.rotation.x = my * 0.05;
+                    can.position.x = sideOffset + (C.aspect > 1 ? arc * 1.4 : 0);
+                    key.position.set(4 + mx * 4 + arc * 2, 7 - now * 3 + my * 2, 9);
+                    rim.position.set(-7 - mx * 3, 2 + arc * 2.5 - my * 1.5, -5);
+                    R.render(S, C);
+                    dirty = Math.abs(diff) > 0.0005;
+                }
+            }
+            requestAnimationFrame(renderLoop);
+        }
+        requestAnimationFrame(renderLoop);
     })();
 
     // === 3. REVEAL, COPY TOAST & PLAYER ===
     const observer = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.12 });
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
     document.querySelectorAll('section.glass-card').forEach(s => observer.observe(s));
 
     const toast = document.getElementById('toast');
@@ -795,10 +726,7 @@
     const durationEl = document.getElementById('duration');
     const lyricLines = document.querySelectorAll('.lyric-line');
 
-    const fmt = sec => {
-        if (!isFinite(sec)) return '0:00';
-        return `${Math.floor(sec / 60)}:${Math.floor(sec % 60).toString().padStart(2, '0')}`;
-    };
+    const fmt = sec => isFinite(sec) ? `${Math.floor(sec / 60)}:${Math.floor(sec % 60).toString().padStart(2, '0')}` : '0:00';
 
     playBtn.addEventListener('click', () => {
         if (audio.paused) { audio.play().catch(() => {}); playBtn.textContent = 'PAUSE'; window.__audioPulse = 1; }
@@ -808,7 +736,7 @@
     audio.addEventListener('timeupdate', () => {
         const t = audio.currentTime;
         currentTimeEl.textContent = fmt(t);
-        if (audio.duration) progressBar.style.width = `${(t / audio.duration) * 100}%`;
+        if (audio.duration) progressBar.style.transform = `scaleX(${(t / audio.duration).toFixed(4)})`;
         if (!audio.paused) window.__audioPulse = 0.65 + 0.35 * Math.abs(Math.sin(t * 3.2));
         lyricLines.forEach((line, i) => {
             const start = parseFloat(line.dataset.time);
@@ -821,7 +749,7 @@
         const r = progressWrap.getBoundingClientRect();
         audio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * audio.duration;
     });
-    audio.addEventListener('ended', () => { playBtn.textContent = 'PLAY'; progressBar.style.width = '0%'; window.__audioPulse = 0; });
+    audio.addEventListener('ended', () => { playBtn.textContent = 'PLAY'; progressBar.style.transform = 'scaleX(0)'; window.__audioPulse = 0; });
     </script>
 </body>
 </html>
