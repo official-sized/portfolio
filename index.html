@@ -11,7 +11,7 @@
             --bg: #070708;
             --ink: #f5f5f7;
             --dim: #9a9aa6;
-            --glass: rgba(14, 14, 18, 0.64);
+            --glass: rgba(14, 14, 18, 0.66);
             --border: rgba(255, 255, 255, 0.14);
             --hi: rgba(255, 255, 255, 0.28);
         }
@@ -31,7 +31,6 @@
             scroll-behavior: smooth;
         }
 
-        /* Полоса прогресса скролла сверху */
         #scroll-progress {
             position: fixed;
             top: 0;
@@ -43,7 +42,6 @@
             pointer-events: none;
         }
 
-        /* 1. Glass rain background */
         #rain-canvas {
             position: fixed;
             inset: 0;
@@ -53,18 +51,16 @@
             pointer-events: none;
         }
 
-        /* 2. Scroll dimmer */
         #scroll-dimmer {
             position: fixed;
             inset: 0;
             z-index: 1;
             pointer-events: none;
-            background: radial-gradient(circle at center, rgba(7, 7, 8, 0.22) 0%, rgba(0, 0, 0, 0.88) 100%);
+            background: radial-gradient(circle at 75% 50%, rgba(7, 7, 8, 0.12) 0%, rgba(0, 0, 0, 0.86) 100%);
             opacity: 0;
             transition: opacity 0.12s linear;
         }
 
-        /* 3. ONE LOVE 3D can layer */
         #can-canvas {
             position: fixed;
             inset: 0;
@@ -89,22 +85,21 @@
             cursor: pointer;
         }
 
-        /* Контент смещён в левую боковую зону, справа — место под 3D-банку */
         .content {
             position: relative;
             z-index: 3;
-            max-width: 1200px;
+            max-width: 1220px;
             margin: 0 auto;
-            padding: 10vh 24px 6vh;
+            padding: 9vh 24px 4vh;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 12vh;
+            gap: 11vh;
         }
 
         section.glass-card {
             width: 100%;
-            max-width: 620px;
+            max-width: 600px;
             background: var(--glass);
             backdrop-filter: blur(22px) saturate(0%);
             -webkit-backdrop-filter: blur(22px) saturate(0%);
@@ -112,8 +107,8 @@
             border-top: 1px solid var(--hi);
             border-left: 1px solid var(--hi);
             border-radius: 24px;
-            padding: 2.3rem;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            padding: 2.2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.62);
             opacity: 0;
             transform: translateY(24px);
             transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
@@ -240,19 +235,9 @@
             transition: transform 0.2s ease;
         }
 
-        .play-btn:hover {
-            transform: scale(1.06);
-        }
-
-        .track-title {
-            font-weight: 700;
-            font-size: 1.05rem;
-        }
-
-        .track-artist {
-            color: var(--dim);
-            font-size: 0.86rem;
-        }
+        .play-btn:hover { transform: scale(1.06); }
+        .track-title { font-weight: 700; font-size: 1.05rem; }
+        .track-artist { color: var(--dim); font-size: 0.86rem; }
 
         .progress-wrap {
             width: 100%;
@@ -263,11 +248,7 @@
             cursor: pointer;
         }
 
-        .progress-bar {
-            width: 0%;
-            height: 100%;
-            background: #fff;
-        }
+        .progress-bar { width: 0%; height: 100%; background: #fff; }
 
         .time-row {
             display: flex;
@@ -337,39 +318,36 @@
             color: var(--dim);
         }
 
-        .link-val {
-            font-weight: 700;
-            font-size: 0.98rem;
-        }
+        .link-val { font-weight: 700; font-size: 0.98rem; }
 
         /* Скрытая огромная надпись в самом низу */
         .secret-footer {
             width: 100%;
-            min-height: 75vh;
+            min-height: 55vh;
             display: flex;
-            align-items: flex-end;
+            align-items: center;
             justify-content: center;
-            padding: 0 16px 8vh;
+            padding: 8vh 16px 10vh;
             position: relative;
-            z-index: 4;
+            z-index: 6;
             pointer-events: none;
         }
 
         .secret-text {
             font-weight: 900;
-            font-size: clamp(2.4rem, 11vw, 8.5rem);
-            line-height: 0.95;
+            font-size: clamp(2.6rem, 11.5vw, 8.8rem);
+            line-height: 0.94;
             letter-spacing: -0.04em;
             text-transform: uppercase;
             text-align: center;
-            color: rgba(255, 255, 255, 0.96);
-            text-shadow: 0 0 40px rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            text-shadow: 0 0 48px rgba(255, 255, 255, 0.45);
             opacity: 0;
-            transform: translateY(60px) scale(0.94);
-            filter: blur(12px);
-            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                        filter 0.9s ease;
+            transform: translateY(48px) scale(0.95);
+            filter: blur(10px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.75s ease;
         }
 
         .secret-text.revealed {
@@ -385,6 +363,7 @@
             }
             section.glass-card {
                 padding: 1.8rem;
+                background: rgba(14, 14, 18, 0.48);
             }
         }
     </style>
@@ -466,7 +445,6 @@
         </section>
     </main>
 
-    <!-- Скрытая надпись в самом низу -->
     <footer class="secret-footer" id="secretFooter">
         <div class="secret-text" id="secretText">ПРИНАДЛЕЖУ<br>БЫВШЕЙ</div>
     </footer>
@@ -584,7 +562,7 @@
         });
     })();
 
-    // === 2. ONE LOVE 3D CAN (В БОКОВОЙ СПРАВА + ПАРАЛЛАКС) ===
+    // === 2. ONE LOVE 3D CAN ===
     (async () => {
         try { await document.fonts.load('900 200px Archivo'); } catch (e) {}
         const T = THREE, PI = Math.PI;
@@ -594,11 +572,12 @@
         R.setPixelRatio(Math.min(devicePixelRatio, 2));
         R.outputEncoding = T.sRGBEncoding;
         R.toneMapping = T.ACESFilmicToneMapping;
+        R.toneMappingExposure = 1.25;
 
         const S = new T.Scene(), C = new T.PerspectiveCamera(30, 1, 0.1, 100);
         const E = new T.Scene();
-        E.background = new T.Color(0x555558);
-        [[-6, 2, 3, 2, 10, 5], [6, 1, 2, 0.8, 10, 4], [0, 8, 1, 7, 5, 2.5], [4, 0, -6, 1.5, 10, 3], [-2, 0, 8, 0.5, 9, 1.5], [2.5, 0, 7, 2.5, 10, 0.02], [-7, 0, -2, 4, 10, 0.02]].forEach(a => {
+        E.background = new T.Color(0x6b6b70);
+        [[-6, 2, 3, 2, 10, 6], [6, 1, 2, 0.8, 10, 5], [0, 8, 1, 7, 5, 3.5], [4, 0, -6, 1.5, 10, 4], [-2, 0, 8, 0.5, 9, 2.5], [2.5, 0, 7, 2.5, 10, 0.2], [-7, 0, -2, 4, 10, 0.2]].forEach(a => {
             const m = new T.Mesh(new T.PlaneGeometry(a[3], a[4]), new T.MeshBasicMaterial({ side: T.DoubleSide }));
             m.material.color.setScalar(a[5]);
             m.position.set(a[0], a[1], a[2]);
@@ -606,14 +585,14 @@
             E.add(m);
         });
         S.environment = new T.PMREMGenerator(R).fromScene(E, 0.015).texture;
-        const key = new T.DirectionalLight(0xffffff, 0.9);
+        const key = new T.DirectionalLight(0xffffff, 1.15);
         key.position.set(-4, 5, 6);
         S.add(key);
 
         function art(mask) {
             const c = document.createElement('canvas'); c.width = 2048; c.height = 1108;
             const g = c.getContext('2d');
-            const black = mask ? 'rgb(0,72,120)' : '#0c0c0d', silver = mask ? 'rgb(0,62,255)' : '#d4d6da';
+            const black = mask ? 'rgb(0,72,120)' : '#101012', silver = mask ? 'rgb(0,62,255)' : '#e2e4e8';
             g.fillStyle = black; g.fillRect(0, 0, 2048, 1108);
             g.fillStyle = silver;
             const poly = a => { g.beginPath(); a.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.fill(); };
@@ -627,9 +606,9 @@
             return t;
         }
         const mm = art(true);
-        const print = new T.MeshPhysicalMaterial({ map: art(false), metalnessMap: mm, roughnessMap: mm, metalness: 1, roughness: 1, clearcoat: 0.7, clearcoatRoughness: 0.12, side: T.DoubleSide });
-        const alu = new T.MeshStandardMaterial({ color: 0xaeb1b5, metalness: 1, roughness: 0.28, side: T.DoubleSide });
-        const dark = new T.MeshStandardMaterial({ color: 0x08080a, metalness: 0.85, roughness: 0.3 });
+        const print = new T.MeshPhysicalMaterial({ map: art(false), metalnessMap: mm, roughnessMap: mm, metalness: 1, roughness: 1, clearcoat: 0.75, clearcoatRoughness: 0.12, side: T.DoubleSide });
+        const alu = new T.MeshStandardMaterial({ color: 0xc5c8cc, metalness: 1, roughness: 0.25, side: T.DoubleSide });
+        const dark = new T.MeshStandardMaterial({ color: 0x0c0c0e, metalness: 0.85, roughness: 0.3 });
 
         const can = new T.Group(), spin = new T.Group();
         S.add(can); can.add(spin);
@@ -698,18 +677,17 @@
             my = (e.clientY / innerHeight - 0.5) * 2;
         }, { passive: true });
 
+        function checkSecret() {
+            const remaining = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+            secretText.classList.toggle('revealed', remaining <= 160);
+        }
+
         function read() {
             const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
             const ratio = Math.min(1, Math.max(0, scrollY / max));
             progress.style.width = `${(ratio * 100).toFixed(1)}%`;
             dimmer.style.opacity = (ratio * 0.85).toFixed(2);
-
-            // Появление скрытой надписи только в самом низу (последние 12% скролла)
-            if (ratio >= 0.88) {
-                secretText.classList.add('revealed');
-            } else {
-                secretText.classList.remove('revealed');
-            }
+            checkSecret();
 
             if (locked) return;
             target = ratio;
@@ -734,7 +712,7 @@
                 lockBtn.style.display = 'block';
             }
             const arc = Math.sin(now * PI);
-            const sideOffset = innerWidth > 900 ? 2.55 : 0;
+            const sideOffset = innerWidth > 900 ? 2.4 : 0;
             spin.rotation.y = -(1 - now) * PI * 4 + mx * 0.28;
             can.rotation.z = arc * -0.18 + mx * 0.06;
             can.rotation.x = my * 0.08;
