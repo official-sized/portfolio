@@ -11,17 +11,12 @@
             --bg: #070708;
             --ink: #f5f5f7;
             --dim: rgba(235, 235, 242, 0.74);
-            --glass: rgba(255, 255, 255, 0.06);
-            --glass-deep: rgba(255, 255, 255, 0.04);
+            --glass-deep: rgba(16, 17, 22, 0.56);
             --border: rgba(255, 255, 255, 0.22);
             --hi: rgba(255, 255, 255, 0.44);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         html, body {
             min-height: 100%;
@@ -34,65 +29,46 @@
 
         #scroll-progress {
             position: fixed;
-            top: 0;
-            left: 0;
-            height: 2px;
-            width: 0%;
+            top: 0; left: 0;
+            height: 2px; width: 0%;
             background: linear-gradient(90deg, rgba(255,255,255,0.25), #fff);
             z-index: 11;
             pointer-events: none;
+            will-change: width;
         }
 
-        #rain-canvas {
+        #rain-canvas, #scroll-dimmer, #can-canvas, #film-grain {
             position: fixed;
             inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
+            width: 100%; height: 100%;
             pointer-events: none;
+            transform: translateZ(0);
         }
 
+        #rain-canvas { z-index: 0; }
         #scroll-dimmer {
-            position: fixed;
-            inset: 0;
             z-index: 1;
-            pointer-events: none;
             background: radial-gradient(circle at 75% 50%, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.74) 100%);
             opacity: 0.15;
-            transition: opacity 0.15s linear;
+            will-change: opacity;
         }
-
-        #can-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 2;
-            pointer-events: none;
-        }
+        #can-canvas { z-index: 2; }
 
         #film-grain {
-            position: fixed;
-            inset: 0;
             z-index: 4;
-            pointer-events: none;
-            opacity: 0.075;
-            mix-blend-mode: overlay;
-            background-image:
-                repeating-linear-gradient(
-                    0deg,
-                    rgba(255, 255, 255, 0.12) 0px,
-                    rgba(255, 255, 255, 0.12) 1px,
-                    transparent 1px,
-                    transparent 3px
-                );
+            opacity: 0.055;
+            background-image: repeating-linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.12) 0px,
+                rgba(255, 255, 255, 0.12) 1px,
+                transparent 1px,
+                transparent 3px
+            );
         }
 
-        /* 3. Стеклянная навигация-якорь */
         .rail-nav {
             position: fixed;
-            right: 18px;
-            top: 50%;
+            right: 18px; top: 50%;
             transform: translateY(-50%);
             z-index: 9;
             display: flex;
@@ -101,24 +77,21 @@
             gap: 10px;
             padding: 12px 7px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(16px);
+            background: rgba(12, 13, 18, 0.65);
             border: 1px solid rgba(255, 255, 255, 0.18);
         }
 
         .rail-dot {
-            width: 8px;
-            height: 8px;
+            width: 8px; height: 8px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.28);
             text-decoration: none;
-            transition: all 0.25s ease;
+            transition: height 0.2s ease, background 0.2s ease;
         }
 
         .rail-dot.active {
             height: 22px;
             background: #fff;
-            box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
         }
 
         #lock {
@@ -127,8 +100,7 @@
             right: 16px;
             top: calc(14px + env(safe-area-inset-top, 0px));
             display: none;
-            background: rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(16px);
+            background: rgba(20, 22, 30, 0.78);
             color: #fff;
             border: 1px solid rgba(255, 255, 255, 0.38);
             border-radius: 30px;
@@ -137,17 +109,14 @@
             cursor: pointer;
         }
 
-        /* 1. Тост COPIED */
         .toast {
             position: fixed;
-            left: 50%;
-            bottom: 24px;
+            left: 50%; bottom: 24px;
             transform: translate(-50%, 16px);
             z-index: 12;
             padding: 0.6rem 1.2rem;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(20px);
+            background: rgba(18, 20, 28, 0.88);
             border: 1px solid rgba(255, 255, 255, 0.36);
             color: #fff;
             font-size: 0.78rem;
@@ -155,13 +124,10 @@
             text-transform: uppercase;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.22s ease, transform 0.22s ease;
+            transition: opacity 0.2s ease, transform 0.2s ease;
         }
 
-        .toast.show {
-            opacity: 1;
-            transform: translate(-50%, 0);
-        }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
         .content {
             position: relative;
@@ -178,24 +144,22 @@
         section.glass-card {
             width: 100%;
             max-width: 600px;
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
-            backdrop-filter: blur(28px) saturate(120%);
-            -webkit-backdrop-filter: blur(28px) saturate(120%);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(12, 13, 18, 0.58) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border);
-            border-top: 1px solid var(--hi);
-            border-left: 1px solid var(--hi);
+            border-top-color: var(--hi);
+            border-left-color: var(--hi);
             border-radius: 28px;
             padding: 2.2rem;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
             opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            contain: layout style;
         }
 
-        section.glass-card.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        section.glass-card.visible { opacity: 1; transform: translateY(0); }
 
         .status-row {
             display: flex;
@@ -224,21 +188,18 @@
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(12px);
         }
 
         .status-dot {
-            width: 6px;
-            height: 6px;
+            width: 6px; height: 6px;
             border-radius: 50%;
             background: #fff;
-            box-shadow: 0 0 10px #fff;
             animation: pulse 1.8s infinite;
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.35; transform: scale(0.8); }
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
         }
 
         .ink-nick-link {
@@ -246,59 +207,34 @@
             width: 100%;
             max-width: 480px;
             margin: 0.2rem 0 0.85rem;
-            background: transparent;
-            border: 0;
-            box-shadow: none;
-            transition: transform 0.25s ease, filter 0.25s ease;
+            transition: transform 0.2s ease;
         }
 
-        .ink-nick-link:hover {
-            transform: translateY(-2px);
-            filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.35));
-        }
-
-        #ink-nick-canvas {
-            width: 100%;
-            height: auto;
-            display: block;
-            background: transparent;
-        }
+        .ink-nick-link:hover { transform: translateY(-2px); }
+        #ink-nick-canvas { width: 100%; height: auto; display: block; }
 
         h2 {
             font-weight: 900;
             font-size: clamp(1.65rem, 3.8vw, 2.2rem);
             line-height: 1.05;
             margin-bottom: 0.85rem;
-            color: #fff;
         }
 
-        p {
-            font-size: 1.02rem;
-            line-height: 1.65;
-            color: var(--dim);
-        }
+        p { font-size: 1.02rem; line-height: 1.65; color: var(--dim); }
 
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.55rem;
-            margin-top: 1.25rem;
-        }
+        .tags { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.25rem; }
 
         .tag {
             padding: 0.44rem 0.95rem;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.22);
-            backdrop-filter: blur(12px);
-            color: #fff;
             font-size: 0.83rem;
         }
 
         .player {
             margin-top: 1.6rem;
             background: var(--glass-deep);
-            backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 20px;
             padding: 1.35rem;
@@ -307,46 +243,33 @@
             gap: 0.9rem;
         }
 
-        .player-top {
-            display: flex;
-            align-items: center;
-            gap: 1.1rem;
-        }
+        .player-top { display: flex; align-items: center; gap: 1.1rem; }
 
         .play-btn {
-            width: 54px;
-            height: 54px;
+            width: 54px; height: 54px;
             border-radius: 50%;
             border: 1px solid rgba(255, 255, 255, 0.45);
             background: rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(12px);
             color: #fff;
             font-weight: 900;
             font-size: 0.74rem;
             letter-spacing: 0.08em;
             cursor: pointer;
             flex-shrink: 0;
-            transition: transform 0.2s ease, background 0.2s ease;
         }
 
-        .play-btn:hover {
-            transform: scale(1.06);
-            background: rgba(255, 255, 255, 0.3);
-        }
-
-        .track-title { font-weight: 700; font-size: 1.05rem; color: #fff; }
+        .track-title { font-weight: 700; font-size: 1.05rem; }
         .track-artist { color: var(--dim); font-size: 0.86rem; }
 
         .progress-wrap {
-            width: 100%;
-            height: 5px;
+            width: 100%; height: 5px;
             background: rgba(255, 255, 255, 0.16);
             border-radius: 999px;
             overflow: hidden;
             cursor: pointer;
         }
 
-        .progress-bar { width: 0%; height: 100%; background: #fff; }
+        .progress-bar { width: 0%; height: 100%; background: #fff; will-change: width; }
 
         .time-row {
             display: flex;
@@ -368,20 +291,11 @@
             font-size: 0.94rem;
             line-height: 1.65;
             color: rgba(255, 255, 255, 0.52);
-            transition: color 0.3s ease, transform 0.3s ease;
+            transition: color 0.25s ease;
         }
 
-        .lyric-line.active {
-            color: #fff;
-            font-weight: 700;
-            transform: translateX(4px);
-        }
-
-        .lyric-note {
-            font-size: 0.78rem;
-            color: var(--dim);
-            margin-top: 0.25rem;
-        }
+        .lyric-line.active { color: #fff; font-weight: 700; }
+        .lyric-note { font-size: 0.78rem; color: var(--dim); margin-top: 0.25rem; }
 
         .links {
             display: grid;
@@ -391,39 +305,22 @@
         }
 
         .link-card {
-            position: relative;
             display: flex;
             flex-direction: column;
             gap: 0.25rem;
             padding: 1rem 1.2rem;
             border-radius: 18px;
             background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #fff;
             text-decoration: none;
-            transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
 
-        .link-card:hover {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: rgba(255, 255, 255, 0.48);
-            transform: translateY(-2px);
-        }
+        .link-card:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-2px); }
 
-        .link-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-        }
-
-        .link-label {
-            font-size: 0.7rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--dim);
-        }
+        .link-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+        .link-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
 
         .copy-btn {
             padding: 0.18rem 0.55rem;
@@ -435,10 +332,6 @@
             letter-spacing: 0.08em;
             text-transform: uppercase;
             cursor: pointer;
-        }
-
-        .copy-btn:hover {
-            background: rgba(255, 255, 255, 0.24);
         }
 
         .link-val { font-weight: 700; font-size: 0.98rem; }
@@ -457,34 +350,18 @@
             pointer-events: none;
         }
 
-        /* 5. Скрытый архивный блок перед футером */
-        .archive-note {
+        .archive-note, .end-log {
             font-family: 'Special Elite', monospace;
-            font-size: 0.85rem;
-            letter-spacing: 0.14em;
-            color: rgba(255, 255, 255, 0.58);
-            opacity: 0;
-            transform: translateY(14px);
-            transition: opacity 0.5s ease, transform 0.5s ease;
-        }
-
-        .archive-note.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .end-log {
-            font-family: 'Special Elite', monospace;
-            font-size: 0.82rem;
-            letter-spacing: 0.22em;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.65);
+            color: rgba(255, 255, 255, 0.62);
             opacity: 0;
-            transform: translateY(12px);
-            transition: opacity 0.45s ease, transform 0.45s ease;
+            transition: opacity 0.4s ease;
         }
 
-        .end-log.visible { opacity: 1; transform: translateY(0); }
+        .archive-note { font-size: 0.85rem; }
+        .end-log { font-size: 0.82rem; }
+        .archive-note.visible, .end-log.visible { opacity: 1; }
         .end-log.faded { opacity: 0.18; }
 
         .secret-text {
@@ -496,28 +373,17 @@
             text-align: center;
             color: rgba(255, 255, 255, 0.94);
             -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45);
-            text-shadow: 0 0 56px rgba(255, 255, 255, 0.45);
             opacity: 0;
-            transform: translateY(48px) scale(0.95);
-            filter: blur(10px);
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-                        filter 0.75s ease;
+            transform: translateY(36px) scale(0.96);
+            transition: opacity 0.6s ease, transform 0.6s ease;
         }
 
-        .secret-text.revealed {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            filter: blur(0);
-        }
+        .secret-text.revealed { opacity: 1; transform: translateY(0) scale(1); }
 
         @media (max-width: 900px) {
             .rail-nav { display: none; }
-            .content {
-                align-items: center;
-                padding: 8vh 16px 4vh;
-            }
-            section.glass-card { padding: 1.8rem; }
+            .content { align-items: center; padding: 8vh 16px 4vh; }
+            section.glass-card { padding: 1.7rem; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
         }
     </style>
 </head>
@@ -541,11 +407,11 @@
     <main class="content" id="track">
         <section class="glass-card visible" id="hero">
             <div class="status-row">
-                <div class="eyebrow">Portfolio / Glass v2</div>
+                <div class="eyebrow">Portfolio / Glass v2 Lite</div>
                 <div class="status-badge"><span class="status-dot"></span>ONLINE</div>
             </div>
             <a class="ink-nick-link" href="https://t.me/official_sized" target="_blank" rel="noopener" title="Открыть @official_sized в Telegram">
-                <canvas id="ink-nick-canvas" width="1200" height="440" role="img" aria-label="official SIZED #OWE"></canvas>
+                <canvas id="ink-nick-canvas" width="900" height="330" role="img" aria-label="official SIZED #OWE"></canvas>
             </a>
             <p>Vibe coder, vocalist, guitarist, freestyler, poet.</p>
 
@@ -631,98 +497,53 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
-    // Shared audio reactivity state for Glass rain
     window.__audioPulse = 0;
+    let pageVisible = !document.hidden;
+    document.addEventListener('visibilitychange', () => { pageVisible = !document.hidden; });
 
-    // === 0. GLASS NICKNAME WITHOUT BACKGROUND ===
+    // === 0. GLASS NICKNAME ===
     (async () => {
-        try {
-            await Promise.all([
-                document.fonts.load('200px Anton'),
-                document.fonts.load('60px "Special Elite"')
-            ]);
-        } catch (e) {}
+        try { await Promise.all([document.fonts.load('150px Anton'), document.fonts.load('36px "Special Elite"')]); } catch (e) {}
         const c = document.getElementById('ink-nick-canvas');
         if (!c) return;
         const g = c.getContext('2d');
         const t = document.createElement('canvas');
         const x = t.getContext('2d');
-        t.width = c.width;
-        t.height = c.height;
+        t.width = c.width; t.height = c.height;
 
-        let seed = 7;
-        const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-
-        const grad = x.createLinearGradient(0, 70, 0, 360);
+        const grad = x.createLinearGradient(0, 50, 0, 270);
         grad.addColorStop(0, 'rgba(255,255,255,0.96)');
-        grad.addColorStop(0.55, 'rgba(220,224,232,0.72)');
+        grad.addColorStop(0.6, 'rgba(220,224,232,0.72)');
         grad.addColorStop(1, 'rgba(255,255,255,0.28)');
 
-        x.clearRect(0, 0, t.width, t.height);
-        x.font = '300px Anton,Impact,sans-serif';
-        x.font = 300 * 1080 / x.measureText('SIZED #OWE').width + 'px Anton,Impact,sans-serif';
+        x.font = '900 185px Anton,Impact,sans-serif';
         x.textAlign = 'center';
         x.fillStyle = grad;
-        x.fillText('SIZED #OWE', t.width / 2, 310);
+        x.fillText('SIZED #OWE', t.width / 2, 232);
 
-        const a = x.getImageData(0, 0, t.width, t.height).data;
         g.clearRect(0, 0, c.width, c.height);
-
-        for (let i = 18; i > 0; i--) {
-            g.globalAlpha = 0.025;
-            g.drawImage(t, Math.sin(i * 0.35) * 3, i * 4.5);
+        for (let i = 8; i > 0; i--) {
+            g.globalAlpha = 0.03;
+            g.drawImage(t, Math.sin(i * 0.4) * 2, i * 5);
         }
-
-        g.globalAlpha = 0.85;
-        g.shadowColor = 'rgba(255,255,255,0.45)';
-        g.shadowBlur = 22;
+        g.globalAlpha = 0.9;
         g.drawImage(t, 0, 0);
-        g.shadowBlur = 0;
-
-        g.globalCompositeOperation = 'source-atop';
-        const sheen = g.createLinearGradient(0, 0, c.width, c.height);
-        sheen.addColorStop(0, 'rgba(255,255,255,0.55)');
-        sheen.addColorStop(0.5, 'rgba(255,255,255,0.08)');
-        sheen.addColorStop(1, 'rgba(255,255,255,0.42)');
-        g.fillStyle = sheen;
-        g.fillRect(0, 0, c.width, c.height);
-        g.globalCompositeOperation = 'source-over';
-
-        g.lineCap = 'round';
-        for (let px = 90; px < c.width - 90; px += 34 + rnd() * 64) {
-            const col = Math.round(px);
-            let y = 355;
-            while (y > 160 && a[(y * t.width + col) * 4 + 3] < 90) y--;
-            if (y <= 160) continue;
-            const len = 24 + rnd() * rnd() * 95;
-            const w = 1.6 + rnd() * 3.2;
-            const gr = g.createLinearGradient(0, y, 0, y + len);
-            gr.addColorStop(0, 'rgba(255,255,255,0.52)');
-            gr.addColorStop(1, 'rgba(255,255,255,0)');
-            g.strokeStyle = gr;
-            g.lineWidth = w;
-            g.beginPath();
-            g.moveTo(col, y - 2);
-            g.quadraticCurveTo(col + (rnd() - 0.5) * 6, y + len * 0.5, col, y + len);
-            g.stroke();
-        }
-
         g.fillStyle = 'rgba(255,255,255,0.78)';
         g.textAlign = 'center';
-        g.font = '48px "Special Elite",monospace';
-        g.fillText('o f f i c i a l', c.width / 2, 108);
+        g.font = '34px "Special Elite",monospace';
+        g.fillText('o f f i c i a l', c.width / 2, 82);
     })();
 
-    // === 1. GLASS RAIN SHADER + AUDIO REACTIVITY ===
+    // === 1. GLASS RAIN SHADER (LIGHTWEIGHT) ===
     (() => {
-        const N = 34;
+        const isMobile = innerWidth <= 900;
+        const N = isMobile ? 20 : 28;
         const cv = document.getElementById('rain-canvas');
-        const gl = cv.getContext('webgl', { antialias: false, alpha: true });
+        const gl = cv.getContext('webgl', { antialias: false, alpha: true, powerPreference: 'low-power' });
         if (!gl) return;
 
-        const fs = `precision highp float;
+        const fs = `precision mediump float;
         uniform vec2 res;uniform float s;uniform float pulse;uniform vec4 A[${N}];uniform float B[${N}];
-        float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
         void main(){
          vec2 f=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/s;
          vec3 col=vec3(0.);float T=1.,frost=0.;
@@ -732,22 +553,14 @@
           float d=length(vec2(p.x,max(abs(p.y)-c.w+r,0.)))-r;
           float a=1.-smoothstep(-soft,soft,d);
           float t=clamp(.5+.5*p.y/c.w,0.,1.);
-          float glow=t*t*t*B[i]*(1.0+pulse*0.45);
-          float sheen=exp(-pow((p.x/r+.55)*2.6,2.));
-          float inner=exp(min(d,0.)/(r*.22+frost));
-          float alpha=a*(.12+.6*glow);
-          col+=T*alpha*vec3(.09+.8*glow+.09*sheen+.2*inner);
-          col+=T*a*inner*.035;
-          vec3 line=exp(-abs(d+vec3(.3,.9,1.5))/(.7+frost*.5));
-          vec3 tint=mix(vec3(.3,.55,1.),vec3(1.,.6,.2),smoothstep(.25,.75,.5+.5*p.x/r));
-          float edge=.2+.8*pow(abs(2.*t-1.),3.);
-          col+=T*B[i]*edge*(line*.3+line.g*tint*.45)/(1.+frost*.25);
+          float glow=t*t*t*B[i]*(1.0+pulse*0.4);
+          float alpha=a*(.12+.55*glow);
+          col+=T*alpha*vec3(.12+.75*glow);
           T*=1.-alpha*.8;
-          frost=min(frost+a*5.,20.);
+          frost=min(frost+a*4.,16.);
          }
          vec2 u=f*s/res;
-         col+=T*(vec3(.016)+.07*exp(-3.*length(u-vec2(.1,.85)))+.05*exp(-4.*length(u-vec2(.95,.3))));
-         col+=(hash(gl_FragCoord.xy)-.5)*.045;
+         col+=T*(vec3(.016)+.06*exp(-3.*length(u-vec2(.1,.85))));
          gl_FragColor=vec4(col,1.);
         }`;
 
@@ -761,12 +574,10 @@
             gl.compileShader(sh);
             gl.attachShader(pr, sh);
         }
-        gl.linkProgram(pr);
-        gl.useProgram(pr);
+        gl.linkProgram(pr); gl.useProgram(pr);
         gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-        gl.enableVertexAttribArray(0);
-        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
         const loc = n => gl.getUniformLocation(pr, n);
         const A = new Float32Array(N * 4), B = new Float32Array(N);
@@ -777,142 +588,105 @@
         function shape(p) {
             const cw = W / cols;
             p.x = (p.col + 0.5 + rand(-0.18, 0.18)) * cw;
-            p.r = cw * (0.27 + 0.24 * p.z);
-            p.h = p.r + H * rand(0.07, 0.27);
+            p.r = cw * (0.27 + 0.22 * p.z);
+            p.h = p.r + H * rand(0.07, 0.24);
         }
         function reset() {
             W = innerWidth; H = innerHeight;
-            s = Math.min(devicePixelRatio, 1.5);
+            s = Math.min(devicePixelRatio || 1, 1.25);
             cv.width = W * s; cv.height = H * s;
             gl.viewport(0, 0, cv.width, cv.height);
-            cols = Math.max(6, Math.min(16, Math.round(W / 70)));
+            cols = Math.max(6, Math.min(14, Math.round(W / 78)));
             pills = Array.from({ length: N }, (_, i) => {
                 const p = { z: 1 - i / (N - 1), col: (i * 5) % cols };
                 shape(p);
                 p.y = rand(-0.2, 1.2) * H;
-                p.v = (22 + 120 * p.z * p.z) * rand(0.8, 1.2);
-                p.b = (0.4 + 0.6 * p.z) * rand(0.7, 1.15);
+                p.v = (20 + 105 * p.z * p.z) * rand(0.85, 1.15);
+                p.b = (0.4 + 0.6 * p.z) * rand(0.75, 1.1);
                 return p;
             });
         }
         function draw() {
             pills.forEach((p, i) => { A.set([p.x, p.y, p.r, p.h], i * 4); B[i] = p.b; });
-            gl.uniform2f(lr, cv.width, cv.height);
-            gl.uniform1f(ls, s);
-            gl.uniform1f(lp, smoothPulse);
-            gl.uniform4fv(la, A);
-            gl.uniform1fv(lb, B);
+            gl.uniform2f(lr, cv.width, cv.height); gl.uniform1f(ls, s); gl.uniform1f(lp, smoothPulse);
+            gl.uniform4fv(la, A); gl.uniform1fv(lb, B);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         }
-        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
         function frame(ms) {
-            const dt = Math.min(0.05, (ms - last) / 1000);
-            last = ms;
-            smoothPulse += ((window.__audioPulse || 0) - smoothPulse) * 0.08;
-            const speedMult = 1 + smoothPulse * 0.65;
-            for (const p of pills) {
-                p.y += p.v * speedMult * dt;
-                if (p.y - p.h > H + 10) { shape(p); p.y = -p.h - rand(0, 0.35) * H; }
+            const dt = Math.min(0.05, (ms - last) / 1000); last = ms;
+            if (pageVisible) {
+                smoothPulse += ((window.__audioPulse || 0) - smoothPulse) * 0.08;
+                const speedMult = 1 + smoothPulse * 0.6;
+                for (const p of pills) {
+                    p.y += p.v * speedMult * dt;
+                    if (p.y - p.h > H + 10) { shape(p); p.y = -p.h - rand(0, 0.35) * H; }
+                }
+                draw();
             }
-            draw();
             requestAnimationFrame(frame);
         }
-        reset();
-        still ? draw() : requestAnimationFrame(frame);
-        let lw = innerWidth;
-        addEventListener('resize', () => {
-            if (innerWidth !== lw) { lw = innerWidth; reset(); }
-            else { H = innerHeight; cv.height = H * s; gl.viewport(0, 0, cv.width, cv.height); }
-            if (still) draw();
-        });
+        reset(); requestAnimationFrame(frame);
+        addEventListener('resize', reset, { passive: true });
     })();
 
-    // === 2. ONE LOVE 3D CAN + DYNAMIC REFRACTION LIGHTS ===
+    // === 2. ONE LOVE 3D CAN ===
     (async () => {
-        try { await document.fonts.load('900 200px Archivo'); } catch (e) {}
         const T = THREE, PI = Math.PI;
         const cv = document.getElementById('can-canvas');
         let R;
-        try { R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { return; }
-        R.setPixelRatio(Math.min(devicePixelRatio, 2));
+        try { R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power' }); } catch (e) { return; }
+        R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
         R.outputEncoding = T.sRGBEncoding;
         R.toneMapping = T.ACESFilmicToneMapping;
-        R.toneMappingExposure = 1.45;
+        R.toneMappingExposure = 1.4;
 
         const S = new T.Scene(), C = new T.PerspectiveCamera(32, 1, 0.1, 100);
-
         S.add(new T.AmbientLight(0xffffff, 1.35));
-        const key = new T.DirectionalLight(0xffffff, 2.0);
-        key.position.set(4, 7, 9);
-        S.add(key);
-        const rim = new T.DirectionalLight(0xdbe8ff, 1.45);
-        rim.position.set(-7, 2, -5);
-        S.add(rim);
+        const key = new T.DirectionalLight(0xffffff, 1.9); key.position.set(4, 7, 9); S.add(key);
+        const rim = new T.DirectionalLight(0xdbe8ff, 1.35); rim.position.set(-7, 2, -5); S.add(rim);
 
         function art(mask) {
-            const c = document.createElement('canvas'); c.width = 2048; c.height = 1108;
+            const c = document.createElement('canvas'); c.width = 1024; c.height = 554;
             const g = c.getContext('2d');
-            const black = mask ? 'rgb(0,80,140)' : '#141418', silver = mask ? 'rgb(0,70,255)' : '#eef0f4';
-            g.fillStyle = black; g.fillRect(0, 0, 2048, 1108);
-            g.fillStyle = silver;
-            const poly = a => { g.beginPath(); a.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.fill(); };
-            [[60, 90], [300, 30], [500, 150], [1360, 110], [1640, 40], [1830, 130]].forEach(([x, w], i) => poly([[x + 170, 0], [x + 170 + w, 0], [x + w - 40, 430 + i % 3 * 90], [x - 40, 300 + i % 2 * 80]]));
-            g.fillRect(0, 28, 2048, 8); g.fillRect(0, 1066, 2048, 8);
-            g.save(); g.translate(1070, 1030); g.rotate(-PI / 2);
-            g.font = '900 180px Archivo,Arial'; g.fillText('ONE LOVE', 0, 0, 940);
-            g.font = '500 66px Archivo,Arial'; g.fillText('energy drink', 8, 95); g.restore();
-            const t = new T.CanvasTexture(c); t.anisotropy = 8;
+            g.fillStyle = mask ? 'rgb(0,80,140)' : '#141418'; g.fillRect(0, 0, 1024, 554);
+            g.fillStyle = mask ? 'rgb(0,70,255)' : '#eef0f4';
+            g.fillRect(0, 14, 1024, 4); g.fillRect(0, 533, 1024, 4);
+            g.save(); g.translate(535, 515); g.rotate(-PI / 2);
+            g.font = '900 90px Archivo,Arial'; g.fillText('ONE LOVE', 0, 0, 470);
+            g.font = '500 33px Archivo,Arial'; g.fillText('energy drink', 4, 48); g.restore();
+            const t = new T.CanvasTexture(c); t.anisotropy = 4;
             if (!mask) t.encoding = T.sRGBEncoding;
             return t;
         }
         const mm = art(true);
-        const print = new T.MeshStandardMaterial({
-            map: art(false),
-            metalnessMap: mm,
-            roughnessMap: mm,
-            metalness: 0.85,
-            roughness: 0.35,
-            side: T.DoubleSide
-        });
-        const alu = new T.MeshStandardMaterial({ color: 0xd4d8de, metalness: 0.92, roughness: 0.24, side: T.DoubleSide });
+        const print = new T.MeshStandardMaterial({ map: art(false), metalnessMap: mm, roughnessMap: mm, metalness: 0.85, roughness: 0.35, side: T.DoubleSide });
+        const alu = new T.MeshStandardMaterial({ color: 0xd4d8de, metalness: 0.9, roughness: 0.25, side: T.DoubleSide });
         const dark = new T.MeshStandardMaterial({ color: 0x16161b, metalness: 0.8, roughness: 0.3 });
 
         const can = new T.Group(), spin = new T.Group();
         S.add(can); can.add(spin);
 
-        const N = 200, H = 3.4, body = new T.CylinderGeometry(1, 1, H, N, 240, true, PI), pos = body.attributes.position;
-        const folds = [[-1.2, 0.8, 1.1, 0.45, 0.5, 0.34], [-0.5, 0.4, 1.2, 0.28, -0.6, 0.2], [0.9, 0, 0.8, 0.55, 0.35, 0.22], [-1.7, 0.05, 0.9, 0.7, -0.25, 0.25], [0.35, 0.95, 0.6, 0.4, -0.45, 0.15], [2.5, 0.4, 1, 0.45, 0.7, 0.22], [-0.15, -0.45, 0.7, 0.22, 0.8, 0.09], [1.55, 0.75, 0.55, 0.7, -0.7, 0.17], [-0.85, 0.55, 0.9, 0.12, 0.35, -0.09], [1.1, 0.35, 0.8, 0.1, -0.4, -0.07]];
+        const N = 128, H = 3.4, body = new T.CylinderGeometry(1, 1, H, N, 120, true, PI), pos = body.attributes.position;
+        const folds = [[-1.2, 0.8, 1.1, 0.45, 0.5, 0.34], [-0.5, 0.4, 1.2, 0.28, -0.6, 0.2], [0.9, 0, 0.8, 0.55, 0.35, 0.22], [-1.7, 0.05, 0.9, 0.7, -0.25, 0.25]];
         const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
         for (let i = 0; i < pos.count; i++) {
             const y = pos.getY(i), a = Math.atan2(pos.getX(i), pos.getZ(i)), ramp = Math.min(1, (H / 2 - Math.abs(y)) / 0.3);
-            let d = Math.max(0, 1 - Math.abs(y - 0.2 - 0.25 * Math.sin(a + 0.6)) / 0.85) * (0.15 + 0.09 * Math.cos(a + 1.3));
+            let d = Math.max(0, 1 - Math.abs(y - 0.2 - 0.25 * Math.sin(a + 0.6)) / 0.85) * 0.16;
             for (const [fa, fy, sx, sy, t, depth] of folds) {
                 const u = wrap(a - fa), v = y - fy, p = u * Math.cos(t) + v * Math.sin(t), q = v * Math.cos(t) - u * Math.sin(t);
                 d += depth * Math.max(0, 1 - Math.abs(p) / sx - Math.abs(q) / sy);
             }
-            const r = Math.max(0.55, 1 - d * ramp), bend = 0.2 * Math.max(0, 1 - Math.abs(y - 0.35) / 1.2);
-            pos.setXYZ(i, r * Math.sin(a) + bend, y, r * Math.cos(a));
+            const r = Math.max(0.55, 1 - d * ramp);
+            pos.setXYZ(i, r * Math.sin(a), y, r * Math.cos(a));
         }
         body.computeVertexNormals();
-        const n = body.attributes.normal, v = new T.Vector3();
-        for (let i = 0; i < pos.count; i += N + 1) {
-            v.fromBufferAttribute(n, i).add(new T.Vector3().fromBufferAttribute(n, i + N)).normalize();
-            n.setXYZ(i, v.x, v.y, v.z); n.setXYZ(i + N, v.x, v.y, v.z);
-        }
         spin.add(new T.Mesh(body, print));
 
-        const lathe = a => spin.add(new T.Mesh(new T.LatheGeometry(a.map(p => new T.Vector2(...p)), 128), alu));
-        lathe([[1, 1.7], [0.975, 1.76], [0.87, 1.89], [0.86, 1.93], [0.83, 1.95], [0.8, 1.92], [0.78, 1.84], [0.7, 1.83], [0.66, 1.85], [0, 1.85]]);
-        lathe([[0, -1.72], [0.5, -1.77], [0.76, -1.91], [0.84, -1.93], [0.9, -1.88], [0.975, -1.76], [1, -1.7]]);
+        const lathe = a => spin.add(new T.Mesh(new T.LatheGeometry(a.map(p => new T.Vector2(...p)), 72), alu));
+        lathe([[1, 1.7], [0.975, 1.76], [0.87, 1.89], [0.83, 1.95], [0.78, 1.84], [0, 1.85]]);
+        lathe([[0, -1.72], [0.76, -1.91], [0.9, -1.88], [1, -1.7]]);
 
-        const hole = new T.Mesh(new T.CircleGeometry(1, 48), dark);
-        hole.scale.set(0.27, 0.22, 1); hole.rotation.x = -PI / 2; hole.position.set(0, 1.856, 0.37); spin.add(hole);
-        function oval(path, w, l, y) { path.absarc(0, y + l, w, 0, PI, false); path.absarc(0, y, w, PI, PI * 2, false); return path; }
-        const shape = oval(new T.Shape(), 0.2, 0.4, -0.1);
-        shape.holes.push(oval(new T.Path(), 0.11, 0.09, 0.19));
-        const tab = new T.Mesh(new T.ExtrudeGeometry(shape, { depth: 0.025, bevelSize: 0.02, bevelThickness: 0.015, curveSegments: 24 }), dark);
-        tab.rotation.x = -PI / 2 + 0.38; tab.rotation.order = 'XYZ'; tab.position.set(0, 1.9, 0.1); spin.add(tab);
-        const rivet = new T.Mesh(new T.CylinderGeometry(0.09, 0.1, 0.07, 32), alu);
+        const rivet = new T.Mesh(new T.CylinderGeometry(0.09, 0.1, 0.07, 20), dark);
         rivet.position.set(0, 1.88, 0.08); spin.add(rivet);
 
         function size() {
@@ -920,10 +694,9 @@
             C.aspect = innerWidth / innerHeight;
             C.updateProjectionMatrix();
             const d = Math.max(11.5, 1.65 / (0.268 * C.aspect));
-            C.position.set(0, d * 0.22, d);
-            C.lookAt(0, -0.1, 0);
+            C.position.set(0, d * 0.22, d); C.lookAt(0, -0.1, 0);
         }
-        addEventListener('resize', size); size();
+        addEventListener('resize', size, { passive: true }); size();
 
         const lockBtn = document.getElementById('lock');
         const dimmer = document.getElementById('scroll-dimmer');
@@ -934,73 +707,50 @@
         const railDots = document.querySelectorAll('.rail-dot');
         const railTargets = ['hero', 'about', 'contacts', 'secretFooter'].map(id => document.getElementById(id));
 
-        let target = 0, now = 0, locked = false, armed = true;
-        let mx = 0, my = 0;
-
-        addEventListener('mousemove', e => {
-            mx = (e.clientX / innerWidth - 0.5) * 2;
-            my = (e.clientY / innerHeight - 0.5) * 2;
-        }, { passive: true });
-
-        function updateRail() {
-            const pivot = scrollY + innerHeight * 0.45;
-            let activeIdx = 0;
-            railTargets.forEach((el, idx) => {
-                if (el && el.offsetTop <= pivot) activeIdx = idx;
-            });
-            railDots.forEach((dot, idx) => dot.classList.toggle('active', idx === activeIdx));
-        }
-
-        function checkSecret(ratio) {
-            const remaining = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
-            const showArchive = remaining <= 520 || ratio > 0.78;
-            const nearEnd = remaining <= 360 || ratio > 0.86;
-            const fullReveal = remaining <= 180;
-            archiveNote.classList.toggle('visible', showArchive);
-            endLog.classList.toggle('visible', nearEnd);
-            endLog.classList.toggle('faded', fullReveal);
-            secretText.classList.toggle('revealed', fullReveal);
-        }
+        let target = 0, now = 0, locked = false, armed = true, mx = 0, my = 0;
+        addEventListener('mousemove', e => { mx = (e.clientX / innerWidth - 0.5) * 2; my = (e.clientY / innerHeight - 0.5) * 2; }, { passive: true });
 
         function read() {
             const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
             const ratio = Math.min(1, Math.max(0, scrollY / max));
             progress.style.width = `${(ratio * 100).toFixed(1)}%`;
             dimmer.style.opacity = (0.15 + ratio * 0.65).toFixed(2);
-            updateRail();
-            checkSecret(ratio);
 
-            if (locked) return;
-            target = ratio;
-            if (target < 0.95) armed = true;
+            const pivot = scrollY + innerHeight * 0.45;
+            let activeIdx = 0;
+            railTargets.forEach((el, idx) => { if (el && el.offsetTop <= pivot) activeIdx = idx; });
+            railDots.forEach((dot, idx) => dot.classList.toggle('active', idx === activeIdx));
+
+            const remaining = document.documentElement.scrollHeight - (scrollY + innerHeight);
+            archiveNote.classList.toggle('visible', remaining <= 520 || ratio > 0.78);
+            endLog.classList.toggle('visible', remaining <= 360 || ratio > 0.86);
+            endLog.classList.toggle('faded', remaining <= 180);
+            secretText.classList.toggle('revealed', remaining <= 180);
+
+            if (!locked) { target = ratio; if (target < 0.95) armed = true; }
         }
         addEventListener('scroll', read, { passive: true }); read(); now = target;
 
         function unlock() {
             if (!locked) return;
-            locked = false; armed = false;
-            lockBtn.style.display = 'none';
+            locked = false; armed = false; lockBtn.style.display = 'none';
             scrollTo({ top: 0, behavior: 'smooth' });
         }
         lockBtn.addEventListener('click', unlock);
         addEventListener('pointerup', e => { if (locked && e.target !== lockBtn) unlock(); });
 
-        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
         R.setAnimationLoop(() => {
-            now += (target - now) * (still ? 1 : 0.12);
-            if (!locked && armed && target >= 0.999 && now > 0.998) {
-                locked = true; now = target = 1;
-                lockBtn.style.display = 'block';
-            }
+            if (!pageVisible) return;
+            now += (target - now) * 0.12;
+            if (!locked && armed && target >= 0.999 && now > 0.998) { locked = true; now = target = 1; lockBtn.style.display = 'block'; }
             const arc = Math.sin(now * PI);
             const sideOffset = innerWidth > 900 ? 2.65 : 0;
-            spin.rotation.y = -(1 - now) * PI * 4 + mx * 0.25;
-            can.rotation.z = arc * -0.22 + mx * 0.05;
-            can.rotation.x = my * 0.06;
+            spin.rotation.y = -(1 - now) * PI * 4 + mx * 0.22;
+            can.rotation.z = arc * -0.22 + mx * 0.04;
+            can.rotation.x = my * 0.05;
             can.position.x = sideOffset + (C.aspect > 1 ? arc * 1.4 : 0);
-
-            key.position.set(4 + mx * 4.5 + arc * 2.5, 7 - now * 3.5 + my * 2.5, 9);
-            rim.position.set(-7 - mx * 3.5, 2 + arc * 3.0 - my * 2.0, -5);
+            key.position.set(4 + mx * 4 + arc * 2, 7 - now * 3 + my * 2, 9);
+            rim.position.set(-7 - mx * 3, 2 + arc * 2.5 - my * 1.5, -5);
             R.render(S, C);
         });
     })();
@@ -1014,23 +764,15 @@
     const toast = document.getElementById('toast');
     let toastTimer = null;
     function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.add('show');
+        toast.textContent = msg; toast.classList.add('show');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toast.classList.remove('show'), 1500);
     }
-
     document.querySelectorAll('.copy-btn').forEach(btn => {
         btn.addEventListener('click', async e => {
-            e.preventDefault();
-            e.stopPropagation();
+            e.preventDefault(); e.stopPropagation();
             const val = btn.dataset.copy || '';
-            try {
-                await navigator.clipboard.writeText(val);
-                showToast(`COPIED // ${val}`);
-            } catch (_) {
-                showToast(val);
-            }
+            try { await navigator.clipboard.writeText(val); showToast(`COPIED // ${val}`); } catch (_) { showToast(val); }
         });
     });
 
@@ -1041,9 +783,7 @@
     const lyricsContainer = document.getElementById('lyricsContainer');
     lyricsData.forEach(item => {
         const div = document.createElement('div');
-        div.className = 'lyric-line';
-        div.dataset.time = item.time;
-        div.textContent = item.text;
+        div.className = 'lyric-line'; div.dataset.time = item.time; div.textContent = item.text;
         lyricsContainer.appendChild(div);
     });
 
@@ -1057,31 +797,19 @@
 
     const fmt = sec => {
         if (!isFinite(sec)) return '0:00';
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60).toString().padStart(2, '0');
-        return `${m}:${s}`;
+        return `${Math.floor(sec / 60)}:${Math.floor(sec % 60).toString().padStart(2, '0')}`;
     };
 
     playBtn.addEventListener('click', () => {
-        if (audio.paused) {
-            audio.play().catch(() => {});
-            playBtn.textContent = 'PAUSE';
-            window.__audioPulse = 1;
-        } else {
-            audio.pause();
-            playBtn.textContent = 'PLAY';
-            window.__audioPulse = 0;
-        }
+        if (audio.paused) { audio.play().catch(() => {}); playBtn.textContent = 'PAUSE'; window.__audioPulse = 1; }
+        else { audio.pause(); playBtn.textContent = 'PLAY'; window.__audioPulse = 0; }
     });
-
     audio.addEventListener('loadedmetadata', () => { durationEl.textContent = fmt(audio.duration); });
     audio.addEventListener('timeupdate', () => {
         const t = audio.currentTime;
         currentTimeEl.textContent = fmt(t);
         if (audio.duration) progressBar.style.width = `${(t / audio.duration) * 100}%`;
-        if (!audio.paused) {
-            window.__audioPulse = 0.65 + 0.35 * Math.abs(Math.sin(t * 3.2));
-        }
+        if (!audio.paused) window.__audioPulse = 0.65 + 0.35 * Math.abs(Math.sin(t * 3.2));
         lyricLines.forEach((line, i) => {
             const start = parseFloat(line.dataset.time);
             const end = i + 1 < lyricLines.length ? parseFloat(lyricLines[i + 1].dataset.time) : Infinity;
@@ -1093,11 +821,7 @@
         const r = progressWrap.getBoundingClientRect();
         audio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * audio.duration;
     });
-    audio.addEventListener('ended', () => {
-        playBtn.textContent = 'PLAY';
-        progressBar.style.width = '0%';
-        window.__audioPulse = 0;
-    });
+    audio.addEventListener('ended', () => { playBtn.textContent = 'PLAY'; progressBar.style.width = '0%'; window.__audioPulse = 0; });
     </script>
 </body>
 </html>
