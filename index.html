@@ -39,7 +39,7 @@
             height: 2px;
             width: 0%;
             background: linear-gradient(90deg, rgba(255,255,255,0.25), #fff);
-            z-index: 10;
+            z-index: 11;
             pointer-events: none;
         }
 
@@ -71,9 +71,59 @@
             pointer-events: none;
         }
 
+        #film-grain {
+            position: fixed;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+            opacity: 0.075;
+            mix-blend-mode: overlay;
+            background-image:
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(255, 255, 255, 0.12) 0px,
+                    rgba(255, 255, 255, 0.12) 1px,
+                    transparent 1px,
+                    transparent 3px
+                );
+        }
+
+        /* 3. Стеклянная навигация-якорь */
+        .rail-nav {
+            position: fixed;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .rail-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.28);
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .rail-dot.active {
+            height: 22px;
+            background: #fff;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
+        }
+
         #lock {
             position: fixed;
-            z-index: 9;
+            z-index: 10;
             right: 16px;
             top: calc(14px + env(safe-area-inset-top, 0px));
             display: none;
@@ -87,9 +137,35 @@
             cursor: pointer;
         }
 
+        /* 1. Тост COPIED */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translate(-50%, 16px);
+            z-index: 12;
+            padding: 0.6rem 1.2rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            color: #fff;
+            font-size: 0.78rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
         .content {
             position: relative;
-            z-index: 3;
+            z-index: 5;
             max-width: 1220px;
             margin: 0 auto;
             padding: 9vh 24px 4vh;
@@ -315,6 +391,7 @@
         }
 
         .link-card {
+            position: relative;
             display: flex;
             flex-direction: column;
             gap: 0.25rem;
@@ -334,6 +411,13 @@
             transform: translateY(-2px);
         }
 
+        .link-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
         .link-label {
             font-size: 0.7rem;
             letter-spacing: 0.12em;
@@ -341,19 +425,67 @@
             color: var(--dim);
         }
 
+        .copy-btn {
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            background: rgba(255, 255, 255, 0.09);
+            color: #fff;
+            font-size: 0.66rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
         .link-val { font-weight: 700; font-size: 0.98rem; }
 
         .secret-footer {
             width: 100%;
-            min-height: 55vh;
+            min-height: 60vh;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 1.2rem;
             padding: 8vh 16px 10vh;
             position: relative;
             z-index: 6;
             pointer-events: none;
         }
+
+        /* 5. Скрытый архивный блок перед футером */
+        .archive-note {
+            font-family: 'Special Elite', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 0.14em;
+            color: rgba(255, 255, 255, 0.58);
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .archive-note.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .end-log {
+            font-family: 'Special Elite', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.65);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .end-log.visible { opacity: 1; transform: translateY(0); }
+        .end-log.faded { opacity: 0.18; }
 
         .secret-text {
             font-weight: 900;
@@ -380,13 +512,12 @@
         }
 
         @media (max-width: 900px) {
+            .rail-nav { display: none; }
             .content {
                 align-items: center;
                 padding: 8vh 16px 4vh;
             }
-            section.glass-card {
-                padding: 1.8rem;
-            }
+            section.glass-card { padding: 1.8rem; }
         }
     </style>
 </head>
@@ -395,12 +526,22 @@
     <canvas id="rain-canvas" aria-label="Frosted glass capsules falling slowly"></canvas>
     <div id="scroll-dimmer"></div>
     <canvas id="can-canvas" aria-label="ONE LOVE 3D can"></canvas>
+    <div id="film-grain" aria-hidden="true"></div>
+
+    <nav class="rail-nav" aria-label="Навигация по разделам">
+        <a class="rail-dot active" href="#hero" data-target="hero" title="00 / Hero"></a>
+        <a class="rail-dot" href="#about" data-target="about" title="01 / About"></a>
+        <a class="rail-dot" href="#contacts" data-target="contacts" title="02 / Contacts"></a>
+        <a class="rail-dot" href="#secretFooter" data-target="secretFooter" title="END"></a>
+    </nav>
+
+    <div class="toast" id="toast">COPIED</div>
     <button id="lock" type="button">Разблокировать</button>
 
     <main class="content" id="track">
         <section class="glass-card visible" id="hero">
             <div class="status-row">
-                <div class="eyebrow">Portfolio / Glass Edition</div>
+                <div class="eyebrow">Portfolio / Glass v2</div>
                 <div class="status-badge"><span class="status-dot"></span>ONLINE</div>
             </div>
             <a class="ink-nick-link" href="https://t.me/official_sized" target="_blank" rel="noopener" title="Открыть @official_sized в Telegram">
@@ -451,19 +592,31 @@
             <p>Все актуальные площадки и каналы связи:</p>
             <div class="links">
                 <a href="https://t.me/chernovikchernogo" target="_blank" rel="noopener" class="link-card">
-                    <span class="link-label">Telegram Channel</span>
+                    <div class="link-head">
+                        <span class="link-label">Telegram Channel</span>
+                        <button type="button" class="copy-btn" data-copy="https://t.me/chernovikchernogo">Copy</button>
+                    </div>
                     <span class="link-val">черновик черного</span>
                 </a>
                 <a href="https://t.me/official_sized" target="_blank" rel="noopener" class="link-card">
-                    <span class="link-label">Telegram</span>
+                    <div class="link-head">
+                        <span class="link-label">Telegram</span>
+                        <button type="button" class="copy-btn" data-copy="@official_sized">Copy</button>
+                    </div>
                     <span class="link-val">@official_sized</span>
                 </a>
                 <a href="https://discord.com/users/official_sized" target="_blank" rel="noopener" class="link-card">
-                    <span class="link-label">Discord</span>
+                    <div class="link-head">
+                        <span class="link-label">Discord</span>
+                        <button type="button" class="copy-btn" data-copy="@official_sized">Copy</button>
+                    </div>
                     <span class="link-val">@official_sized</span>
                 </a>
                 <a href="https://www.tiktok.com/@ssssized" target="_blank" rel="noopener" class="link-card">
-                    <span class="link-label">TikTok</span>
+                    <div class="link-head">
+                        <span class="link-label">TikTok</span>
+                        <button type="button" class="copy-btn" data-copy="@ssssized">Copy</button>
+                    </div>
                     <span class="link-val">@ssssized</span>
                 </a>
             </div>
@@ -471,11 +624,16 @@
     </main>
 
     <footer class="secret-footer" id="secretFooter">
+        <div class="archive-note" id="archiveNote">drafts / black notebook — черновик черного</div>
+        <div class="end-log" id="endLog">END OF LOG // DO NOT SCROLL BACK</div>
         <div class="secret-text" id="secretText">ПРИНАДЛЕЖУ<br>БЫВШЕЙ</div>
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
+    // Shared audio reactivity state for Glass rain
+    window.__audioPulse = 0;
+
     // === 0. GLASS NICKNAME WITHOUT BACKGROUND ===
     (async () => {
         try {
@@ -555,7 +713,7 @@
         g.fillText('o f f i c i a l', c.width / 2, 108);
     })();
 
-    // === 1. GLASS RAIN SHADER ===
+    // === 1. GLASS RAIN SHADER + AUDIO REACTIVITY ===
     (() => {
         const N = 34;
         const cv = document.getElementById('rain-canvas');
@@ -563,7 +721,7 @@
         if (!gl) return;
 
         const fs = `precision highp float;
-        uniform vec2 res;uniform float s;uniform vec4 A[${N}];uniform float B[${N}];
+        uniform vec2 res;uniform float s;uniform float pulse;uniform vec4 A[${N}];uniform float B[${N}];
         float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
         void main(){
          vec2 f=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/s;
@@ -574,7 +732,7 @@
           float d=length(vec2(p.x,max(abs(p.y)-c.w+r,0.)))-r;
           float a=1.-smoothstep(-soft,soft,d);
           float t=clamp(.5+.5*p.y/c.w,0.,1.);
-          float glow=t*t*t*B[i];
+          float glow=t*t*t*B[i]*(1.0+pulse*0.45);
           float sheen=exp(-pow((p.x/r+.55)*2.6,2.));
           float inner=exp(min(d,0.)/(r*.22+frost));
           float alpha=a*(.12+.6*glow);
@@ -612,8 +770,8 @@
 
         const loc = n => gl.getUniformLocation(pr, n);
         const A = new Float32Array(N * 4), B = new Float32Array(N);
-        const lr = loc('res'), ls = loc('s'), la = loc('A[0]'), lb = loc('B[0]');
-        let W, H, s, cols, pills = [], last = 0;
+        const lr = loc('res'), ls = loc('s'), lp = loc('pulse'), la = loc('A[0]'), lb = loc('B[0]');
+        let W, H, s, cols, pills = [], last = 0, smoothPulse = 0;
         const rand = (a, b) => a + Math.random() * (b - a);
 
         function shape(p) {
@@ -641,6 +799,7 @@
             pills.forEach((p, i) => { A.set([p.x, p.y, p.r, p.h], i * 4); B[i] = p.b; });
             gl.uniform2f(lr, cv.width, cv.height);
             gl.uniform1f(ls, s);
+            gl.uniform1f(lp, smoothPulse);
             gl.uniform4fv(la, A);
             gl.uniform1fv(lb, B);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -649,8 +808,10 @@
         function frame(ms) {
             const dt = Math.min(0.05, (ms - last) / 1000);
             last = ms;
+            smoothPulse += ((window.__audioPulse || 0) - smoothPulse) * 0.08;
+            const speedMult = 1 + smoothPulse * 0.65;
             for (const p of pills) {
-                p.y += p.v * dt;
+                p.y += p.v * speedMult * dt;
                 if (p.y - p.h > H + 10) { shape(p); p.y = -p.h - rand(0, 0.35) * H; }
             }
             draw();
@@ -666,7 +827,7 @@
         });
     })();
 
-    // === 2. ONE LOVE 3D CAN (scroll-driven + lock from can_3.html) ===
+    // === 2. ONE LOVE 3D CAN + DYNAMIC REFRACTION LIGHTS ===
     (async () => {
         try { await document.fonts.load('900 200px Archivo'); } catch (e) {}
         const T = THREE, PI = Math.PI;
@@ -684,7 +845,7 @@
         const key = new T.DirectionalLight(0xffffff, 2.0);
         key.position.set(4, 7, 9);
         S.add(key);
-        const rim = new T.DirectionalLight(0xdbe8ff, 1.4);
+        const rim = new T.DirectionalLight(0xdbe8ff, 1.45);
         rim.position.set(-7, 2, -5);
         S.add(rim);
 
@@ -768,11 +929,37 @@
         const dimmer = document.getElementById('scroll-dimmer');
         const progress = document.getElementById('scroll-progress');
         const secretText = document.getElementById('secretText');
-        let target = 0, now = 0, locked = false, armed = true;
+        const endLog = document.getElementById('endLog');
+        const archiveNote = document.getElementById('archiveNote');
+        const railDots = document.querySelectorAll('.rail-dot');
+        const railTargets = ['hero', 'about', 'contacts', 'secretFooter'].map(id => document.getElementById(id));
 
-        function checkSecret() {
+        let target = 0, now = 0, locked = false, armed = true;
+        let mx = 0, my = 0;
+
+        addEventListener('mousemove', e => {
+            mx = (e.clientX / innerWidth - 0.5) * 2;
+            my = (e.clientY / innerHeight - 0.5) * 2;
+        }, { passive: true });
+
+        function updateRail() {
+            const pivot = scrollY + innerHeight * 0.45;
+            let activeIdx = 0;
+            railTargets.forEach((el, idx) => {
+                if (el && el.offsetTop <= pivot) activeIdx = idx;
+            });
+            railDots.forEach((dot, idx) => dot.classList.toggle('active', idx === activeIdx));
+        }
+
+        function checkSecret(ratio) {
             const remaining = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
-            secretText.classList.toggle('revealed', remaining <= 180);
+            const showArchive = remaining <= 520 || ratio > 0.78;
+            const nearEnd = remaining <= 360 || ratio > 0.86;
+            const fullReveal = remaining <= 180;
+            archiveNote.classList.toggle('visible', showArchive);
+            endLog.classList.toggle('visible', nearEnd);
+            endLog.classList.toggle('faded', fullReveal);
+            secretText.classList.toggle('revealed', fullReveal);
         }
 
         function read() {
@@ -780,7 +967,8 @@
             const ratio = Math.min(1, Math.max(0, scrollY / max));
             progress.style.width = `${(ratio * 100).toFixed(1)}%`;
             dimmer.style.opacity = (0.15 + ratio * 0.65).toFixed(2);
-            checkSecret();
+            updateRail();
+            checkSecret(ratio);
 
             if (locked) return;
             target = ratio;
@@ -806,18 +994,45 @@
             }
             const arc = Math.sin(now * PI);
             const sideOffset = innerWidth > 900 ? 2.65 : 0;
-            spin.rotation.y = -(1 - now) * PI * 4;
-            can.rotation.z = arc * -0.22;
+            spin.rotation.y = -(1 - now) * PI * 4 + mx * 0.25;
+            can.rotation.z = arc * -0.22 + mx * 0.05;
+            can.rotation.x = my * 0.06;
             can.position.x = sideOffset + (C.aspect > 1 ? arc * 1.4 : 0);
+
+            key.position.set(4 + mx * 4.5 + arc * 2.5, 7 - now * 3.5 + my * 2.5, 9);
+            rim.position.set(-7 - mx * 3.5, 2 + arc * 3.0 - my * 2.0, -5);
             R.render(S, C);
         });
     })();
 
-    // === 3. REVEAL & PLAYER ===
+    // === 3. REVEAL, COPY TOAST & PLAYER ===
     const observer = new IntersectionObserver(entries => {
         entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.12 });
     document.querySelectorAll('section.glass-card').forEach(s => observer.observe(s));
+
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1500);
+    }
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', async e => {
+            e.preventDefault();
+            e.stopPropagation();
+            const val = btn.dataset.copy || '';
+            try {
+                await navigator.clipboard.writeText(val);
+                showToast(`COPIED // ${val}`);
+            } catch (_) {
+                showToast(val);
+            }
+        });
+    });
 
     const lyricsData = [
         { time: 0, text: 'Noize MC — «Детка, послушай»' },
@@ -851,9 +1066,11 @@
         if (audio.paused) {
             audio.play().catch(() => {});
             playBtn.textContent = 'PAUSE';
+            window.__audioPulse = 1;
         } else {
             audio.pause();
             playBtn.textContent = 'PLAY';
+            window.__audioPulse = 0;
         }
     });
 
@@ -862,6 +1079,9 @@
         const t = audio.currentTime;
         currentTimeEl.textContent = fmt(t);
         if (audio.duration) progressBar.style.width = `${(t / audio.duration) * 100}%`;
+        if (!audio.paused) {
+            window.__audioPulse = 0.65 + 0.35 * Math.abs(Math.sin(t * 3.2));
+        }
         lyricLines.forEach((line, i) => {
             const start = parseFloat(line.dataset.time);
             const end = i + 1 < lyricLines.length ? parseFloat(lyricLines[i + 1].dataset.time) : Infinity;
@@ -873,7 +1093,11 @@
         const r = progressWrap.getBoundingClientRect();
         audio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * audio.duration;
     });
-    audio.addEventListener('ended', () => { playBtn.textContent = 'PLAY'; progressBar.style.width = '0%'; });
+    audio.addEventListener('ended', () => {
+        playBtn.textContent = 'PLAY';
+        progressBar.style.width = '0%';
+        window.__audioPulse = 0;
+    });
     </script>
 </body>
 </html>
