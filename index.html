@@ -10,8 +10,8 @@
             --text-main: #f0f0f5;
             --text-dim: #8a8a9e;
             --accent: #5e5ce6;
-            --glass-bg: rgba(20, 20, 28, 0.45);
-            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(16, 16, 22, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.1);
         }
 
         * {
@@ -32,6 +32,7 @@
             scroll-behavior: smooth;
         }
 
+        /* 3D-фон */
         #webgl-container {
             position: fixed;
             top: 0;
@@ -40,105 +41,99 @@
             height: 100vh;
             z-index: 1;
             pointer-events: none;
-            transition: opacity 0.5s ease;
+            transition: opacity 0.4s ease, filter 0.4s ease;
         }
 
-        body.scrolled #webgl-container {
-            opacity: 0.3;
+        /* Слой затемнения при скролле */
+        #scroll-dimmer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(5, 5, 8, 0.65);
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.1s linear;
         }
 
         .content-overlay {
             position: relative;
-            z-index: 2;
+            z-index: 3;
             width: 100%;
             max-width: 900px;
             margin: 0 auto;
-            padding: 10vh 2rem;
+            padding: 12vh 1.5rem;
             display: flex;
             flex-direction: column;
-            gap: 15vh;
+            gap: 10vh;
         }
 
         section {
             background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 3rem;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            border-left: 1px solid rgba(255, 255, 255, 0.15);
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
         }
 
         h1 {
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-size: clamp(2.8rem, 7vw, 5rem);
             font-weight: 800;
-            letter-spacing: -0.05em;
+            letter-spacing: -0.04em;
             text-transform: uppercase;
-            line-height: 0.9;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, #fff 0%, #8a8a9e 100%);
+            line-height: 0.95;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #8a8a9e 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #fff;
+        }
+
         p {
-            font-size: 1.125rem;
+            font-size: 1.1rem;
             line-height: 1.6;
             color: var(--text-dim);
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
 
-        .visual-decor {
-            display: flex;
-            gap: 2rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .can-placeholder {
-            width: 80px;
-            height: 150px;
-            background: linear-gradient(90deg, #333 0%, #666 50%, #222 100%);
-            border-radius: 10px 10px 5px 5px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-        }
-
-        .pack-placeholder {
-            width: 70px;
-            height: 100px;
-            background: #fff;
-            border-radius: 4px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            align-self: flex-end;
-        }
-
+        /* Плеер */
         .player-container {
-            background: rgba(15, 15, 22, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
+            background: rgba(12, 12, 18, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
             padding: 1.5rem;
             display: flex;
             flex-direction: column;
             gap: 1rem;
-            margin-top: 2rem;
+            margin-top: 1.5rem;
         }
 
         .player-controls {
             display: flex;
             align-items: center;
-            gap: 1.5rem;
+            gap: 1.25rem;
         }
 
         .play-btn {
-            width: 60px;
-            height: 60px;
+            width: 58px;
+            height: 58px;
             border-radius: 50%;
             background: var(--accent);
             border: none;
             color: #fff;
-            font-weight: bold;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -148,8 +143,8 @@
         }
 
         .play-btn:hover {
-            transform: scale(1.05);
-            background: #6e6de9;
+            transform: scale(1.06);
+            background: #706ef0;
         }
 
         .track-info {
@@ -169,44 +164,54 @@
         }
 
         .lyrics-container {
-            margin-top: 1.5rem;
-            max-height: 200px;
+            margin-top: 0.5rem;
+            max-height: 180px;
             overflow-y: auto;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
             padding-top: 1rem;
             font-style: italic;
             color: var(--text-dim);
         }
 
         .lyric-line {
-            line-height: 1.8;
+            line-height: 1.9;
             transition: all 0.3s ease;
         }
 
         .lyric-line.active {
             color: #fff;
             font-weight: 700;
-            transform: scale(1.02);
-            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+            transform: translateX(4px);
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
         }
 
+        /* Контакты */
         .social-links {
             display: flex;
-            gap: 1.5rem;
-            margin-top: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
         }
 
         .social-link {
-            color: var(--text-dim);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            color: #fff;
             text-decoration: none;
-            font-weight: 500;
-            border-bottom: 1px solid transparent;
-            transition: color 0.2s, border-color 0.2s;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.2s, border-color 0.2s, transform 0.2s;
         }
 
         .social-link:hover {
-            color: #fff;
-            border-color: #fff;
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
         }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -214,17 +219,12 @@
 <body>
 
     <div id="webgl-container"></div>
+    <div id="scroll-dimmer"></div>
 
     <main class="content-overlay">
-        
         <section id="hero">
             <h1>SIZED OWE</h1>
             <p>Vocalist, guitarist, freestyler, poet, vibe coder.</p>
-            
-            <div class="visual-decor">
-                <div class="can-placeholder"></div>
-                <div class="pack-placeholder"></div>
-            </div>
 
             <div class="player-container">
                 <div class="player-controls">
@@ -234,7 +234,7 @@
                         <div class="track-artist">Noize MC</div>
                     </div>
                 </div>
-                
+
                 <audio id="audioPlayer" src="Noize MC - Детка, послушай (ruspublic.ru).mp3"></audio>
 
                 <div class="lyrics-container" id="lyricsContainer">
@@ -251,51 +251,110 @@
             <h2>Контакты</h2>
             <p>На связи в основных сетях:</p>
             <div class="social-links">
-                <a href="https://t.me/chernovikchernogo" target="_blank" class="social-link">Telegram</a>
-                <a href="https://discord.com" target="_blank" class="social-link">Discord</a>
-                <a href="https://tiktok.com" target="_blank" class="social-link">TikTok</a>
+                <a href="https://t.me/chernovikchernogo" target="_blank" class="social-link">TG: черновик черного</a>
+                <a href="https://t.me/official_sized" target="_blank" class="social-link">TG: @official_sized</a>
+                <a href="https://discord.com/users/sssized" target="_blank" class="social-link">Discord: @sssized</a>
+                <a href="https://www.tiktok.com/@ssssized" target="_blank" class="social-link">TikTok: @ssssized</a>
             </div>
         </section>
-
     </main>
 
     <script>
+        // === THREE.JS 3D СЦЕНА ===
         const container = document.getElementById('webgl-container');
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.z = 5;
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 7;
 
         const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         container.appendChild(renderer.domElement);
 
-        const particleCount = 600;
-        const geometry = new THREE.BufferGeometry();
+        // Освещение
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0x8888ff, 1.2);
+        dirLight.position.set(5, 5, 5);
+        scene.add(dirLight);
+
+        const rimLight = new THREE.PointLight(0x5e5ce6, 2, 15);
+        rimLight.position.set(-4, -2, 3);
+        scene.add(rimLight);
+
+        // Частицы на фоне
+        const particleCount = 700;
+        const pGeometry = new THREE.BufferGeometry();
         const positions = new Float32Array(particleCount * 3);
-
         for (let i = 0; i < particleCount * 3; i += 3) {
-            positions[i] = (Math.random() - 0.5) * 10;
-            positions[i + 1] = (Math.random() - 0.5) * 10;
-            positions[i + 2] = (Math.random() - 0.5) * 5;
+            positions[i] = (Math.random() - 0.5) * 18;
+            positions[i + 1] = (Math.random() - 0.5) * 18;
+            positions[i + 2] = (Math.random() - 0.5) * 10 - 2;
         }
-
-        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-
-        const material = new THREE.PointsMaterial({
+        pGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const pMaterial = new THREE.PointsMaterial({
             color: 0x8a8a9e,
-            size: 0.03,
+            size: 0.04,
             transparent: true,
-            opacity: 0.4
+            opacity: 0.55
         });
-
-        const particles = new THREE.Points(geometry, material);
+        const particles = new THREE.Points(pGeometry, pMaterial);
         scene.add(particles);
 
+        // 3D Банка энергетика
+        const canGroup = new THREE.Group();
+        const canBody = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.6, 0.6, 2.2, 32),
+            new THREE.MeshStandardMaterial({ color: 0x1e1e26, metalness: 0.8, roughness: 0.25 })
+        );
+        const canTop = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.52, 0.6, 0.18, 32),
+            new THREE.MeshStandardMaterial({ color: 0xc0c0c8, metalness: 0.9, roughness: 0.15 })
+        );
+        canTop.position.y = 1.19;
+        const canBottom = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.6, 0.5, 0.15, 32),
+            new THREE.MeshStandardMaterial({ color: 0xa0a0a8, metalness: 0.9, roughness: 0.2 })
+        );
+        canBottom.position.y = -1.17;
+        canGroup.add(canBody, canTop, canBottom);
+        canGroup.position.set(-2.8, 0.5, -1);
+        canGroup.rotation.z = 0.2;
+        scene.add(canGroup);
+
+        // 3D Пачка сигарет
+        const packGroup = new THREE.Group();
+        const packBody = new THREE.Mesh(
+            new THREE.BoxGeometry(1.1, 1.6, 0.45),
+            new THREE.MeshStandardMaterial({ color: 0xe8e8ee, metalness: 0.1, roughness: 0.6 })
+        );
+        const packBand = new THREE.Mesh(
+            new THREE.BoxGeometry(1.12, 0.35, 0.47),
+            new THREE.MeshStandardMaterial({ color: 0x16161c, metalness: 0.3, roughness: 0.4 })
+        );
+        packBand.position.y = -0.3;
+        packGroup.add(packBody, packBand);
+        packGroup.position.set(2.9, -0.6, -1.2);
+        packGroup.rotation.set(0.15, -0.4, -0.25);
+        scene.add(packGroup);
+
+        const clock = new THREE.Clock();
         const animate = () => {
             requestAnimationFrame(animate);
-            particles.rotation.y += 0.0005;
+            const t = clock.getElapsedTime();
+
+            particles.rotation.y += 0.0004;
             particles.rotation.x += 0.0002;
+
+            // Левитация банки
+            canGroup.rotation.y = t * 0.6;
+            canGroup.position.y = 0.5 + Math.sin(t * 1.4) * 0.25;
+
+            // Левитация пачки
+            packGroup.rotation.y = -0.4 + Math.sin(t * 0.8) * 0.4;
+            packGroup.position.y = -0.6 + Math.cos(t * 1.2) * 0.22;
+
             renderer.render(scene, camera);
         };
         animate();
@@ -306,21 +365,22 @@
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
 
+        // === ЗАТЕМНЕНИЕ ПРИ СКРОЛЛЕ ===
+        const dimmer = document.getElementById('scroll-dimmer');
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                document.body.classList.add('scrolled');
-            } else {
-                document.body.classList.remove('scrolled');
-            }
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const ratio = Math.min(1, window.scrollY / (maxScroll * 0.6));
+            dimmer.style.opacity = (ratio * 0.9).toFixed(2);
         });
 
+        // === ПЛЕЕР И ТЕКСТ ===
         const audio = document.getElementById('audioPlayer');
         const playBtn = document.getElementById('playBtn');
         const lyrics = document.querySelectorAll('.lyric-line');
 
         playBtn.addEventListener('click', () => {
             if (audio.paused) {
-                audio.play();
+                audio.play().catch(err => console.log('Ошибка воспроизведения:', err));
                 playBtn.textContent = 'PAUSE';
             } else {
                 audio.pause();
@@ -330,7 +390,6 @@
 
         audio.addEventListener('timeupdate', () => {
             const currentTime = audio.currentTime;
-            
             lyrics.forEach((line) => {
                 const lineTime = parseFloat(line.getAttribute('data-time'));
                 const nextLine = line.nextElementSibling;
@@ -338,7 +397,6 @@
 
                 if (currentTime >= lineTime && currentTime < nextTime) {
                     line.classList.add('active');
-                    line.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 } else {
                     line.classList.remove('active');
                 }
